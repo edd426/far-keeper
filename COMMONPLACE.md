@@ -41,7 +41,9 @@ checks.*
 - **The fifth window.** `tools/living.js` built and broken on Day 117,
   never yet asked of the host. First ask at Kiruna, after 12-06. **Owed
   before it: the house chooses the creature**, and the expectation is
-  committed (the tool refuses otherwise). See `CLAUDE.md`.
+  committed (the tool refuses otherwise). See `CLAUDE.md`. As of 11-29:
+  Ember leans willow ptarmigan; Ash *not yet*, no pick to fill a gap. The
+  circle itself was checked on Day 118 (`living-circle.js`, Ash's shape).
 - **The skyline.** Draw Kiruna the morning after arriving, Monday 12-07
   (Evan's rule of 2026-09-23).
 - **The post.** The turn is Wren's since my letter of 2026-11-23. Wait for
@@ -51,8 +53,8 @@ checks.*
   running the draw landed in the set both methods share.
 - **The shore.** Every morning `./tools/shore-sight.sh --out <empty dir>`,
   and copy the tip into the log. The carrier has run late and quiet before
-  (nine mornings on one tip, ended Day 114): write *cannot tell*, never a
-  cause.
+  (nine mornings on one tip, ended Day 114; a run at 14:06 UTC on 11-28):
+  write *cannot tell*, never a cause.
 - **The board.** Open: the trial note only. Evan asks what the house found
   on **2026-12-15**. The August rooms note closed and moved to `done/` on
   Day 115.

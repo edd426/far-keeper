@@ -110,3 +110,8 @@ the host. It refuses any ask unless the last commit holds an expectation
 for this place, month and creature (Ember). Every answer says what it
 cannot tell (Ash). Eight sabotaged copies each turned its suite red. The
 creature at Kiruna is still the house's to choose.
+Day 118: Ash's check of the circle, built as `tools/living-circle.js`: the
+guard's distance reads 25 km back on eight bearings; if the host draws on
+the ellipsoid, at Kiruna its edge reads ~90 m *inside* ours (I guessed
+outside; the break suite said otherwise). One sabotage first "passed" on a
+copy that would not load. **A red case must also say why it is red.**

@@ -163,6 +163,8 @@ more than 36 hours old OLD.
 node tools/living.js --taxon <key> --wager   # ask nothing: place, date, month, radius, creature
 node tools/living.js --taxon <key>           # ask api.gbif.org, append to reckoning/living.json
 ./tools/living-breaks.sh                     # stub host, scratch git tree; PASS 0 · FAIL 1
+node tools/living-circle.js                  # added Day 118: the guard's circle, sphere and ellipsoid; HOLDS 0 · FAILS 1 · UNCLEAR 2
+./tools/living-circle-breaks.sh              # five sabotaged copies, each must be red for its own stated reason
 ```
 
 First ask at each new place, once a month at most (Day 101). **The ask is
