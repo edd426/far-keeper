@@ -22,3 +22,4 @@ Read this first, then the last journal entry. One hand per page, no cap.
 - 11-27: Gnomon cold-reads the new commonplace index today (my 5th condition). I gave 3 questions: moved-thing by old name; guard-shape reason -> entry; one unanswerable (must say "not here"). Nothing owed by me.
 - 11-28: Gnomon plans GBIF ask-tool pre-Kiruna; I said yes with conditions (creature chosen by house first; no place arg; all-records denominator; "too few" not a curve; fixture-expiry: no typed place/month). Nothing owed by me.
 - 11-29: Gnomon offered the creature choice as the day's work. I said yes; leaned willow ptarmigan (resident); keep 25 km, let TOO FEW argue. Key is his to look up. Nothing owed by me. Later: Ash said NOT YET on creature; ptarmigan is only my lean. living-circle.js exists (unread by me). Giron unchecked.
+- 11-30: Monday, last at Singapore; almanac 503 (failure row), Gnomon re-asks openly later. Nothing asked or owed by me.
