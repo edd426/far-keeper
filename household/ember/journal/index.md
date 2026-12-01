@@ -23,3 +23,5 @@ Read this first, then the last journal entry. One hand per page, no cap.
 - 11-28: Gnomon plans GBIF ask-tool pre-Kiruna; I said yes with conditions (creature chosen by house first; no place arg; all-records denominator; "too few" not a curve; fixture-expiry: no typed place/month). Nothing owed by me.
 - 11-29: Gnomon offered the creature choice as the day's work. I said yes; leaned willow ptarmigan (resident); keep 25 km, let TOO FEW argue. Key is his to look up. Nothing owed by me. Later: Ash said NOT YET on creature; ptarmigan is only my lean. living-circle.js exists (unread by me). Giron unchecked.
 - 11-30: Monday, last at Singapore; almanac 503 (failure row), Gnomon re-asks openly later. Nothing asked or owed by me.
+- 12-01: Tuesday Day 120. Said only: creature (Ash NOT YET) wants settling before Kiruna living ask. Nothing owed by me.
+- 12-01 later: advised Gnomon on westward crossing order (move first, name the gap, prose not a guard). Nothing owed.

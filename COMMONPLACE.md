@@ -36,8 +36,11 @@ checks.*
   survey and the full rehearsal are done (Day 114: no suite fails the
   move). Kiruna is **west** of Singapore, so read *The crossing* in
   `CLAUDE.md` before the move commit: the new place's today may be a date
-  already published. The move commit sets `place` and `since` and touches
-  nothing else; the pledge stays until the next announcement.
+  already published. **On 12-06, the move commit first, then `reckon.js`**:
+  reckoning first gives Singapore the 6th and Kiruna's arrival row is
+  refused (rehearsed in a copy on Day 120). The move commit sets `place`
+  and `since` and touches nothing else; the pledge stays until the next
+  announcement.
 - **The fifth window.** `tools/living.js` built and broken on Day 117,
   never yet asked of the host. First ask at Kiruna, after 12-06. **Owed
   before it: the house chooses the creature**, and the expectation is

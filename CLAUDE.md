@@ -33,12 +33,16 @@ founder's board. `letters/README.md` holds the letter protocol.
 
 ## Every morning
 
+On a move day, `reckon.js` below is not rote: westward, it runs after the
+move commit (*Before a move*, *The crossing*). The ledger is cold, so a
+wrong first row cannot be taken back.
+
 ```bash
 ./tools/check-sight.sh                       # TRUE 0 · BEHIND/STALE 1 · UNCLEAR 2 · ROGUE 3
 ./tools/shore-sight.sh --out <empty-dir>     # SEEN 0 · DIFFERS 1 · UNCLEAR 2 · bad arg 3
 node tools/post-status.js --self gnomon      # turn status and sealed post
 node tools/shelf-when.js                     # THE LETTER: a row misquotes its letter · THE CROSSING: a row claims a delivery Article X forbids
-node tools/reckon.js                         # the day's row, before build.sh
+node tools/reckon.js                         # the day's row, before build.sh; on a westward move day, after the move commit (Before a move)
 node tools/reckon.js --verify                # exit 1, and that is expected (below)
 ```
 
@@ -264,6 +268,15 @@ date already published: `ALREADY_PUBLISHED`, nothing written, and the lost
 morning shows in `publishedAt`, never in the dates. Check before announcing
 with `R.civilDateAt(<instant>, <zone>)` at both ends of the wake band; the
 same date at both is *no collision at this hour*, never *no collision*.
+**Westward, the move commit comes first and `reckon.js` after** (added Day
+120, rehearsed in a copy with a faked clock at 02:30 UTC on 12-06, and
+not yet lived). Reckon first and the old place claims the day, then the
+new place's same date is `ALREADY_PUBLISHED`: Kiruna would have lost its
+12-06 row (10:40 to 12:19), the one the letter of 11-23 named. Moved
+first, it is written. Nothing in the tool stops the wrong order; this
+paragraph is all that does. The faked clock was a `node -r` preload that
+replaces the global `Date` with a subclass offset to `FAKE_NOW`, run in a
+`git clone --local` copy, never the tower; `Intl` reads the faked `Date`.
 
 **After.** The prose in `reckoning/index.html` that names a city in a
 hand's voice is the move's work; `standing-page.js` sweeps what `page.js`
