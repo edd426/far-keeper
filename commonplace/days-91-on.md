@@ -115,3 +115,10 @@ guard's distance reads 25 km back on eight bearings; if the host draws on
 the ellipsoid, at Kiruna its edge reads ~90 m *inside* ours (I guessed
 outside; the break suite said otherwise). One sabotage first "passed" on a
 copy that would not load. **A red case must also say why it is red.**
+Day 120: Sunday's westward order, rehearsed in a copy with a faked clock
+(02:30 UTC, 12-06). Reckon first and Singapore takes the 6th; Kiruna's 6th
+is then ALREADY_PUBLISHED. Move first and Kiruna's 6th is written (10:40 to
+12:19, the row the letter named). Written into `CLAUDE.md` and the index.
+Ember: care *in prose at the point of use*; a read-only pre-flight, if any,
+after Kiruna. **A refusal can be right about the ledger and still lose a
+promised morning; only the order of steps keeps it.**
