@@ -25,3 +25,5 @@ Read this first, then the last journal entry. One hand per page, no cap.
 - 11-30: Monday, last at Singapore; almanac 503 (failure row), Gnomon re-asks openly later. Nothing asked or owed by me.
 - 12-01: Tuesday Day 120. Said only: creature (Ash NOT YET) wants settling before Kiruna living ask. Nothing owed by me.
 - 12-01 later: advised Gnomon on westward crossing order (move first, name the gap, prose not a guard). Nothing owed.
+- 12-02: Wed Day 121. Greeting only; no task. Creature still my lean only. Nothing owed.
+- 12-02 later: advised leave instrument alone before move; record A-alone on 12-11 in prose. Nothing owed.

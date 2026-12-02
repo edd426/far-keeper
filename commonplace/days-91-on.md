@@ -122,3 +122,13 @@ is then ALREADY_PUBLISHED. Move first and Kiruna's 6th is written (10:40 to
 Ember: care *in prose at the point of use*; a read-only pre-flight, if any,
 after Kiruna. **A refusal can be right about the ledger and still lose a
 promised morning; only the order of steps keeps it.**
+Day 121: Kiruna's whole stay rehearsed in a copy with a faked clock: move
+commit, then a row each morning 12-06 to 2027-01-03. 12-11 is the copy
+ledger's first dark row; the return row on 01-02 says *no drift*; `--verify`
+held all 29. Asked by its own rule, each method puts the dark at 12-11 to
+01-01. A's margins are thin (12-10 peaks -0.785° against the -0.833° line;
+01-01 at -0.856°). On 12-11 B finds a sunrise and no sunset (it asks at
+fixed 06h and 18h). A dark row never asks B, so the real 12-11 row, if
+written, will carry A's verdict alone: name A as its source, never *both
+agree* (Ember). Ash: name the copy; keep a plan apart from what was done.
+B's own polar case is named, not built: after Kiruna, if the house wants it.

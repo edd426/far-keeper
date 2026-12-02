@@ -40,7 +40,9 @@ checks.*
   reckoning first gives Singapore the 6th and Kiruna's arrival row is
   refused (rehearsed in a copy on Day 120). The move commit sets `place`
   and `since` and touches nothing else; the pledge stays until the next
-  announcement.
+  announcement. **The dark** (rehearsed in a copy, Day 121): by both
+  methods' own rules, last sunrise 12-10, none 12-11 to 01-01. A dark row
+  asks method A alone; say so, never *both agree*. See `days-91-on.md`.
 - **The fifth window.** `tools/living.js` built and broken on Day 117,
   never yet asked of the host. First ask at Kiruna, after 12-06. **Owed
   before it: the house chooses the creature**, and the expectation is
