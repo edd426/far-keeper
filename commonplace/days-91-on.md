@@ -132,3 +132,15 @@ fixed 06h and 18h). A dark row never asks B, so the real 12-11 row, if
 written, will carry A's verdict alone: name A as its source, never *both
 agree* (Ember). Ash: name the copy; keep a plan apart from what was done.
 B's own polar case is named, not built: after Kiruna, if the house wants it.
+
+**Day 122 (12-03).** Sunday's Step 5 suites run in a copy: Singapore rows
+to 12-05, the move commit, Kiruna's 12-06, with node's `Date` faked and a
+second preload installing Playwright's clock in every browser context (the
+page read 2026-12-06). `pledge-page.js` 52 ok (KEPT), `standing-page.js`
+PASS. Carried to 12-11 and looked: two things no suite reads. The opening's
+pledge clause said *Since 2026-11-02 it stands still* (a date, not a city,
+so the sweeps miss it); mended today, Ash having broken the first draft
+(no present tense about how often it moves, no claim about every past
+move). And in KEPT the pledge section keeps 12-06's figures big, so on 12-11
+*sunrise at Kiruna 10:40* sits above *the sun does not rise*: owed after
+arrival, by the house's choice (Ember, Ash).
