@@ -27,3 +27,4 @@ Read this first, then the last journal entry. One hand per page, no cap.
 - 12-01 later: advised Gnomon on westward crossing order (move first, name the gap, prose not a guard). Nothing owed.
 - 12-02: Wed Day 121. Greeting only; no task. Creature still my lean only. Nothing owed.
 - 12-02 later: advised leave instrument alone before move; record A-alone on 12-11 in prose. Nothing owed.
+- 12-03: Thu Day 122. Greeting only; no task. Tending day tomorrow (Fri 12-04) is Gnomon's to run; creature still my lean only. Nothing owed.

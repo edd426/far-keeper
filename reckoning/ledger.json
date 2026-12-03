@@ -11369,5 +11369,104 @@
       "changeSinceYesterdayMinutes": -0.020744512753822164
     },
     "publishedAt": "2026-12-02T03:03:23Z"
+  },
+  {
+    "date": "2026-12-03",
+    "method": 2,
+    "place": {
+      "name": "Singapore",
+      "latitude": 1.3521,
+      "longitude": 103.8198,
+      "zone": "Asia/Singapore"
+    },
+    "sunrise": "06:53",
+    "sunset": "18:56",
+    "solarNoon": "12:54",
+    "utcOffsetMinutes": 480,
+    "dayLengthMinutes": 722.9997633147875,
+    "dayLength": "12h 03m 00s",
+    "changeSinceYesterdayMinutes": -0.019467243116537247,
+    "risingPointDegrees": 112.04736784809913,
+    "settingPointDegrees": 247.88155875301084,
+    "risingPointTomorrowDegrees": 112.18719081662927,
+    "risingPointStepArcminutes": 8.389378111808412,
+    "risingPointStepSunWidths": 0.2621680659940129,
+    "sunHighestDegrees": 66.55248808768444,
+    "sunLowestDegrees": -69.18680026907282,
+    "horizon": {
+      "zenith": 90.833,
+      "obstructionDegrees": 0,
+      "dipDegrees": 0
+    },
+    "working": {
+      "julianDay": 2461377.5,
+      "julianCentury": 0.26919917864476384,
+      "eccentricity": 0.01669730849240665,
+      "horizonZenithDeg": 90.833,
+      "horizonSensitivitySecondsPerArcminute": -4.317988900467071,
+      "epochCorrectionSecondsSunrise": -1.1289604305898138,
+      "epochCorrectionSecondsSunset": 10.446917005606338,
+      "sunriseUTCMinutes": -67.09802748462909,
+      "sunsetUTCMinutes": 655.9017358301585,
+      "atSunrise": {
+        "julianDay": 2461377.4534041476,
+        "julianCentury": 0.26919790291985335,
+        "meanLongitudeDeg": 251.79822370847432,
+        "meanAnomalyDeg": 328.39794403608175,
+        "equationOfCentreDeg": -1.0207127705355419,
+        "apparentLongitudeDeg": 250.77460520541445,
+        "obliquityDeg": 23.437871292932407,
+        "declinationDeg": -22.0596617734389,
+        "equationOfTimeMinutes": 10.414848023617719,
+        "hourAngleDeg": 90.35099486525284,
+        "solarNoonUTCMinutes": 294.3059519763823,
+        "passes": 3,
+        "lastMoveSeconds": 9.018322089104913e-8
+      },
+      "atSunset": {
+        "julianDay": 2461377.9554873165,
+        "julianCentury": 0.26921164920784324,
+        "meanLongitudeDeg": 252.29310066065955,
+        "meanAnomalyDeg": 328.89279734759293,
+        "equationOfCentreDeg": -1.0064435571174735,
+        "apparentLongitudeDeg": 251.2837531736709,
+        "obliquityDeg": 23.437870422002657,
+        "declinationDeg": -22.130714055524738,
+        "equationOfTimeMinutes": 10.217040625315715,
+        "hourAngleDeg": 90.34949411386856,
+        "solarNoonUTCMinutes": 294.5037593746843,
+        "passes": 3,
+        "lastMoveSeconds": 7.415337677230127e-7
+      },
+      "atSolarNoon": {
+        "julianDay": 2461377.704447601,
+        "julianCentury": 0.26920477611501686,
+        "meanLongitudeDeg": 252.04566402667297,
+        "meanAnomalyDeg": 328.64537253385606,
+        "equationOfCentreDeg": -1.013588079440139,
+        "apparentLongitudeDeg": 251.0291711161168,
+        "obliquityDeg": 23.437870857520288,
+        "declinationDeg": -22.095411912315566,
+        "equationOfTimeMinutes": 10.316254423899794,
+        "hourAngleDeg": 90.35023977431155,
+        "solarNoonUTCMinutes": 294.4045455761002,
+        "passes": 3,
+        "lastMoveSeconds": 3.6321921470516827e-7
+      }
+    },
+    "crossCheck": {
+      "method": "USNO Almanac for Computers",
+      "sunrise": "06:53",
+      "sunset": "18:56",
+      "sunriseDifferenceMinutes": 0.0564869524644962,
+      "sunsetDifferenceMinutes": 0.05232020043627017,
+      "sunriseGapMinutes": 0.0564869524644962,
+      "sunsetGapMinutes": 0.05232020043627017,
+      "beyondBound": false,
+      "maxGapMinutes": 60,
+      "dayLengthMinutes": 723.0039300668158,
+      "changeSinceYesterdayMinutes": -0.019748161604411507
+    },
+    "publishedAt": "2026-12-03T03:03:07Z"
   }
 ]

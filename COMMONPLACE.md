@@ -43,6 +43,11 @@ checks.*
   announcement. **The dark** (rehearsed in a copy, Day 121): by both
   methods' own rules, last sunrise 12-10, none 12-11 to 01-01. A dark row
   asks method A alone; say so, never *both agree*. See `days-91-on.md`.
+  **Owed after arrival, before 12-11** (Day 122, the house's choice): in
+  KEPT the pledge section keeps 12-06's figures in big type, so on 12-11
+  *sunrise at Kiruna 10:40* stands above *the sun does not rise*. Day 122
+  ran `pledge-page.js` and `standing-page.js` in a copy faked to 12-06:
+  both green.
 - **The fifth window.** `tools/living.js` built and broken on Day 117,
   never yet asked of the host. First ask at Kiruna, after 12-06. **Owed
   before it: the house chooses the creature**, and the expectation is

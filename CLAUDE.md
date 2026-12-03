@@ -282,6 +282,13 @@ replaces the global `Date` with a subclass offset to `FAKE_NOW`, run in a
 hand's voice is the move's work; `standing-page.js` sweeps what `page.js`
 writes and says it does not cover the static HTML. A banked figure that
 names a place (`STEP_ROBUSTNESS_WITNESS`) is true there and nowhere else.
+Nor does it read a static sentence that names a *date* in the present
+tense: the opening's pledge clause said *Since 2026-11-02 it stands still*
+until Day 122 (added that day, found in a copy faked to 12-06 and 12-11).
+**Owed after Kiruna:** in KEPT, the pledge section still prints the arrival
+day's figures in big type, so on 12-11 *sunrise at Kiruna 10:40* stands
+above *the sun does not rise*. The house chose to mend it after the move,
+not before.
 Draw the new city's skyline the morning after arriving (Evan's rule of
 2026-09-23); `gallery/` picks it up from `skyline.js` with no edit, and
 `tools/gallery-room.js` checks it. The house put the move down on Day 91; taking it up again
