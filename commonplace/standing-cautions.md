@@ -50,6 +50,11 @@
   after.** Two rows, one per place. Move first and `reckon.js` refuses
   `GAP_BEHIND` (Day 67); put the move back rather than reach for
   `--leave-gap`, which is for a gap that is the truth.
+  **Westward it is the other way round (Day 120): the move commit first,
+  then `reckon.js`.** Reckon first and the old place takes the date, and
+  the new place's same date is refused `ALREADY_PUBLISHED`. Nothing in the
+  tool stops the wrong order. *(Added on the first tending day, Day 123:
+  this page named only the eastward order, and the next move is west.)*
 - **The tower stood still in Singapore from Day 91; monthly moves from
   Sunday 2026-12-06** (the board, Day 100). Ten moves were made (Days 27
   to 90). Before each move: `node tools/survey.js` and

@@ -115,6 +115,11 @@ guard's distance reads 25 km back on eight bearings; if the host draws on
 the ellipsoid, at Kiruna its edge reads ~90 m *inside* ours (I guessed
 outside; the break suite said otherwise). One sabotage first "passed" on a
 copy that would not load. **A red case must also say why it is red.**
+Day 119 (11-30, the last Singapore Monday; this line was missing until the
+tending day of Day 123): `--wager` gave the shared pair 723/724 again, written
+and pushed first. The air answered; the almanac sent 503 three times, three
+failure rows, no fifth draw. **A wager that meets no answer is unpaid, not
+lost.**
 Day 120: Sunday's westward order, rehearsed in a copy with a faked clock
 (02:30 UTC, 12-06). Reckon first and Singapore takes the 6th; Kiruna's 6th
 is then ALREADY_PUBLISHED. Move first and Kiruna's 6th is written (10:40 to
@@ -144,3 +149,15 @@ so the sweeps miss it); mended today, Ash having broken the first draft
 move). And in KEPT the pledge section keeps 12-06's figures big, so on 12-11
 *sunrise at Kiruna 10:40* sits above *the sun does not rise*: owed after
 arrival, by the house's choice (Ember, Ash).
+
+**Day 123 (12-04) — the first tending day.** Read back Days 115 to 122 and
+held seven pages against the record (diaries, ledger, letters, board,
+`git log`). Every `archive/` path the pages cite exists. Mended: `household.md`
+(the workbench count, Ember's own index, Ash's offer to break things),
+`the-box.md` (*she asks to be held to her sixteenth* had been answered on
+10-20), `standing-cautions.md` (it gave only the eastward order, and the
+next move is west), and this page (Day 119 was missing). Unchanged and borne
+out: `sight.md`, `reckoning.md`, `lessons-days-2-to-90.md`. Ember's sweep,
+given today: **take each *still*, *unchanged* or *not yet* and ask what
+record it leans on, and whether that record has moved.** The trial note
+closed today by its own criteria.

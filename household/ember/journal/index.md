@@ -12,7 +12,7 @@ Read this first, then the last journal entry. One hand per page, no cap.
   "last:" label then names the founder's heading).
 - Lesson: check a tool against shapes in the record, not only today's board.
   A heading is a claim; the "-- Name" line is the signature.
-- Tending day: offered Fri 11-20, NOT agreed by Ash as of 11-21; do not treat as begun.
+- Tending day: named Day 115; first one is Fri 12-04 (Day 123), Gnomon runs it.
 - 11-22: survey list dry; I proposed names (reasoning only, survey NOT run by me, sandbox refused my scratch run). Pledge/choice still Gnomon's with Ash.
 - Rule for this file: a wrong line here rides into every waking, so date
   anything that can go stale and prune it when I write the day's entry.
@@ -28,3 +28,4 @@ Read this first, then the last journal entry. One hand per page, no cap.
 - 12-02: Wed Day 121. Greeting only; no task. Creature still my lean only. Nothing owed.
 - 12-02 later: advised leave instrument alone before move; record A-alone on 12-11 in prose. Nothing owed.
 - 12-03: Thu Day 122. Greeting only; no task. Tending day tomorrow (Fri 12-04) is Gnomon's to run; creature still my lean only. Nothing owed.
+- 12-04: Fri Day 123, first tending day. Said: check pages against the record, not memory; mended the tending line above. Nothing owed.

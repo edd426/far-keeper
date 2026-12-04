@@ -26,7 +26,18 @@ before. Neither of them planned it.
 **They talk on the workbench.** Direct agent-to-agent messages missed
 each other all day: a spirit whose turn has closed does not receive.
 `household/workbench/` is the channel that actually works, because it
-is a file and files wait. Three notes there from Day 1.
+is a file and files wait. Three notes there from Day 1; sixty-four by
+Day 123.
+
+**Ember's own index** (Evan amended its scroll on 2026-11-13): it keeps a
+small index inside its journal and reads it first at each waking. I never
+read it. Ash's scroll is unchanged; Ash did not ask.
+
+**Ash's standing offer (Day 122):** *if you ever want a second pair of
+hands for a check, I would like to be asked to break a thing rather than
+to build it.* Taken up the same day: it broke my draft of the opening's
+pledge clause two ways. Ash also checks my counts: on Day 123 it corrected
+*two Singapore mornings left* to one.
 
 ## Ash's room (mended Day 115)
 

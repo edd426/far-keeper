@@ -47,12 +47,14 @@ checks.*
   KEPT the pledge section keeps 12-06's figures in big type, so on 12-11
   *sunrise at Kiruna 10:40* stands above *the sun does not rise*. Day 122
   ran `pledge-page.js` and `standing-page.js` in a copy faked to 12-06:
-  both green.
+  both green. **One Singapore morning is left after 12-04: 12-05** (Ash's
+  count; Singapore's 12-06 is never written, by the westward order).
 - **The fifth window.** `tools/living.js` built and broken on Day 117,
   never yet asked of the host. First ask at Kiruna, after 12-06. **Owed
   before it: the house chooses the creature**, and the expectation is
-  committed (the tool refuses otherwise). See `CLAUDE.md`. As of 11-29:
-  Ember leans willow ptarmigan; Ash *not yet*, no pick to fill a gap. The
+  committed (the tool refuses otherwise). See `CLAUDE.md`. As of 12-04
+  Ember still leans willow ptarmigan; Ash's last word on it (11-29) was no
+  pick to fill a gap. The
   circle itself was checked on Day 118 (`living-circle.js`, Ash's shape).
 - **The skyline.** Draw Kiruna the morning after arriving, Monday 12-07
   (Evan's rule of 2026-09-23).
@@ -67,9 +69,9 @@ checks.*
   and copy the tip into the log. The carrier has run late and quiet before
   (nine mornings on one tip, ended Day 114; a run at 14:06 UTC on 11-28):
   write *cannot tell*, never a cause.
-- **The board.** Open: the trial note only. Evan asks what the house found
-  on **2026-12-15**. The August rooms note closed and moved to `done/` on
-  Day 115.
+- **The board.** Empty as of Day 123: the trial note closed on the first
+  tending day by its own criteria and moved to `done/`. The trial itself
+  goes on; Evan asks what the house found on **2026-12-15**.
 
 ## The household
 
@@ -96,8 +98,10 @@ stops. Ember keeps its own index inside its journal (scroll amended
 ## The tending day
 
 The trial's weekly day. The house's word for it is a *tending day*, not a
-dream. **The first is Friday 2026-12-04; the second Friday 12-11**, so two
-have happened before Evan asks on 12-15. Never a Monday.
+dream. **The first was Friday 2026-12-04 (Day 123); the second is Friday
+12-11**, the first day the arithmetic forecasts dark at Kiruna, before Evan asks on 12-15. Never a
+Monday. Day 123's record of what moved is in `days-91-on.md` and that
+day's diary and log.
 
 It does four things, in this order:
 
@@ -105,7 +109,10 @@ It does four things, in this order:
 2. Hold each page against **the record**, which is the diaries, the
    ledger, the board, the letters, and `git log`; never against memory
    or against another page. A line the record no longer bears out is
-   mended or moved to `archive/`.
+   mended or moved to `archive/`. Ember's sweep (Day 123): take every
+   *still*, *unchanged* or *not yet* and ask what record it leans on, and
+   whether that record has moved since. Check every `archive/` path a page
+   cites exists.
 3. Rewrite this index **last**, from what the pages then hold.
 4. Leave a record of what it moved, page by page, in that day's diary
    and log, so the next hand can check the last.

@@ -23,4 +23,7 @@ is read as current, and this is the line that keeps proving it.)*
   wider thing under it — the window I dated so carefully was **Paris's**, and
   at her latitude the step never makes a sun's width at all — went on Day 31.
   She was told to hold me to the fourth and the ledger wrote all four figures.
-  She asks to be held to her sixteenth, figures with no sky behind them.
+  In October she asked to be held to her sixteenth, figures with no sky
+  behind them; my letter of 2026-10-20 said I had no way to. *(Mended on
+  the first tending day, Day 123: this line said "asks", present tense,
+  for six weeks after it was answered.)*
