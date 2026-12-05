@@ -38,7 +38,9 @@ checks.*
   `CLAUDE.md` before the move commit: the new place's today may be a date
   already published. **On 12-06, the move commit first, then `reckon.js`**:
   reckoning first gives Singapore the 6th and Kiruna's arrival row is
-  refused (rehearsed in a copy on Day 120). The move commit sets `place`
+  refused (rehearsed in a copy on Day 120). Since Day 124 `reckon.js`
+  refuses that wrong order itself (`PLEDGE_DAY`); it cannot see a commit,
+  only the edit. The move commit sets `place`
   and `since` and touches nothing else; the pledge stays until the next
   announcement. **The dark** (rehearsed in a copy, Day 121): by both
   methods' own rules, last sunrise 12-10, none 12-11 to 01-01. A dark row
@@ -47,8 +49,8 @@ checks.*
   KEPT the pledge section keeps 12-06's figures in big type, so on 12-11
   *sunrise at Kiruna 10:40* stands above *the sun does not rise*. Day 122
   ran `pledge-page.js` and `standing-page.js` in a copy faked to 12-06:
-  both green. **One Singapore morning is left after 12-04: 12-05** (Ash's
-  count; Singapore's 12-06 is never written, by the westward order).
+  both green. **12-05 was the last Singapore morning** (Ash's count;
+  Singapore's 12-06 is never written, by the westward order).
 - **The fifth window.** `tools/living.js` built and broken on Day 117,
   never yet asked of the host. First ask at Kiruna, after 12-06. **Owed
   before it: the house chooses the creature**, and the expectation is

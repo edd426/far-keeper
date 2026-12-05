@@ -32,6 +32,10 @@
 // exit 2, unless `--leave-gap` is given (Day 67; the note above the gate in
 // `main`, and `tools/gap-behind.sh`).
 //
+// A write on the pledged morning, while the tower still stands where it was,
+// is refused PLEDGE_DAY, exit 2, unless `--before-move` is given (Day 124;
+// the note above the gate in `main`).
+//
 // The ledger is cold. An entry that has been written is never rewritten by
 // this tool — not to correct it, not to improve it. If the arithmetic
 // changes under us, the right outcome is that --verify starts failing
@@ -49,7 +53,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const LEDGER = path.join(ROOT, 'reckoning', 'ledger.json');
-const { reckon, STANDING, todayAt, samePlace, METHOD, CLAIM_INTRODUCED, claimApplies,
+const { reckon, STANDING, todayAt, samePlace, pledgeStanding, METHOD, CLAIM_INTRODUCED, claimApplies,
         deepDifferences, deepPathCount, methodStanding } =
   require(path.join(ROOT, 'reckoning', 'reckoning.js'));
 
@@ -650,6 +654,22 @@ function refuseNotToday(date, today) {
   console.error('reckon: days the tower actually had.');
 }
 
+// The refusal for the pledged morning (Day 124). It names both orders,
+// because which one is right depends on the direction of the move, and
+// this tool does not judge that; `CLAUDE.md`, *The crossing*, does.
+function refusePledgeDay(pledge, date) {
+  console.error(`reckon: PLEDGE_DAY — today, ${date} at ${STANDING.place.name}, is the morning this tower`);
+  console.error(`reckon: pledged to stand in ${pledge.place.name}, and STANDING still says ${STANDING.place.name},`);
+  console.error(`reckon: where it has stood since ${STANDING.since}, before the word was given on ${pledge.announced}.`);
+  console.error('reckon: Nothing is written. Westward, the move commit comes first and this tool');
+  console.error('reckon: after it: reckon here first and the new place\'s same date is');
+  console.error('reckon: ALREADY_PUBLISHED, and its first row is lost (CLAUDE.md, The crossing).');
+  console.error('reckon: Eastward, or if the move is put off, a row here first is the right');
+  console.error('reckon: order: run again with --before-move.');
+  console.error('reckon: This tool reads STANDING from the file, not from git: it cannot see');
+  console.error('reckon: whether the move is committed, only whether it has been made.');
+}
+
 // The dates strictly between the greatest date in the ledger and `date`.
 // Day counts through Date.UTC, never string arithmetic, so a month's end, a
 // year's end and a leap day are the calendar's business and not this file's.
@@ -691,7 +711,7 @@ function refuseGapBehind(behind, date) {
 }
 
 function printUsage() {
-  console.log('usage: reckon.js [--verify | [YYYY-MM-DD] [--leave-gap] | -h | --help]');
+  console.log('usage: reckon.js [--verify | [YYYY-MM-DD] [--leave-gap] [--before-move] | -h | --help]');
   console.log('');
   console.log('  reckon.js              write today\'s reckoning to the ledger');
   console.log('  reckon.js YYYY-MM-DD   the same, but say which day you believe it is');
@@ -701,6 +721,9 @@ function printUsage() {
   console.log('  reckon.js --leave-gap  write today even though it leaves a date unclaimed');
   console.log('                         behind it (without it, such a write is refused');
   console.log('                         GAP_BEHIND, and nothing is written)');
+  console.log('  reckon.js --before-move  write at the old place on a pledged morning before');
+  console.log('                         the move commit (without it, that write is refused');
+  console.log('                         PLEDGE_DAY; westward the move commit comes first)');
   console.log('  reckon.js --verify     audit the ledger against today\'s arithmetic');
   console.log('  reckon.js -h, --help   show this message');
 }
@@ -716,6 +739,7 @@ function main(argv) {
   // The guard is: what can we accept before writing to a cold record?
   let hasVerify = false;
   let leaveGap = 0;
+  let beforeMove = 0;
   const dateArgs = [];
   const unknownArgs = [];
 
@@ -724,6 +748,8 @@ function main(argv) {
       hasVerify = true;
     } else if (arg === '--leave-gap') {
       leaveGap += 1;
+    } else if (arg === '--before-move') {
+      beforeMove += 1;
     } else if (isCalendarDate(arg)) {
       dateArgs.push(arg);
     } else {
@@ -765,6 +791,14 @@ function main(argv) {
   }
   if (leaveGap && hasVerify) {
     console.error('reckon: INVALID — --leave-gap is about a write, and --verify writes nothing.');
+    process.exit(2);
+  }
+  if (beforeMove > 1) {
+    console.error('reckon: INVALID — --before-move given more than once.');
+    process.exit(2);
+  }
+  if (beforeMove && hasVerify) {
+    console.error('reckon: INVALID — --before-move is about a write, and --verify writes nothing.');
     process.exit(2);
   }
 
@@ -903,6 +937,52 @@ function main(argv) {
   // Sunday is not in the record afterwards — the commits are its only
   // witness (Day 18) — and a gap left *ahead* of the newest row, after the
   // last morning anyone ran this, is not inside anything it can look at.
+  // ---- PLEDGE_DAY: the pledged morning, and the tower has not moved ----
+  //
+  // Day 124, the last Singapore morning. A westward move must be committed
+  // before this tool runs, or the old place claims the day and the new
+  // place's same date is ALREADY_PUBLISHED (rehearsed in a copy, Day 120).
+  // Until today only a paragraph in CLAUDE.md held that order.
+  //
+  // It fires when `pledgeStanding` says PLEDGED (the tower is not yet in
+  // the place it named), the tower has not moved since the word was given,
+  // and today, by the standing place's own clock (the
+  // same clock this row is dated by, and the same one `pledgeStanding`
+  // reads), is the pledge's `on`. Not on BROKEN days: those are true rows
+  // at the place the tower is in, and the page already accuses. Not on
+  // KEPT: that is the morning after the move commit, and the write is
+  // the point.
+  //
+  // `--before-move` lets the old place write anyway, for when that order is
+  // the lawful one: eastward (reckon at the old place, move, reckon again),
+  // or a move put off. Given on a morning it is not needed, it changes
+  // nothing and says so, rather than refusing a keeper who is doing the
+  // eastward order right on a day the old clock is still behind.
+  //
+  // What it cannot see (Ember's): it reads STANDING from the working file,
+  // so an edited-but-uncommitted move counts as made. It holds the order
+  // of the edit and the write, never that the move was committed first.
+  // And it does not know which way the move goes; a move-rehearsal copy
+  // run on a pledged morning would be refused here too, which is loud and
+  // harmless (nothing written).
+  const pledgeNow = pledgeStanding(STANDING, date);
+  // `since < announced` is Ash's (Day 124, breaking it): a tower that moved
+  // after the word was given, to somewhere other than the place it named,
+  // has moved; that row is the truth of a decision STANDING already shows,
+  // and the refusal's *still* would be false of it. The gate is for the
+  // tower that has not moved since it gave its word. The same comparison
+  // `pledgeStanding` makes for KEPT, so the two cannot disagree about
+  // what counts as having moved after the word.
+  const pledgeDay = pledgeNow && pledgeNow.state === 'PLEDGED' && date === pledgeNow.pledge.on &&
+                    STANDING.since < pledgeNow.pledge.announced;
+  if (pledgeDay && !beforeMove) {
+    refusePledgeDay(pledgeNow.pledge, date);
+    process.exit(2);
+  }
+  if (beforeMove && !pledgeDay) {
+    console.log(`reckon: --before-move: ${date} at ${STANDING.place.name} is not a pledged morning before a move, so the flag changed nothing.`);
+  }
+
   const behind = unclaimedBehind(entries, date);
   if (behind.dates.length > 0 && !leaveGap) {
     refuseGapBehind(behind, date);

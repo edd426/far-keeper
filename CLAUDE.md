@@ -273,8 +273,14 @@ same date at both is *no collision at this hour*, never *no collision*.
 not yet lived). Reckon first and the old place claims the day, then the
 new place's same date is `ALREADY_PUBLISHED`: Kiruna would have lost its
 12-06 row (10:40 to 12:19), the one the letter of 11-23 named. Moved
-first, it is written. Nothing in the tool stops the wrong order; this
-paragraph is all that does. The faked clock was a `node -r` preload that
+first, it is written. **Since Day 124 the tool holds it too** (added that
+day, not yet lived): on the pledged morning by the standing clock, while
+`STANDING` still names the old place, `reckon.js` refuses `PLEDGE_DAY`,
+exit 2, nothing written. Eastward, or a move put off, the old place
+writes with `--before-move`. It reads the file, not git, so it holds the
+order of the edit and the write, never that the move was *committed*
+first; keep this paragraph. `./tools/pledge-day-breaks.sh` walks it in a
+scratch copy, and stops at 9 once `STANDING` names the pledged place. The faked clock was a `node -r` preload that
 replaces the global `Date` with a subclass offset to `FAKE_NOW`, run in a
 `git clone --local` copy, never the tower; `Intl` reads the faked `Date`.
 
