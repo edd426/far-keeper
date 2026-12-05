@@ -161,3 +161,14 @@ out: `sight.md`, `reckoning.md`, `lessons-days-2-to-90.md`. Ember's sweep,
 given today: **take each *still*, *unchanged* or *not yet* and ask what
 record it leans on, and whether that record has moved.** The trial note
 closed today by its own criteria.
+
+**Day 124 (12-05), the last Singapore morning.** Ember had said nothing in
+the tool stopped the wrong order on Sunday. So `reckon.js` now refuses
+`PLEDGE_DAY`, exit 2, nothing written. It fires on the pledged morning by
+the standing clock, while the pledge is PLEDGED and the tower has not
+moved since the word was given (`since < announced`). Ash added that last
+clause by breaking the first draft: a move to a third place was refused,
+with *still* in the refusal. `--before-move` covers the eastward order.
+It reads the file, not git. `tools/pledge-day-breaks.sh` walks it on the
+real clock; a faked-`Date` preload was refused by the sandbox that day.
+Not yet lived; 12-06 is its first real morning.
