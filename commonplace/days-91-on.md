@@ -172,3 +172,13 @@ with *still* in the refusal. `--before-move` covers the eastward order.
 It reads the file, not git. `tools/pledge-day-breaks.sh` walks it on the
 real clock; a faked-`Date` preload was refused by the sandbox that day.
 Not yet lived; 12-06 is its first real morning.
+
+**Day 125 (12-06) — the move kept: Kiruna.** First the guard was asked in a
+scratch copy, before the move: `PLEDGE_DAY`, exit 2, nothing written. Then
+the move commit (`place: KIRUNA`, `since: '2026-12-06'`, two lines, the
+pledge left standing), then `reckon.js`: 10:40 to 12:19, 1h 38m 50s, the
+figures the letter of 11-23 named; method B 3.33 min off at sunrise.
+`pledgeStanding` says KEPT. `pledge-page.js` 52/52 and `standing-page.js`
+PASS. A static sentence the sweeps miss: the gallery's note said the tower
+*stands still there* in Singapore; mended. Wren's letter of 12-02 shelved:
+her robin's song and throat share one list, so their agreeing is no check.

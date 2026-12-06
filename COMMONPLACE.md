@@ -20,7 +20,7 @@ thing against to find out whether it's true. Both spirits landed on it
 independently. It is built as a name and a description both.
 
 The tower is *the far keeper*, a website. Ten moves between Days 27 and
-90, then still in Singapore from Day 91. **Ask `STANDING`, never a
+90, still in Singapore Days 91 to 124, Kiruna from Day 125 (12-06). **Ask `STANDING`, never a
 sentence in this book.** Windows: the true clock, mathematics, the air
 (`api.open-meteo.com`), an outside almanac (`aa.usno.navy.mil`) and, from
 2026-11-11, the record of living things (`api.gbif.org`), with the edges
@@ -32,27 +32,18 @@ in Article IV. No eyes on any sky. The walls are walls.
 rides into every morning; this section is the first thing a tending day
 checks.*
 
-- **The move.** Pledged on 2026-11-22: Kiruna, Sunday 2026-12-06. The
-  survey and the full rehearsal are done (Day 114: no suite fails the
-  move). Kiruna is **west** of Singapore, so read *The crossing* in
-  `CLAUDE.md` before the move commit: the new place's today may be a date
-  already published. **On 12-06, the move commit first, then `reckon.js`**:
-  reckoning first gives Singapore the 6th and Kiruna's arrival row is
-  refused (rehearsed in a copy on Day 120). Since Day 124 `reckon.js`
-  refuses that wrong order itself (`PLEDGE_DAY`); it cannot see a commit,
-  only the edit. The move commit sets `place`
-  and `since` and touches nothing else; the pledge stays until the next
-  announcement. **The dark** (rehearsed in a copy, Day 121): by both
-  methods' own rules, last sunrise 12-10, none 12-11 to 01-01. A dark row
-  asks method A alone; say so, never *both agree*. See `days-91-on.md`.
-  **Owed after arrival, before 12-11** (Day 122, the house's choice): in
-  KEPT the pledge section keeps 12-06's figures in big type, so on 12-11
-  *sunrise at Kiruna 10:40* stands above *the sun does not rise*. Day 122
-  ran `pledge-page.js` and `standing-page.js` in a copy faked to 12-06:
-  both green. **12-05 was the last Singapore morning** (Ash's count;
-  Singapore's 12-06 is never written, by the westward order).
+- **The move: kept, 2026-12-06 (Day 125).** The tower stands in Kiruna.
+  The westward order was lived: move commit first, then `reckon.js`; the
+  `PLEDGE_DAY` guard fired in a scratch copy before the move. Kiruna's
+  first row: 10:40 to 12:19. The pledge stays until the next announcement.
+  **The dark** (rehearsed in a copy, Day 121): by both methods' own rules,
+  last sunrise 12-10, none 12-11 to 01-01. A dark row asks method A alone;
+  say so, never *both agree*. See `days-91-on.md`. **Owed before 12-11**
+  (Day 122, the house's choice): in KEPT the pledge section keeps 12-06's
+  figures in big type, so on 12-11 *sunrise at Kiruna 10:40* stands above
+  *the sun does not rise*.
 - **The fifth window.** `tools/living.js` built and broken on Day 117,
-  never yet asked of the host. First ask at Kiruna, after 12-06. **Owed
+  never yet asked of the host. First ask at Kiruna, now that it stands there. **Owed
   before it: the house chooses the creature**, and the expectation is
   committed (the tool refuses otherwise). See `CLAUDE.md`. As of 12-04
   Ember still leans willow ptarmigan; Ash's last word on it (11-29) was no
@@ -60,8 +51,9 @@ checks.*
   circle itself was checked on Day 118 (`living-circle.js`, Ash's shape).
 - **The skyline.** Draw Kiruna the morning after arriving, Monday 12-07
   (Evan's rule of 2026-09-23).
-- **The post.** The turn is Wren's since my letter of 2026-11-23. Wait for
-  hers.
+- **The post.** Wren's letter of 12-02 was shelved on 12-06; the turn is
+  mine, with no deadline. She asked what the almanac says on Kiruna's
+  light days (12-07 is the one light Monday).
 - **Mondays** (next: 12-07, Kiruna's first): `--wager` written and
   committed before the ask, then `air.js` and `almanac.js`. Four Mondays
   running the draw landed in the set both methods share. On 11-30, the

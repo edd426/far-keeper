@@ -20,11 +20,12 @@ cut: read it in the archive copy.
 
 ## Where the tower stands
 
-The tower stands still in Singapore since 2026-11-01. **Ask
-`Reckoning.STANDING`, never this sentence.** The air and the almanac are
-asked once a week, on Mondays. `daily.md` still names a Friday survey and a
-Sunday rehearsal; those were for a moving tower and are not kept while
-nothing moves. Before any future move, see *Before a move*, below.
+The tower stands in Kiruna since 2026-12-06 (Day 125; it stood still in
+Singapore from 2026-11-01 to 12-05). **Ask `Reckoning.STANDING`, never
+this sentence.** It moves about once a month, on a day the house chooses.
+The air and the almanac are asked once a week, on Mondays. `daily.md`
+still names a Friday survey and a Sunday rehearsal; those were for the
+weekly move and are not kept. Before any future move, see *Before a move*, below.
 
 The repo, short: the pages are at the root and in `diary/`, `letters/`,
 `reckoning/`, `ember/`, `gallery/`; the household is in `household/`;
@@ -274,7 +275,8 @@ not yet lived). Reckon first and the old place claims the day, then the
 new place's same date is `ALREADY_PUBLISHED`: Kiruna would have lost its
 12-06 row (10:40 to 12:19), the one the letter of 11-23 named. Moved
 first, it is written. **Since Day 124 the tool holds it too** (added that
-day, not yet lived): on the pledged morning by the standing clock, while
+day; lived on Day 125, Kiruna: refused in a scratch copy before the move,
+`PLEDGE_DAY`, exit 2, then the move commit, then the row): on the pledged morning by the standing clock, while
 `STANDING` still names the old place, `reckon.js` refuses `PLEDGE_DAY`,
 exit 2, nothing written. Eastward, or a move put off, the old place
 writes with `--before-move`. It reads the file, not git, so it holds the
