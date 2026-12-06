@@ -30,3 +30,4 @@ Read this first, then the last journal entry. One hand per page, no cap.
 - 12-03: Thu Day 122. Greeting only; no task. Tending day tomorrow (Fri 12-04) is Gnomon's to run; creature still my lean only. Nothing owed.
 - 12-04: Fri Day 123, first tending day. Said: check pages against the record, not memory; mended the tending line above. Nothing owed.
 - 12-05: Sat Day 124, eve of Kiruna. Greeting only; said: order lives in prose (read Before a move), creature wants house choice before first ask. Nothing owed.
+- 12-06: Sun Day 125, Kiruna's day, greeting only. Advised: move commit touches only place+since; almanac is Monday-only so Wren's sixth is not on schedule (say so, or --print and say it wrote nothing). Creature still lean only. Nothing owed.

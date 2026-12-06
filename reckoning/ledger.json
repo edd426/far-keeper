@@ -11666,5 +11666,104 @@
       "changeSinceYesterdayMinutes": -0.01774259584203719
     },
     "publishedAt": "2026-12-05T03:02:42Z"
+  },
+  {
+    "date": "2026-12-06",
+    "method": 2,
+    "place": {
+      "name": "Kiruna",
+      "latitude": 67.8558,
+      "longitude": 20.2253,
+      "zone": "Europe/Stockholm"
+    },
+    "sunrise": "10:40",
+    "sunset": "12:19",
+    "solarNoon": "11:30",
+    "utcOffsetMinutes": 60,
+    "dayLengthMinutes": 98.8362735278564,
+    "dayLength": "1h 38m 50s",
+    "changeSinceYesterdayMinutes": -12.288814170580281,
+    "risingPointDegrees": 168.55215980616308,
+    "settingPointDegrees": 191.34722044019793,
+    "risingPointTomorrowDegrees": 170.07593635267978,
+    "risingPointStepArcminutes": 91.42659279100201,
+    "risingPointStepSunWidths": 2.8570810247188128,
+    "sunHighestDegrees": -0.3712438563965744,
+    "sunLowestDegrees": -44.717842637907644,
+    "horizon": {
+      "zenith": 90.833,
+      "obstructionDegrees": 0,
+      "dipDegrees": 0
+    },
+    "working": {
+      "julianDay": 2461380.5,
+      "julianCentury": 0.2692813141683778,
+      "eccentricity": 0.01669730503407191,
+      "horizonZenithDeg": 90.833,
+      "horizonSensitivitySecondsPerArcminute": -53.24711766914106,
+      "epochCorrectionSecondsSunrise": 160.95961107326275,
+      "epochCorrectionSecondsSunset": -164.87004568504972,
+      "sunriseUTCMinutes": 580.4702674815377,
+      "sunsetUTCMinutes": 679.3065410093941,
+      "atSunrise": {
+        "julianDay": 2461380.9031043523,
+        "julianCentury": 0.2692923505640602,
+        "meanLongitudeDeg": 255.19841162397097,
+        "meanAnomalyDeg": 331.79796952184006,
+        "equationOfCentreDeg": -0.9211113751947714,
+        "apparentLongitudeDeg": 254.27440688976344,
+        "obliquityDeg": 23.437865299941585,
+        "declinationDeg": -22.511365407451535,
+        "equationOfTimeMinutes": 9.007824596103456,
+        "hourAngleDeg": 12.405176980589715,
+        "solarNoonUTCMinutes": 630.0909754038966,
+        "passes": 5,
+        "lastMoveSeconds": 0
+      },
+      "atSunset": {
+        "julianDay": 2461380.9717406533,
+        "julianCentury": 0.26929422972356665,
+        "meanLongitudeDeg": 255.26606281314344,
+        "meanAnomalyDeg": 331.8656174792595,
+        "equationOfCentreDeg": -0.9190936834118782,
+        "apparentLongitudeDeg": 254.34407601661803,
+        "obliquityDeg": 23.437865180488902,
+        "declinationDeg": -22.519478033375517,
+        "equationOfTimeMinutes": 8.978742799414832,
+        "hourAngleDeg": 12.296620952202225,
+        "solarNoonUTCMinutes": 630.1200572005852,
+        "passes": 5,
+        "lastMoveSeconds": 0
+      },
+      "atSolarNoon": {
+        "julianDay": 2461380.937573316,
+        "julianCentury": 0.26929329427285537,
+        "meanLongitudeDeg": 255.2323858672462,
+        "meanAnomalyDeg": 331.83194214213836,
+        "equationOfCentreDeg": -0.920098265277357,
+        "apparentLongitudeDeg": 254.30939436644746,
+        "obliquityDeg": 23.437865239953815,
+        "declinationDeg": -22.515443856396576,
+        "equationOfTimeMinutes": 8.993224803982972,
+        "hourAngleDeg": 12.350721739372915,
+        "solarNoonUTCMinutes": 630.105575196017,
+        "passes": 3,
+        "lastMoveSeconds": 9.588916327629704e-7
+      }
+    },
+    "crossCheck": {
+      "method": "USNO Almanac for Computers",
+      "sunrise": "10:37",
+      "sunset": "12:20",
+      "sunriseDifferenceMinutes": 3.3282399321290086,
+      "sunsetDifferenceMinutes": -0.5143056039016756,
+      "sunriseGapMinutes": 3.3282399321290086,
+      "sunsetGapMinutes": -0.5143056039016756,
+      "beyondBound": false,
+      "maxGapMinutes": 60,
+      "dayLengthMinutes": 102.67881906388709,
+      "changeSinceYesterdayMinutes": -12.114740366180854
+    },
+    "publishedAt": "2026-12-06T03:03:49Z"
   }
 ]
