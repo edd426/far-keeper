@@ -52,6 +52,9 @@ const LETTERS = [
   { left: "2026-11-23", shelved: "2026-11-23",
     line: "the tower stopped in Singapore and has given its word for Kiruna, where the dark begins inside the stay",
     path: "out/2026-11-23-the-tower-stopped-and-gave-its-word.md" },
+  { left: "2026-12-02", shelved: "2026-12-06",
+    line: "the pipe swung a week early, the frost came as she said, and a robin whose song and throat cannot disagree",
+    path: "in/2026-12-02-the-pipe-swung-a-week-early.md" },
 ];
 
 // The same arithmetic scripts/build.sh runs over the diary's filenames, so the
