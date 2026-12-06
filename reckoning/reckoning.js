@@ -1188,8 +1188,8 @@
   };
 
   var STANDING = {
-    place: SINGAPORE,
-    since: '2026-11-01',
+    place: KIRUNA,
+    since: '2026-12-06',
     pledge: {
       place: KIRUNA,
       on: '2026-12-06',
