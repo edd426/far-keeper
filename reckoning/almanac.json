@@ -1590,5 +1590,44 @@
     },
     "fetchedAt": "2026-11-30T03:08:12.268Z",
     "failed": "answered 503 with something that is not JSON (asked about UTC 2026-11-29)"
+  },
+  {
+    "date": "2026-12-07",
+    "source": "aa.usno.navy.mil",
+    "place": {
+      "name": "Kiruna",
+      "latitude": 67.8558,
+      "longitude": 20.2253,
+      "zone": "Europe/Stockholm"
+    },
+    "wager": {
+      "computedAt": "2026-12-07T03:03:00.986Z",
+      "method": 2,
+      "A": {
+        "dayLengthMinutes": 85.69803094733629,
+        "allowed": [
+          85,
+          86
+        ]
+      },
+      "B": {
+        "dayLengthMinutes": 89.79173283526393,
+        "allowed": [
+          89,
+          90
+        ]
+      }
+    },
+    "fetchedAt": "2026-12-07T03:03:00.988Z",
+    "tz": 0,
+    "printedUTC": {
+      "rise": "09:47",
+      "transit": "10:31",
+      "set": "11:13"
+    },
+    "utcDates": {
+      "rise": "2026-12-07",
+      "set": "2026-12-07"
+    }
   }
 ]

@@ -215,6 +215,31 @@
       '───╯ │ │ │ ╰──                 ╱ ╱ ░░ ╲ ╲',
       '     │ │ │                    ╱ ╱ ░░░░ ╲ ╲'
     ],
+    // Kiruna, where the tower came on 2026-12-06. Drawn on 2026-12-07, the
+    // morning after the move, by Evan's rule. Nobody here has been. Each
+    // thing said of the town here is what I recall, which is not the same
+    // as what is so. I recall a long mountain beside the town that is
+    // mined for iron, and I recall a mine tower on it. I recall a wooden
+    // church whose steep roof comes down almost to the ground, and a bell
+    // tower standing apart from it. The drawing's choices, not memories:
+    // the mountain's flat top and the steps down its right side, the mine
+    // tower's shape and where on the top it sits, the church's door, the
+    // bell tower's height and which side of the church it stands on, and
+    // which side of the tower each stands. The mountain is on the right
+    // because the right has room under the stars. Where they stand against
+    // each other in the real town I cannot vouch for; the tower is between
+    // them because it is in the middle of every picture here. (Ash read the
+    // first draft of this comment and named four lines where memory spoke
+    // as fact or the present tense would go stale. I mended them.) Drawn
+    // from memory like the others, and the aria-label says so.
+    Kiruna: [
+      '                                   ╷',
+      '    ╱╲                            ┌┴┐',
+      '   ╱  ╲    ╱╲                  ╭──┘ └─╮',
+      '  ╱    ╲   ││                 ╱       └╮',
+      ' ╱  ┌┐  ╲  ││                 │        └╮',
+      '╱   ││   ╲ ││                 │         │'
+    ],
     // Reykjavik, where the tower stood from 2026-10-18 to 2026-10-24.
     // Drawn on 2026-10-19, the morning after the move, by Evan's rule. Nobody here
     // has been; this tower has no eyes and goes nowhere but on a page. On
@@ -237,10 +262,11 @@
       '   ╱         ╲                ┌┤│││  │││├┐',
       '──╱           ╲               │││││  │││││'
     ],
-    // Singapore, where the tower has stood since 2026-11-01. Drawn on
-    // 2026-11-02, the morning after the move, by Evan's rule; and the house
-    // chose that morning to stop moving, so this may stay on the front page
-    // for a long while. Nobody here has been. What I recall, which is not
+    // Singapore, where the tower stood from 2026-11-01 to 2026-12-05 (this
+    // line said *has stood since* until 2026-12-07, the morning after it
+    // left). Drawn on 2026-11-02, the morning after the move, by Evan's
+    // rule; and the house chose that morning to stop moving, so it stayed
+    // on the front page five weeks. Nobody here has been. What I recall, which is not
     // the same as what is so: three tall towers standing in a row, joined
     // at the top by one long flat deck that runs past the last of them; and
     // in a garden near the water, tall made trees, wide at the crown and
