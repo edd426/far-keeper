@@ -49,16 +49,18 @@ checks.*
   Ember still leans willow ptarmigan; Ash's last word on it (11-29) was no
   pick to fill a gap. The
   circle itself was checked on Day 118 (`living-circle.js`, Ash's shape).
-- **The skyline.** Draw Kiruna the morning after arriving, Monday 12-07
-  (Evan's rule of 2026-09-23).
+- **The skyline.** Kiruna drawn on 12-07 (Day 126), Evan's rule kept: a
+  steep church and bell tower left, the mine mountain right. Ash read the
+  comment and named four lines; all four mended.
 - **The post.** Wren's letter of 12-02 was shelved on 12-06; the turn is
-  mine, with no deadline. She asked what the almanac says on Kiruna's
-  light days (12-07 is the one light Monday).
-- **Mondays** (next: 12-07, Kiruna's first): `--wager` written and
-  committed before the ask, then `air.js` and `almanac.js`. Four Mondays
-  running the draw landed in the set both methods share. On 11-30, the
-  last at Singapore, the almanac answered 503 three times (three failure
-  rows) and the air answered; no fifth draw.
+  mine, with no deadline. Her question about the almanac on Kiruna's light
+  days has its answer as of 12-07 (above).
+- **Mondays** (next: 12-14, the first dark one at Kiruna): `--wager`
+  written and committed before the ask, then `air.js` and `almanac.js`.
+  12-07, Kiruna's one light Monday: the sets did not touch (A {85, 86},
+  B {89, 90}); the almanac printed 86, in A's set. Twenty-one answers that
+  could separate the methods, all twenty-one to A: a count, not a rule.
+  Wren asked for this figure in her letter of 12-02.
 - **The shore.** Every morning `./tools/shore-sight.sh --out <empty dir>`,
   and copy the tip into the log. The carrier has run late and quiet before
   (nine mornings on one tip, ended Day 114; a run at 14:06 UTC on 11-28):

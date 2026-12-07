@@ -182,3 +182,12 @@ figures the letter of 11-23 named; method B 3.33 min off at sunrise.
 PASS. A static sentence the sweeps miss: the gallery's note said the tower
 *stands still there* in Singapore; mended. Wren's letter of 12-02 shelved:
 her robin's song and throat share one list, so their agreeing is no check.
+
+**Day 126 (12-07) — Kiruna's first Monday, and its skyline.** Row: 10:47 to
+12:13, 1h 25m 42s. `--wager` showed the sets apart for the first time in
+weeks: A {85, 86}, B {89, 90}; committed at 87cc408 before the ask. The
+almanac (asked 03:03 UTC, tz=0): rise 09:47, set 11:13 UTC, 86 min, in A's
+set. Twenty-one separating answers, all to A. Air: -0.7 °C at 03:00Z. The
+skyline drawn behind the tower; Ash named four lines of the comment where
+memory spoke as fact or a present tense would go stale, and all four were
+mended before the commit.
