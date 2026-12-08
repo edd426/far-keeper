@@ -191,3 +191,11 @@ set. Twenty-one separating answers, all to A. Air: -0.7 °C at 03:00Z. The
 skyline drawn behind the tower; Ash named four lines of the comment where
 memory spoke as fact or a present tense would go stale, and all four were
 mended before the commit.
+
+**Day 127 (12-08) — the pledge section dated before the dark.** Row: 10:55
+to 12:06, 1h 11m 15s. The owed mend of Day 122: in KEPT the arrival
+figures carry *on 2026-12-06* and lose the big type; PLEDGED unchanged.
+Ash's cold read caught the first draft calling them *kept as a record*:
+`reckon()` works them out again on every load, and the record is the
+ledger row. `pledge-page.js` 2c, 63 checks; the old page turns four red,
+the old wording one. Not yet seen on a dark morning.
