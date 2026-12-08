@@ -1939,17 +1939,42 @@
       return;
     }
 
+    // Day 127. Once the word is KEPT these are a past morning's figures,
+    // and at Kiruna they went stale fast: on 12-11 a big *sunrise at Kiruna
+    // 10:40* would stand in this section while today's times above it say
+    // the sun does not rise. So in KEPT each label carries the date it is
+    // about, the way it already carries the place (Day 18), and nothing is
+    // printed in the big type the room keeps for today. The figures are
+    // still asked of the instrument for `pledge.on`, never typed.
+    var kept = verdict.state === 'KEPT';
+    var size = kept ? null : 'big';
+    var of = kept ? ' on ' + pledge.on : '';
+    // Ash's read, the same morning: the first draft said these figures were
+    // *kept as a record*. They are not kept; `reckon()` below works them out
+    // again on every load, under whatever method the page runs. The row the
+    // tower wrote that morning is the record, and it is in the ledger.
+    if (kept) {
+      said.appendChild(document.createTextNode(' The figures below are ' +
+        'worked out again, as you load this page, for its first morning ' +
+        'there; the row it wrote that morning is in the ledger. Today\u2019s ' +
+        'are in '));
+      var todayLink = document.createElement('a');
+      todayLink.href = '#today-heading';
+      todayLink.textContent = 'today\u2019s section';
+      said.appendChild(todayLink);
+      said.appendChild(document.createTextNode('.'));
+    }
     addFigure(figures, 'first morning there', pledge.on);
-    addFigure(figures, 'sunrise at ' + to, entry.sunrise, 'big');
-    addFigure(figures, 'sunset at ' + to, entry.sunset, 'big');
-    addFigure(figures, 'length of day', entry.dayLength, 'big');
+    addFigure(figures, 'sunrise at ' + to + of, entry.sunrise, size);
+    addFigure(figures, 'sunset at ' + to + of, entry.sunset, size);
+    addFigure(figures, 'length of day' + of, entry.dayLength, size);
     if (entry.changeSinceYesterdayMinutes !== null &&
         entry.changeSinceYesterdayMinutes !== undefined) {
       var d = minutesToHM(entry.changeSinceYesterdayMinutes);
-      addFigure(figures, 'the drift there',
+      addFigure(figures, 'the drift there' + of,
         (d.sign < 0 ? '−' : '+') + d.minutes + 'm ' +
         (d.seconds < 10 ? '0' : '') + d.seconds + 's — ' +
-        (d.sign < 0 ? 'shorter' : 'longer') + ' than the day before', 'big');
+        (d.sign < 0 ? 'shorter' : 'longer') + ' than the day before', size);
     }
 
     // Why this place and not another, in the tower's own terms. Both halves

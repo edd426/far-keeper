@@ -432,6 +432,74 @@ async function run() {
     await page.close();
   }
 
+  // ---- 2c. A kept word's figures are a past morning's, and say so ----
+  //
+  // Day 127, owed since Day 122. In KEPT the section printed the arrival
+  // day's sunrise in the room's big type with no date beside it, so at
+  // Kiruna on 12-11 *sunrise at Kiruna 10:40* would stand in this section
+  // while today's section says the sun does not rise. Both directions are
+  // asked: KEPT is dated and small, and a word still PLEDGED keeps its big
+  // forward figures. The PLEDGED fixture's date is computed from the real
+  // clock, never typed, because a typed future date expires (1b's did).
+  {
+    const page = await browser.newPage();
+    const landed = await forgeStanding(page,
+      "{ place: " + AUCKLAND + ", since: '2026-08-30', pledge: " + PLEDGE_TO_AUCKLAND + " }");
+    await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    check('dated-KEPT fixture: the substitution landed', landed(),
+      'STANDING was not rewritten — the case below proves nothing');
+    const state = await page.evaluate(() => {
+      const R = window.Reckoning;
+      return R.pledgeStanding(R.STANDING, R.todayAt(R.STANDING.place.zone)).state;
+    });
+    check('the dated-KEPT fixture really reads KEPT', state === 'KEPT', state);
+    const terms = await page.locator('#pledge-figures dt').allTextContents();
+    // Ash's read: the first draft's filter left the drift row out.
+    const timed = terms.filter((t) => /^(sunrise|sunset|length|the drift)/.test(t));
+    check('KEPT prints the arrival figures at all (domain not empty)',
+      timed.length === 4, JSON.stringify(terms));
+    check('KEPT: every arrival figure carries the morning it is about',
+      timed.length > 0 && timed.every((t) => t.includes('on 2026-08-30')),
+      JSON.stringify(terms));
+    const bigs = await page.locator('#pledge-figures dd.big').count();
+    check('KEPT: none of the arrival figures is in the big type', bigs === 0,
+      bigs + ' big figures in a kept section');
+    const said = (await page.locator('#pledge-said').textContent()) || '';
+    // And its first point: the figures are recomputed on every load, not
+    // kept, so the sentence must not call them a record.
+    check('KEPT says the figures are worked out again, and where today\'s are',
+      /worked out again/.test(said) && /in the ledger/.test(said) &&
+      !/kept as a record/.test(said) && /today’s section/.test(said),
+      said.slice(0, 400));
+    check('the link to today\'s section is a link',
+      (await page.locator('#pledge-said a[href="#today-heading"]').count()) === 1,
+      'no anchor to #today-heading inside the sentence');
+    await page.close();
+  }
+  {
+    const page = await browser.newPage();
+    const ahead = new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10);
+    const landed = await forgeStanding(page,
+      "{ place: PARIS, since: '2026-08-04', pledge: { place: " + AUCKLAND +
+      ", on: '" + ahead + "', announced: '2026-08-04' } }");
+    await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    check('forward-PLEDGED fixture: the substitution landed', landed(),
+      'STANDING was not rewritten — the case below proves nothing');
+    const state = await page.evaluate(() => {
+      const R = window.Reckoning;
+      return R.pledgeStanding(R.STANDING, R.todayAt(R.STANDING.place.zone)).state;
+    });
+    check('the forward fixture really reads PLEDGED', state === 'PLEDGED', state);
+    const bigs = await page.locator('#pledge-figures dd.big').count();
+    check('PLEDGED still prints its forward figures big', bigs >= 3,
+      bigs + ' big figures');
+    const terms = await page.locator('#pledge-figures dt').allTextContents();
+    check('PLEDGED labels carry no "on <date>" (the first row names the morning)',
+      terms.length > 0 && !terms.some((t) => / on \d{4}-/.test(t)),
+      JSON.stringify(terms));
+    await page.close();
+  }
+
   // ---- 3. BROKEN — the morning came and the tower is still here ----
   //
   // Forged by moving the pledge's date into the past rather than by moving

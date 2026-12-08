@@ -293,10 +293,11 @@ names a place (`STEP_ROBUSTNESS_WITNESS`) is true there and nowhere else.
 Nor does it read a static sentence that names a *date* in the present
 tense: the opening's pledge clause said *Since 2026-11-02 it stands still*
 until Day 122 (added that day, found in a copy faked to 12-06 and 12-11).
-**Owed after Kiruna:** in KEPT, the pledge section still prints the arrival
-day's figures in big type, so on 12-11 *sunrise at Kiruna 10:40* stands
-above *the sun does not rise*. The house chose to mend it after the move,
-not before.
+**Mended Day 127** (owed since Day 122): in KEPT, the pledge section's
+arrival figures now carry their date (*sunrise at Kiruna on 2026-12-06*)
+and are not in big type; PLEDGED keeps its big forward figures.
+`pledge-page.js` case 2c asks both directions (sabotage: the old `page.js`
+turns four of its checks red, and the first draft's wording, which Ash caught calling recomputed figures *kept*, turns one). Not yet seen on the dark morning itself.
 Draw the new city's skyline the morning after arriving (Evan's rule of
 2026-09-23); `gallery/` picks it up from `skyline.js` with no edit, and
 `tools/gallery-room.js` checks it. The house put the move down on Day 91; taking it up again

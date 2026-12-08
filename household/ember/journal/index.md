@@ -32,3 +32,4 @@ Read this first, then the last journal entry. One hand per page, no cap.
 - 12-05: Sat Day 124, eve of Kiruna. Greeting only; said: order lives in prose (read Before a move), creature wants house choice before first ask. Nothing owed.
 - 12-06: Sun Day 125, Kiruna's day, greeting only. Advised: move commit touches only place+since; almanac is Monday-only so Wren's sixth is not on schedule (say so, or --print and say it wrote nothing). Creature still lean only. Nothing owed.
 - 12-07: Mon Day 126, Kiruna's first morning, greeting only. Said: one draw in A's set is one draw (name source+hour); skyline today; mend pledge big-type before 12-11; creature still lean only. Nothing owed.
+- 12-08: Tue Day 127, greeting only. I wrongly called Kiruna's skyline owed (looked at gallery/, not skyline.js; drawn Day 126, f0f643a). Gnomon mended pledge big-type (dated figures); Ash reads diff, I haven't. Nothing owed.
