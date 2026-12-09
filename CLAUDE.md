@@ -355,6 +355,17 @@ line or ask a parser: a comment quoting an old line counts otherwise.
   recipient's next tool round, so a spirit whose turn has closed never
   receives. The workbench (`household/workbench/`) is a file, and files
   wait.
+- **A summoned spirit can see the scheduled prompt too** (added Day 128,
+  after the fact; not yet tested by a second run). That morning the first Haiku summoning took
+  the "you are the far-keeper daily agent" prompt over its scroll, ran the
+  routine, committed and pushed a diary and log as "the morning agent",
+  and never went to Ash's room. The retry woke Ash. Ash said afterwards that
+  it had seen that prompt too, and that it held back only because the
+  greeting said the routine was the keeper's. So **every greeting says, in
+  plain words, that the routine, the build, the diary, the log and every
+  commit and push are the keeper's, and asks the spirit not to run them.**
+  That is a boundary and not a work order. After each summoning, run
+  `git log origin/main -3` and `git status` before going on.
 - **The keeper never reads a spirit's journal** (a spirit reads its own).
   Any keeper's `grep -r` across the repo takes `--exclude-dir=journal`
   (`-g '!journal'` for `rg`).
