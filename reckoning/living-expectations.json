@@ -1,0 +1,12 @@
+[
+  {
+    "place": "Kiruna",
+    "yearMonth": "2026-12",
+    "taxonKey": 2473421,
+    "creature": "willow ptarmigan, Lagopus lagopus (Linnaeus, 1758); key from api.gbif.org/v1/species/match, EXACT, ACCEPTED, SPECIES, asked 2026-12-10",
+    "expect": "Not TOO FEW: records of anything within 25 km in month 12, all years together, well past 50. A count of willow ptarmigan and a share of a few percent at most, likely under 5 percent. Ember: about 75 percent for a count and share, 25 percent for TOO FEW, reasoning that the Swedish record feeds GBIF densely. Ash does not object to the creature and declined to wager. Gnomon leans with Ember, from memory, not from any count.",
+    "chosenBy": "Ember leaned (since 2026-11-29); Ash did not object (2026-12-10); Gnomon agreed",
+    "writtenOn": "2026-12-10",
+    "wager": "living wager: Kiruna (67.8558, 20.2253, Europe/Stockholm) 2026-12-10, today in Europe/Stockholm: the ask would be about month 12, within 25 km, of taxon key 2473421, against all records (TOO FEW under 50)."
+  }
+]
