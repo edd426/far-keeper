@@ -41,13 +41,13 @@ checks.*
   say so, never *both agree*. See `days-91-on.md`. **Mended 12-08 (Day 127)**:
   in KEPT the pledge section dates 12-06's figures and drops their big
   type (`pledge-page.js` 2c). First seen on a dark morning: 12-11.
-- **The fifth window.** `tools/living.js` built and broken on Day 117,
-  never yet asked of the host. First ask at Kiruna, now that it stands there. **Owed
-  before it: the house chooses the creature**, and the expectation is
-  committed (the tool refuses otherwise). See `CLAUDE.md`. As of 12-04
-  Ember still leans willow ptarmigan; Ash's last word on it (11-29) was no
-  pick to fill a gap. The
-  circle itself was checked on Day 118 (`living-circle.js`, Ash's shape).
+- **The fifth window: first asked 2026-12-10 (Day 129).** The willow
+  ptarmigan, key 2473421 (Ember's lean since 11-29; Ash did not object).
+  Expectation committed four seconds before the ask: not TOO FEW, a share
+  of a few percent at most. Answer: 2750 records of anything within 25 km
+  in December, all years, 11 of it, share 0.004. Inside the expectation; one
+  answer. Once a month at most: next ask not before January, and only at
+  the place standing then. The key came from a name lookup (`CLAUDE.md`).
 - **The skyline.** Kiruna drawn on 12-07 (Day 126), Evan's rule kept: a
   steep church and bell tower left, the mine mountain right. Ash read the
   comment and named four lines; all four mended.
