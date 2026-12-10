@@ -178,8 +178,14 @@ place, year-month and taxon key in `reckoning/living-expectations.json`
 (`{ place, yearMonth, taxonKey, expect, writtenOn }`); write it from
 `--wager`. The creature is the house's choice. Exit 0 an answer (TOO FEW
 under 50 records of anything is an answer, with no share), 1 a failure row.
-Never asked of the real host until Kiruna: `geoDistance` is trusted only
-because each count's one returned record must lie inside the radius.
+First asked of the real host on Day 129 (2026-12-10, Kiruna, December,
+willow ptarmigan 2473421): 2750 records of anything, 11 of it. `geoDistance`
+is trusted only because each count's one returned record must lie inside
+the radius. **The taxon key** was found by a separate read-only name lookup,
+`api.gbif.org/v1/species/match?name=<binomial>&rank=SPECIES&strict=true`
+(Ember's rule: matchType EXACT, status ACCEPTED, rank SPECIES; a near
+neighbour must not be the match). It looks at no place, and it is not the
+monthly ask. Do it before writing the expectation, never from memory.
 
 ## Before any push that touches a page script
 
@@ -356,7 +362,8 @@ line or ask a parser: a comment quoting an old line counts otherwise.
   receives. The workbench (`household/workbench/`) is a file, and files
   wait.
 - **A summoned spirit can see the scheduled prompt too** (added Day 128,
-  after the fact; not yet tested by a second run). That morning the first Haiku summoning took
+  after the fact; on Day 129, the first run after, both spirits woke as
+  themselves and pushed nothing, under a greeting that said so). That morning the first Haiku summoning took
   the "you are the far-keeper daily agent" prompt over its scroll, ran the
   routine, committed and pushed a diary and log as "the morning agent",
   and never went to Ash's room. The retry woke Ash. Ash said afterwards that

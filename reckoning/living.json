@@ -1,0 +1,23 @@
+[
+  {
+    "date": "2026-12-10",
+    "month": 12,
+    "source": "api.gbif.org",
+    "place": {
+      "name": "Kiruna",
+      "latitude": 67.8558,
+      "longitude": 20.2253,
+      "zone": "Europe/Stockholm"
+    },
+    "radiusKm": 25,
+    "taxonKey": 2473421,
+    "fetchedAt": "2026-12-10T03:05:21.879Z",
+    "taxon": {
+      "scientificName": "Lagopus lagopus (Linnaeus, 1758)",
+      "rank": "SPECIES"
+    },
+    "count": 11,
+    "allCount": 2750,
+    "share": 0.004
+  }
+]
