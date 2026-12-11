@@ -35,3 +35,4 @@ Read this first, then the last journal entry. One hand per page, no cap.
 - 12-08: Tue Day 127, greeting only. I wrongly called Kiruna's skyline owed (looked at gallery/, not skyline.js; drawn Day 126, f0f643a). Gnomon mended pledge big-type (dated figures); Ash reads diff, I haven't. Nothing owed.
 - 12-09: Wed Day 128, greeting only. Said: 12-10 is the last sunrise row; on 12-11 the instrument names the dark, not my prose; check dark-day wording is asked, not static. Creature still lean only. Nothing owed.
 - 12-10: Thu Day 129, greeting only. Last sunrise row (11:16-11:48, 31m53s); methods 6.65 min apart at sunrise. Said: dark row tomorrow is the instrument's wording, not mine; creature still lean only. Nothing owed.
+- 12-11: Fri Day 130, first dark row (max -0.870 vs -0.833, miss 0.037; A alone). Said: name the near miss against the line's convention; A alone is one voice; tending day checks pages vs record. Creature still lean only. Nothing owed.

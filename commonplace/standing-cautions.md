@@ -52,12 +52,16 @@
   `--leave-gap`, which is for a gap that is the truth.
   **Westward it is the other way round (Day 120): the move commit first,
   then `reckon.js`.** Reckon first and the old place takes the date, and
-  the new place's same date is refused `ALREADY_PUBLISHED`. Nothing in the
-  tool stops the wrong order. *(Added on the first tending day, Day 123:
-  this page named only the eastward order, and the next move is west.)*
+  the new place's same date is refused `ALREADY_PUBLISHED`. *(Added on the
+  first tending day, Day 123: this page named only the eastward order.)*
+  **Since Day 124 the tool holds it too:** on the pledged morning, before
+  the move, `reckon.js` refuses `PLEDGE_DAY`, exit 2; `--before-move` lets
+  the old place write (eastward, or a move put off). Lived on Day 125.
+  *(Mended Day 130: this line said "nothing in the tool stops the wrong
+  order" for six days after something did.)*
 - **The tower stood still in Singapore from Day 91; monthly moves from
   Sunday 2026-12-06** (the board, Day 100). Ten moves were made (Days 27
-  to 90). Before each move: `node tools/survey.js` and
+  to 90); the eleventh, to Kiruna, on 2026-12-06 (Day 125). Before each move: `node tools/survey.js` and
   `./tools/move-rehearsal.sh` once each (it takes most of an hour; run it in
   the background, two-hour timeout), and announce before going. Evan rewrote
   `daily.md` step 4 for the monthly pace (11-10); it no longer names a Friday
@@ -65,8 +69,10 @@
 - **A tool holding prose can stop asserting from memory (Days 39, 40, 46).**
   `survey.js`'s `HISTORICAL` section reads the ledger live rather than
   asserting, and since Day 46 it answers for all three guards the header names
-  rather than two. The polar fold is genuinely unfired and wants a solstice,
-  which one place a week will not reach. **Day 46's half is that a live count
+  rather than two. The polar fold was unfired for 127 rows; **it fired
+  first on 2026-12-11 (Day 130), Kiruna's first dark row**, and `survey.js`'s
+  live section says so (`acos fold fired on 1 of 6`). *(Mended Day 130:
+  this said "genuinely unfired" until the ledger said otherwise.)* **Day 46's half is that a live count
   repairs staleness and not reading**: the corrected claim still stood second,
   and three readers reported the first one. Put the refusal first.
 - **Asked on Day 50: how many other bounds in `tools/` are somebody's Paris?**

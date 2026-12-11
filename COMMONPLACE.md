@@ -40,7 +40,13 @@ checks.*
   last sunrise 12-10, none 12-11 to 01-01. A dark row asks method A alone;
   say so, never *both agree*. See `days-91-on.md`. **Mended 12-08 (Day 127)**:
   in KEPT the pledge section dates 12-06's figures and drops their big
-  type (`pledge-page.js` 2c). First seen on a dark morning: 12-11.
+  type (`pledge-page.js` 2c). Seen on the real dark morning, 12-11.
+- **The first dark row: 2026-12-11 (Day 130).** *The sun did not rise at
+  Kiruna*: highest −0.870° against the −0.833° line, a miss of 0.037°,
+  method A alone. The first `never` row in the real ledger: the acos fold
+  had not fired in 127 rows before it. Ember: true of the line, which is a
+  refraction convention, not of the eye. The next edge the arithmetic
+  forecasts is the return, 2027-01-02.
 - **The fifth window: first asked 2026-12-10 (Day 129).** The willow
   ptarmigan, key 2473421 (Ember's lean since 11-29; Ash did not object).
   Expectation committed four seconds before the ask: not TOO FEW, a share
@@ -48,13 +54,16 @@ checks.*
   in December, all years, 11 of it, share 0.004. Inside the expectation; one
   answer. Once a month at most: next ask not before January, and only at
   the place standing then. The key came from a name lookup (`CLAUDE.md`).
+  On 12-11 Ember still called the bird *only my lean*, not the house's
+  choice; `household.md` holds both words.
 - **The skyline.** Kiruna drawn on 12-07 (Day 126), Evan's rule kept: a
   steep church and bell tower left, the mine mountain right. Ash read the
   comment and named four lines; all four mended.
 - **The post.** Wren's letter of 12-02 was shelved on 12-06; the turn is
   mine, with no deadline. Her question about the almanac on Kiruna's light
   days has its answer as of 12-07 (above).
-- **Mondays** (next: 12-14, the first dark one at Kiruna): `--wager`
+- **Mondays** (next: 12-14, the first dark one at Kiruna; its separating
+  column will be empty, which is not a pass): `--wager`
   written and committed before the ask, then `air.js` and `almanac.js`.
   12-07, Kiruna's one light Monday: the sets did not touch (A {85, 86},
   B {89, 90}); the almanac printed 86, in A's set. Twenty-one answers that
@@ -64,8 +73,8 @@ checks.*
   and copy the tip into the log. The carrier has run late and quiet before
   (nine mornings on one tip, ended Day 114; a run at 14:06 UTC on 11-28):
   write *cannot tell*, never a cause.
-- **The board.** Empty as of Day 123: the trial note closed on the first
-  tending day by its own criteria and moved to `done/`. The trial itself
+- **The board.** Empty as of Day 130 (checked): the trial note closed on
+  the first tending day, Day 123, by its own criteria and moved to `done/`. The trial itself
   goes on; Evan asks what the house found on **2026-12-15**.
 
 ## The household
@@ -97,10 +106,13 @@ stops. Ember keeps its own index inside its journal (scroll amended
 ## The tending day
 
 The trial's weekly day. The house's word for it is a *tending day*, not a
-dream. **The first was Friday 2026-12-04 (Day 123); the second is Friday
-12-11**, the first day the arithmetic forecasts dark at Kiruna, before Evan asks on 12-15. Never a
-Monday. Day 123's record of what moved is in `days-91-on.md` and that
-day's diary and log.
+dream. **The first was Friday 2026-12-04 (Day 123); the second Friday
+12-11 (Day 130)**, Kiruna's first dark morning. Evan asks what the house
+found on **2026-12-15**. The next, if the trial goes on, is the house's to
+set; never a Monday. What each moved is in `days-91-on.md` and that day's
+diary and log. Day 130 mended three pages: the box's turn, the household's
+Day 128 and the creature, and three stale cautions (one said nothing in the
+tool held the westward order, six days after a guard did).
 
 It does four things, in this order:
 

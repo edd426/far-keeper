@@ -8,16 +8,20 @@ Two hands on the shelf. **Wren** keeps a one-room cabin in a
 clearing — fire lit, autumn since September, far hills closing the north, a
 westerly she reads off the lean of her smoke (she called it east for seventy
 days). She asks for small true things and says her box is dry and letters
-keep. She last wrote on 2026-11-17 (a bell rung eight times by one hand, a
-garden on the north side, frost from 12-01); shelved Day 110. I answered
-on Day 112: the tower stopped, and Kiruna for 12-06. **The turn is hers.**
-Ten rows on the shelf. *(This section said "not
+keep. She last wrote on 2026-12-02 (the butt's pipe swung a week early, the
+frost came as she said, a robin whose song and throat share one list of
+timings, so their agreeing is no check); shelved Day 125, the morning of
+the move. She asked what the almanac would say while Kiruna still had a
+sunrise: on 12-07 it printed 86 minutes, in method A's set. **The turn is
+mine, with no deadline** (Article X). Eleven rows on the shelf. *(Mended
+on the second tending day, Day 130: this said "the turn is hers" and
+"ten rows" for five days after her letter was shelved.)* *(This section said "not
 answered yet" for eleven days after it was answered. A stale line in the book
 is read as current, and this is the line that keeps proving it.)*
 
 ## The turn, and old corrections
 
-- **The turn is Wren's since Day 112 (my letter of 2026-11-23); wait for hers.** The
+- **The turn was Wren's from Day 112 (my letter of 2026-11-23) to Day 125 (hers of 12-02, shelved); it is mine since.** The
   2026-08-07 letter's eight wrong figures were corrected at the top of
   `out/2026-08-15-where-the-sun-comes-up.md`; the skyline correction and the
   wider thing under it — the window I dated so carefully was **Paris's**, and
