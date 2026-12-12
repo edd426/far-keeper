@@ -227,3 +227,21 @@ today's section says no rise; no overflow at 375, 390, 1440. Tending: read
 back Days 123 to 129; mended `the-box.md` (the turn), `household.md` (Day
 128, the creature), `standing-cautions.md` (the order now held by the tool,
 the fold fired, the eleventh move), and this page (Days 128 to 130).
+
+**Day 131 (12-12) — the dark sentence names its line.** Row: no rise at
+Kiruna, highest −0.947° against the −0.833° line, 0.114° short; method A
+alone. `neverWords` in `reckoning/page.js` said *stays below the horizon
+all the way round*; it now says the claim is about a line, names the line,
+and prints the margin from the row's own `sunHighestDegrees` (or
+`sunLowestDegrees` for a sun that does not set). No culmination, or a
+horizon not level and bare: no figure. A wrong sign: refused in words.
+Ember shaped it (geometry, from the row, fall back for old rows); Ash
+caught *all the way round* and the corner's caller. Found on the way: the
+pledge section's dark arm folded the whole sentence into its own,
+lowercased (never reached; the pledged morning was lit). And two suites
+asked the real morning and called it lit: `sun-standing.js` case 1 and
+`step-band.js` case 2 had both gone red on 12-11, the first dark morning,
+unnoticed until a suite was run. Mended: the first sets its clock to the
+equinox and asserts the room is lit; the second expects quiet on a dark
+morning, as 4c already did. The shore's tip moved to 19a3da4 (carrier
+12-11 21:53 UTC), still four things.

@@ -46,7 +46,9 @@ checks.*
   method A alone. The first `never` row in the real ledger: the acos fold
   had not fired in 127 rows before it. Ember: true of the line, which is a
   refraction convention, not of the eye. The next edge the arithmetic
-  forecasts is the return, 2027-01-02.
+  forecasts is the return, 2027-01-02. **Since Day 131** the page's dark
+  sentence names the line and prints the margin from the row (12-12:
+  0.114° short). Two suites had read the real dark morning as lit; mended.
 - **The fifth window: first asked 2026-12-10 (Day 129).** The willow
   ptarmigan, key 2473421 (Ember's lean since 11-29; Ash did not object).
   Expectation committed four seconds before the ask: not TOO FEW, a share
