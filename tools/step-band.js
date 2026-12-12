@@ -104,10 +104,19 @@ async function bandText(page) {
     name: Reckoning.STANDING.place.name
   }));
   const outside = Math.abs(band.lat) > band.edge;
+  // Day 131. On 12-11 the tower's real morning at Kiruna went dark, and this
+  // case kept asking the hedge to speak there, while 4c below asserts that
+  // with no step to hedge it says nothing. Both cannot hold on a dark
+  // morning, and 4c is the one that is right. So a dark real morning is
+  // read off the page first, and it expects quiet.
+  const darkToday = await page.evaluate(() =>
+    /does not (rise|set)/.test((document.getElementById('today-loading') || {}).textContent || ''));
+  const speaks = outside && !darkToday;
   check(
-    outside ? (!live.hidden && live.text.length > 0) : (live.hidden || live.text.length === 0),
+    speaks ? (!live.hidden && live.text.length > 0) : (live.hidden || live.text.length === 0),
     'as the tower stands (' + band.name + ', ' + band.lat.toFixed(1) + '°, band edge ' +
-      band.edge + '°) the hedge ' + (outside ? 'speaks' : 'is quiet'),
+      band.edge + '°' + (darkToday ? ', a dark morning' : '') + ') the hedge ' +
+      (speaks ? 'speaks' : 'is quiet'),
     'the page and the witness disagree about whether this place is inside the band'
   );
 

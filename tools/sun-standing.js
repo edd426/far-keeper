@@ -67,11 +67,21 @@ async function readFigures(page, selector) {
 
   // ---- 1. A lit morning carries both culminations ----
   //
-  // The tower stands where it stands and nothing is forged. This is the case
-  // that keeps the two fields out of the dark-only corner they would
-  // otherwise live in.
+  // The tower stands where it stands. This is the case that keeps the two
+  // fields out of the dark-only corner they would otherwise live in.
+  //
+  // Day 131. This read the real morning and called it lit. From 2026-12-11
+  // the tower's real morning at Kiruna is dark, and the case failed on
+  // *highest above the horizon* about a page that had no sunrise: a fixture
+  // that asked today was asking the season. So the browser's clock is set to
+  // the March equinox, when the sun rises everywhere the tower could stand,
+  // and the case asserts the room is lit before it judges anything.
   const lit = await browser.newPage();
+  await lit.clock.setFixedTime(new Date('2027-03-20T12:00:00Z'));
   await lit.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  const litSaid = (await lit.textContent('#today-loading') || '').trim();
+  check(!/does not (rise|set)/.test(litSaid),
+    `the fixture was built: on the equinox the room is lit, not in the dark branch`);
 
   const litFigures = await readFigures(lit, '#today-figures');
   const highest = litFigures['the sun at its highest'];
@@ -195,9 +205,62 @@ async function readFigures(page, selector) {
     // labelled. This was written, committed and taken back out this morning.
     check(/cross-check/.test(darkNote),
       'and says why the second method is not printed either');
+
+    // ---- 2a. Day 131: the sentence names its line and its margin ----
+    //
+    // It said *stays below the horizon all the way round* until Day 131,
+    // with nothing to check it by, while the note below says air lifts the
+    // sun. Now it names the line and prints the margin, and both are held
+    // here against the highest figure the same page prints: the line, less
+    // the figure, is the margin, to the printed third decimal.
+    const m = sentence.match(/crosses (\d+\.\d{3})° below a level horizon[\s\S]*?no higher than (\d+\.\d{3})° below a level horizon, (\d+\.\d{3})° short of that line/);
+    check(m !== null, `2a: the dark sentence names the line, the highest and the margin`);
+    check(/not about anyone’s eye/.test(sentence),
+      '2a: and says the claim is about a line, not an eye');
+    check(!/all the way round/.test(sentence),
+      '2a: and no longer says *all the way round* (Ash, Day 131)');
+    if (m) {
+      const line = -parseFloat(m[1]), high = -parseFloat(m[2]), short = parseFloat(m[3]);
+      check(Math.abs(line - -0.833) < 1e-9, `2a: the line is the horizon zenith's (${line}°)`);
+      check(dHighDeg !== null && Math.abs(high - dHighDeg) < 0.0015,
+        `2a: the sentence's highest (${high}°) is the figure printed below it (${dHighDeg}°)`);
+      check(short > 0 && Math.abs((line - high) - short) < 0.0015,
+        `2a: the margin (${short}°) is the line less the highest (${(line - high).toFixed(3)}°)`);
+    }
   }
 
   await dark.close();
+
+  // ---- 2b. The margin refuses a wrong sign, on the wire ----
+  //
+  // `never` and the culmination are one arithmetic, so a highest above the
+  // line on a dark day cannot happen by honest means. Moved five degrees
+  // here, the sentence must say it prints no margin, not print a negative
+  // one or drop it quietly.
+  const wrong = await browser.newPage();
+  let placeLanded = false, lineLanded = false;
+  await wrong.route('**/reckoning.js*', async (route) => {
+    const response = await route.fetch();
+    const before = await response.text();
+    const body = before.replace(NEEDLE, (mm, head, _old, tail) => head + JSON.stringify(TROMSO) + tail);
+    placeLanded = body !== before;
+    await route.fulfill({ response, body });
+  });
+  await wrong.route('**/page.js*', async (route) => {
+    const response = await route.fetch();
+    const before = await response.text();
+    const body = before.replace('var line = 90 - h.zenith;', 'var line = 90 - h.zenith - 5;');
+    lineLanded = body !== before;
+    await route.fulfill({ response, body });
+  });
+  await wrong.clock.setFixedTime(new Date('2026-12-21T12:00:00Z'));
+  await wrong.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  check(placeLanded && lineLanded, '2b: both forgeries landed (the place, and the line moved five degrees)');
+  const wrongSaid = (await wrong.textContent('#today-loading') || '').trim();
+  check(/does not rise/.test(wrongSaid), '2b: the fixture was built: the room is in the dark branch');
+  check(/no margin is printed/.test(wrongSaid) && !/short of that line/.test(wrongSaid),
+    '2b: a margin of the wrong sign is refused in words, and not printed');
+  await wrong.close();
 
   // ---- 3. The page's auditor was taught the new fields ----
   //

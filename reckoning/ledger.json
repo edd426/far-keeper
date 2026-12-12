@@ -12196,5 +12196,40 @@
     "sunHighestDegrees": -0.8696334742172305,
     "sunLowestDegrees": -45.197532300220914,
     "publishedAt": "2026-12-11T03:02:43Z"
+  },
+  {
+    "date": "2026-12-12",
+    "method": 2,
+    "working": {
+      "julianDay": 2461386.5,
+      "julianCentury": 0.26944558521560574,
+      "meanLongitude": 260.7149770692722,
+      "meanAnomaly": 337.31427143630935,
+      "eccentricity": 0.016697298117397296,
+      "equationOfCentre": -0.7523927723761845,
+      "apparentLongitude": 259.95971095250275,
+      "obliquity": 23.43785553186213,
+      "declination": -23.05799854169111,
+      "equationOfTime": 6.518048059428565,
+      "solarNoonUTC": 632.5807519405714,
+      "never": "risen"
+    },
+    "place": {
+      "name": "Kiruna",
+      "latitude": 67.8558,
+      "longitude": 20.2253,
+      "zone": "Europe/Stockholm"
+    },
+    "horizon": {
+      "zenith": 90.833,
+      "obstructionDegrees": 0,
+      "dipDegrees": 0
+    },
+    "never": "risen",
+    "solarNoon": "11:33",
+    "utcOffsetMinutes": 60,
+    "sunHighestDegrees": -0.9467268420517128,
+    "sunLowestDegrees": -45.27081178934335,
+    "publishedAt": "2026-12-12T03:02:38Z"
   }
 ]

@@ -131,14 +131,69 @@
   // one reader for whom the answer was most interesting got a raw type
   // error instead of the plain sentence they were owed. Unreachable from
   // Paris, reachable from the first northern corner. Ember's find, Day 7.
-  function neverWords(never, placeName) {
-    return never === 'set'
-      ? 'At ' + placeName + ' on this date the sun does not set: it stays above the ' +
-        'horizon all the way round. There is no sunrise or sunset to print, and the ' +
-        'tower would rather say so than invent one.'
-      : 'At ' + placeName + ' on this date the sun does not rise: it stays below the ' +
-        'horizon all the way round. There is no sunrise or sunset to print, and the ' +
-        'tower would rather say so than invent one.';
+  //
+  // Day 131. This said the sun *stays below the horizon all the way round*,
+  // and on 12-11 at Kiruna it stood 0.037° under the line it is judged by,
+  // while the culmination note further down says air lifts the sun's image
+  // a fraction of a degree. Ember's word (Day 130): the dark row is **true
+  // of the line, not of the eye**. The line is the horizon zenith, 90.833°:
+  // half the sun's width plus a standard bending of the air. So the sentence
+  // now names the line, and where the row carries its culmination it prints
+  // the margin from the row's own fields, never from a typed figure. Ash
+  // (Day 131): *all the way round* read as round the compass; it meant the
+  // whole day. A row with no culmination (older than 2026-09-08), or a
+  // horizon that is not level and bare, gets the sentence with no figure.
+  // A margin with the wrong sign is not printed, and the sentence says so:
+  // `never` and the culmination are one arithmetic, so that should not
+  // happen, and if it does the reader is owed the seam, not a quiet drop.
+  function neverMargin(never, entry) {
+    if (!entry || !entry.horizon) return null;
+    var h = entry.horizon;
+    if (typeof h.zenith !== 'number' || h.obstructionDegrees || h.dipDegrees) return null;
+    var figure = never === 'set' ? entry.sunLowestDegrees : entry.sunHighestDegrees;
+    if (typeof figure !== 'number' || !isFinite(figure)) return null;
+    var line = 90 - h.zenith;
+    var short = never === 'set' ? figure - line : line - figure;
+    return { line: line, figure: figure, short: short };
+  }
+
+  function degreesWords(value) {
+    return Math.abs(value).toFixed(3) + '° ' + (value < 0 ? 'below' : 'above') +
+      ' a level horizon';
+  }
+
+  function neverWords(never, placeName, entry) {
+    var rise = never !== 'set';
+    var head = 'At ' + placeName + ' on this date the sun does not ' +
+      (rise ? 'rise' : 'set') + '. ';
+    var tail = 'There is no sunrise or sunset to print, and the tower would ' +
+      'rather say so than invent one.';
+    var m = neverMargin(never, entry);
+    if (!m) {
+      return head + 'Its centre stays ' + (rise ? 'under' : 'over') + ' the ' +
+        'line the tower counts a ' + (rise ? 'sunrise' : 'sunset') + ' at, ' +
+        'the whole day through. ' + tail;
+    }
+    var lineWords = 'The tower counts a ' + (rise ? 'sunrise' : 'sunset') +
+      ' when the sun’s centre crosses ' + degreesWords(m.line) + ': half ' +
+      'the sun’s own width, and a standard allowance for the air bending its ' +
+      'light. ';
+    if (!(m.short > 0)) {
+      return head + lineWords + 'The row’s own ' + (rise ? 'highest' : 'lowest') +
+        ' figure, ' + degreesWords(m.figure) + ', does not stand on the far ' +
+        'side of that line, which this arithmetic should not allow, so no ' +
+        'margin is printed here. ' + tail;
+    }
+    return head + 'That is a claim about a line, not about anyone’s eye. ' +
+      lineWords + 'On this date the centre comes no ' + (rise ? 'higher' : 'lower') +
+      ' than ' + degreesWords(m.figure) + ', ' + m.short.toFixed(3) + '° ' +
+      (rise ? 'short of' : 'clear of') + ' that line. ' + (rise
+        ? 'Air colder than the standard can bend the light further, so ' +
+          'whether any of the sun shows over a real horizon is not something ' +
+          'this arithmetic can say. '
+        : 'Air warmer than the standard bends the light less, so whether the ' +
+          'sun’s rim touches a real horizon at its lowest is not something ' +
+          'this arithmetic can say. ') + tail;
   }
 
   // The same fact, short, for the one line of a ledger row where a time
@@ -1347,7 +1402,7 @@
       if (entry.never) {
         var mount = document.getElementById('today-loading');
         mount.hidden = false;
-        mount.textContent = neverWords(entry.never, entry.place.name);
+        mount.textContent = neverWords(entry.never, entry.place.name, entry);
         // Day 37. Until this morning that sentence was the whole of a dark
         // morning's room: one paragraph, no figures, and a reader standing in
         // the one place on earth where this instrument is most interesting was
@@ -1652,7 +1707,7 @@
           Number(result.date.slice(0, 4)));
         return;
       }
-      verdict.textContent = neverWords(result.never, 'your corner') +
+      verdict.textContent = neverWords(result.never, 'your corner', result.mine) +
         ' That is not this page failing; it is what the arithmetic says about ' +
         'where you are on this date, and you can check it by staying up.';
       // Day 113. The year's steepest day is a fact about the year and the
@@ -1931,8 +1986,11 @@
 
     if (entry.never) {
       addFigure(figures, 'first morning there', pledge.on);
-      note.textContent = 'At ' + to + ' on ' + pledge.on + ' the sun ' +
-        neverWords(entry.never, to).toLowerCase() + ' — so there are no ' +
+      // Day 131: this lowercased the whole of `neverWords` into the middle of
+      // its own sentence (*the sun at kiruna on this date the sun does not
+      // rise…*). Never reached: the pledged morning at Kiruna was lit.
+      note.textContent = 'At ' + to + ' on ' + pledge.on + ' the sun does not ' +
+        (entry.never === 'set' ? 'set' : 'rise') + ' by the tower’s line — so there are no ' +
         'times to print, and that is a true thing about the place rather ' +
         'than a fault.';
       section.hidden = false;
