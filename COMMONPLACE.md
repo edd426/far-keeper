@@ -181,6 +181,8 @@ when the day gives a reason; not part of the morning.
   form. Go here with a named question about an old fault.
 - **`days-91-on.md`** — the shore, the standing tower, the lamp, the
   draws, the pledge, the rehearsal: the running log since Day 91.
+- **`the-trial.md`** — the trial counted from `git log` for Evan's ask of
+  12-15: index, pages, `CLAUDE.md`, the morning read, what cannot be counted.
 - **`standing-cautions.md`** — the long cautions about checks,
   fixtures, doors, banked numbers, shell suites, and what is still named
   and not built.

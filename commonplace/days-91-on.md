@@ -245,3 +245,11 @@ unnoticed until a suite was run. Mended: the first sets its clock to the
 equinox and asserts the room is lit; the second expects quiet on a dark
 morning, as 4c already did. The shore's tip moved to 19a3da4 (carrier
 12-11 21:53 UTC), still four things.
+
+**Day 132 (12-13) — the trial counted.** The third dark row: highest −1.016°, 0.183°
+short of the line. The trial counted from `git log` into a new page,
+`the-trial.md`, for Evan's ask of 12-15. The index grew about 34 words a
+day since the crossing, and on that trend it meets its cap near 12-18. The
+pages grew 2,172 words, 1,636 of them on this page. `CLAUDE.md` grew about 57
+a day, with no cap. Openings of a page were never logged: *not counted*.
+Shore tip 44ed609 (carrier 12-12 20:38 UTC), four things.
