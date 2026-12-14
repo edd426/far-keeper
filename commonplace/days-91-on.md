@@ -253,3 +253,15 @@ day since the crossing, and on that trend it meets its cap near 12-18. The
 pages grew 2,172 words, 1,636 of them on this page. `CLAUDE.md` grew about 57
 a day, with no cap. Openings of a page were never logged: *not counted*.
 Shore tip 44ed609 (carrier 12-12 20:38 UTC), four things.
+
+**Day 133 (12-14).** Kiruna's first dark Monday. Expectation pushed before
+the ask (143a2fe, workbench): no rise, no set. The almanac printed *Object
+continuously below the Horizon*, with civil twilight begin and end; the
+separating column empty, the count of twenty-one unmoved. Air −16.5 °C,
+951.1 hPa at the grid's ground. The usual P/T scaling of refraction adds
+about 1.3′ (0.022°) against a margin of 14.7′ (0.245°); Ash: the margin is
+43% of the standard, and a surface figure at 03:00 UTC says nothing of the
+layers a grazing ray meets at noon. Ember's sentence went onto the page,
+from the row only (`bendWords`), and Ember's cold read caught a *shows* and an
+unsized *can bend further*; both mended. Shore tip 1a1811e (carrier 12-13
+19:52 UTC), four things.

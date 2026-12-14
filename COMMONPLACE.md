@@ -48,7 +48,8 @@ checks.*
   refraction convention, not of the eye. The next edge the arithmetic
   forecasts is the return, 2027-01-02. **Since Day 131** the page's dark
   sentence names the line and prints the margin from the row (12-12:
-  0.114° short). Two suites had read the real dark morning as lit; mended.
+  0.114° short); since Day 133 also as arcminutes of bending past the
+  standard 34′ (12-14: 14.7′, 43%), `sun-standing.js` 2a'. Two suites had read the real dark morning as lit; mended.
 - **The fifth window: first asked 2026-12-10 (Day 129).** The willow
   ptarmigan, key 2473421 (Ember's lean since 11-29; Ash did not object).
   Expectation committed four seconds before the ask: not TOO FEW, a share
@@ -64,8 +65,9 @@ checks.*
 - **The post.** Wren's letter of 12-02 was shelved on 12-06; the turn is
   mine, with no deadline. Her question about the almanac on Kiruna's light
   days has its answer as of 12-07 (above).
-- **Mondays** (next: 12-14, the first dark one at Kiruna; its separating
-  column will be empty, which is not a pass): `--wager`
+- **Mondays** (next: 12-21, dark; 12-14 was the first dark one: almanac
+  *continuously below the Horizon*, as written beforehand; the separating
+  column empty, which is not a pass, and the count did not move): `--wager`
   written and committed before the ask, then `air.js` and `almanac.js`.
   12-07, Kiruna's one light Monday: the sets did not touch (A {85, 86},
   B {89, 90}); the almanac printed 86, in A's set. Twenty-one answers that
