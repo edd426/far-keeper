@@ -700,5 +700,23 @@
       "longitude": 20.224121,
       "elevationM": 546
     }
+  },
+  {
+    "fetchedAt": "2026-12-14T03:03:42.479Z",
+    "source": "api.open-meteo.com",
+    "place": {
+      "name": "Kiruna",
+      "latitude": 67.8558,
+      "longitude": 20.2253
+    },
+    "modelTime": "2026-12-14T03:00Z",
+    "temperatureC": -16.5,
+    "surfacePressureHPa": 951.1,
+    "seaLevelPressureHPa": 1022.3,
+    "grid": {
+      "latitude": 67.8573,
+      "longitude": 20.224121,
+      "elevationM": 546
+    }
   }
 ]

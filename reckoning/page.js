@@ -162,6 +162,34 @@
       ' a level horizon';
   }
 
+  // Day 133, Ember's sentence. The margin, said as air: how many arcminutes
+  // more (or less) than the standard allowance the air would have to bend
+  // the light for the centre to reach the line. Both figures come from the
+  // row: the margin from `neverMargin`, the standard from the horizon zenith
+  // less the sun's 16 arcminutes of radius (the same split `soft-number`
+  // prints). It says how far the line would have to move and nothing about
+  // the sky: no *seen*, no *shows*. Ash's caution: the air's lowest layers
+  // are what a grazing ray samples, and nothing here measures them, so the
+  // sentence names that blank rather than filling it. When the margin is
+  // larger than the whole allowance on a polar-day row, *less* would mean
+  // bending the other way, so it says so plainly instead of a percentage.
+  function bendWords(rise, m, horizon) {
+    var standard = (horizon.zenith - 90) * 60 - 16;
+    if (!(standard > 0)) return '';
+    var need = m.short * 60;
+    var share = Math.round(need / standard * 100);
+    if (!rise && need >= standard) {
+      return 'To bring its centre down to that line the air would have to ' +
+        'bend the light the other way, by ' + (need - standard).toFixed(1) +
+        ' arcminutes, more than the whole standard allowance of ' +
+        standard.toFixed(0) + '. ';
+    }
+    return 'To bring its centre to that line the air would have to bend the ' +
+      'light ' + need.toFixed(1) + ' arcminutes ' + (rise ? 'more' : 'less') +
+      ' than the standard allowance of ' + standard.toFixed(0) + ', about ' +
+      share + '% ' + (rise ? 'more' : 'less') + '. ';
+  }
+
   function neverWords(never, placeName, entry) {
     var rise = never !== 'set';
     var head = 'At ' + placeName + ' on this date the sun does not ' +
@@ -187,10 +215,11 @@
     return head + 'That is a claim about a line, not about anyone’s eye. ' +
       lineWords + 'On this date the centre comes no ' + (rise ? 'higher' : 'lower') +
       ' than ' + degreesWords(m.figure) + ', ' + m.short.toFixed(3) + '° ' +
-      (rise ? 'short of' : 'clear of') + ' that line. ' + (rise
-        ? 'Air colder than the standard can bend the light further, so ' +
-          'whether any of the sun shows over a real horizon is not something ' +
-          'this arithmetic can say. '
+      (rise ? 'short of' : 'clear of') + ' that line. ' +
+      bendWords(rise, m, entry.horizon) + (rise
+        ? 'Air colder than the standard can bend the light further, by an ' +
+          'amount this page does not measure, so whether the sun’s rim clears ' +
+          'a real horizon is not something this arithmetic can say. '
         : 'Air warmer than the standard bends the light less, so whether the ' +
           'sun’s rim touches a real horizon at its lowest is not something ' +
           'this arithmetic can say. ') + tail;

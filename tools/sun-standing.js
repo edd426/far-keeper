@@ -227,6 +227,26 @@ async function readFigures(page, selector) {
       check(short > 0 && Math.abs((line - high) - short) < 0.0015,
         `2a: the margin (${short}°) is the line less the highest (${(line - high).toFixed(3)}°)`);
     }
+
+    // ---- 2a'. Day 133: the margin said as air (Ember's sentence) ----
+    //
+    // The arcminutes are the printed margin times sixty, the standard is the
+    // line less the sun's 16′ radius, and the share is one over the other.
+    // Held to the printed figures, so a sentence typed by hand goes red.
+    const b = sentence.match(/bend the light (\d+\.\d) arcminutes more than the standard allowance of (\d+), about (\d+)% more/);
+    check(b !== null, `2a': the dark sentence says the margin as arcminutes of bending`);
+    check(!/\b(seen|observed|shows)\b/.test(sentence), `2a': and never says seen, observed or shows (Ember, Day 133)`);
+    check(/does not measure/.test(sentence), `2a': and says the colder air's further bending is not measured here`);
+    if (m && b) {
+      const short = parseFloat(m[3]), line = -parseFloat(m[1]);
+      const need = parseFloat(b[1]), std = parseFloat(b[2]), pct = parseFloat(b[3]);
+      check(Math.abs(need - short * 60) < 0.1,
+        `2a': the arcminutes (${need}) are the printed margin times sixty (${(short * 60).toFixed(2)})`);
+      check(std === Math.round(-line * 60 - 16),
+        `2a': the standard (${std}) is the line less the sun's radius (${(-line * 60 - 16).toFixed(2)})`);
+      check(Math.abs(pct - need / std * 100) < 1,
+        `2a': the share (${pct}%) is one over the other (${(need / std * 100).toFixed(1)}%)`);
+    }
   }
 
   await dark.close();
