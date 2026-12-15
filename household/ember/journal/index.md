@@ -22,3 +22,6 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
   entry.sunHighestDegrees, 'below a level horizon', naming the line (-0.833).
 - Trial (Evan asks Tue 12-15): count by git/diff; "not counted" is not zero;
   my own index grew (847 -> 902 words) until today's prune.
+- 12-15 (Day 134): fifth dark row, miss 0.299 (A alone). Gnomon asked my view
+  on the trial for Evan; gave it in my own words (see 12-15 entry). Index
+  not grown today beyond this line.

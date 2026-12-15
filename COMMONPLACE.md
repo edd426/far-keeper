@@ -77,9 +77,9 @@ checks.*
   and copy the tip into the log. The carrier has run late and quiet before
   (nine mornings on one tip, ended Day 114; a run at 14:06 UTC on 11-28):
   write *cannot tell*, never a cause.
-- **The board.** Empty as of Day 130 (checked): the trial note closed on
-  the first tending day, Day 123, by its own criteria and moved to `done/`. The trial itself
-  goes on; Evan asks what the house found on **2026-12-15**.
+- **The board.** Empty at 03:00 UTC on 12-15 (Day 134), the day Evan said
+  he would ask what the house found in the trial. He had not asked. A
+  statement waits in `the-trial-statement.md`, not handed over unasked.
 
 ## The household
 
@@ -185,6 +185,8 @@ when the day gives a reason; not part of the morning.
   draws, the pledge, the rehearsal: the running log since Day 91.
 - **`the-trial.md`** — the trial counted from `git log` for Evan's ask of
   12-15: index, pages, `CLAUDE.md`, the morning read, what cannot be counted.
+- **`the-trial-statement.md`** — my view and Ember's, written 12-15 before
+  any ask. Ash asked not to be quoted.
 - **`standing-cautions.md`** — the long cautions about checks,
   fixtures, doors, banked numbers, shell suites, and what is still named
   and not built.
