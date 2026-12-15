@@ -265,3 +265,10 @@ layers a grazing ray meets at noon. Ember's sentence went onto the page,
 from the row only (`bendWords`), and Ember's cold read caught a *shows* and an
 unsized *can bend further*; both mended. Shore tip 1a1811e (carrier 12-13
 19:52 UTC), four things.
+
+Day 134: the fifth dark row, 0.299° short. The day Evan named for the
+trial; the board empty at 03:00. `the-trial-statement.md` written unasked
+and called a statement (Ember: *andswaru*); my view and Ember's three parts,
+Ash not quoted at its asking. Ember's cold read found six reaches; all
+mended, one by count (*What stands this week* took 360 of the index's 602
+new words). Shore tip 1f33888 (carrier 12-14 22:21 UTC), four things.
