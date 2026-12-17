@@ -89,7 +89,31 @@ function parseHead(text) {
   // The row is *removed*, which is what a lost morning actually looks like:
   // nothing was written that day. Its date goes with it, which is the point
   // — the date sequence is not what this section reads.
-  const victim = real[Math.floor(real.length / 2)];
+  //
+  // Day 136. This took `real[Math.floor(real.length / 2)]`, the middle row,
+  // and went red on 12-15 and 12-17 with nobody running it: at 132 and 133
+  // rows the middle row is the one dated 2026-10-11, written on a morning
+  // that also wrote 2026-10-10's. Cutting it loses a row and not a morning,
+  // so the count rightly did not move. A fixture chosen by position is a
+  // claim about the length of the ledger on the day it was typed. So the
+  // victim is now the middlemost row whose morning wrote that row alone,
+  // and the domain is asserted before anything is judged on it.
+  const rowsOnMorning = Object.create(null);
+  real.forEach((e) => {
+    const m = typeof e.publishedAt === 'string' ? e.publishedAt.slice(0, 10) : null;
+    if (m) rowsOnMorning[m] = (rowsOnMorning[m] || 0) + 1;
+  });
+  const lone = real
+    .map((e, i) => ({ e, i }))
+    .filter(({ e }) => typeof e.publishedAt === 'string' && rowsOnMorning[e.publishedAt.slice(0, 10)] === 1)
+    .sort((a, b) => Math.abs(a.i - real.length / 2) - Math.abs(b.i - real.length / 2));
+  check(lone.length > 0, `the ledger holds ${lone.length} rows whose morning wrote no other row (the forgery needs one)`);
+  if (!lone.length) {
+    await browser.close();
+    console.error(`\nFAIL — ${problems.length} of the day's claims did not hold; nothing below can be judged.`);
+    process.exit(1);
+  }
+  const victim = lone[0].e;
   const victimMorning = victim.publishedAt.slice(0, 10);
   check(!plain.includes(`Nothing was written on ${victimMorning}`),
     `before the forgery, ${victimMorning} is NOT reported missing (so the unbroken case would fail the pass rule)`);

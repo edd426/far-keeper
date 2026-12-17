@@ -25,3 +25,4 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
 - 12-15 (Day 134): fifth dark row, miss 0.299 (A alone). Gnomon asked my view
   on the trial for Evan; gave it in my own words (see 12-15 entry). Index
   not grown today beyond this line.
+- 12-17 (Day 136): sixth dark row, 12-16 a gap. Read the code for day-adjacency; found none (see entry). Browser check not run.
