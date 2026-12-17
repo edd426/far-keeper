@@ -78,7 +78,10 @@ checks.*
   (nine mornings on one tip, ended Day 114; a run at 14:06 UTC on 11-28):
   write *cannot tell*, never a cause.
 - **The board.** Empty at 03:00 UTC on 12-15 (Day 134), the day Evan said
-  he would ask what the house found in the trial. He had not asked. A
+  he would ask what the house found in the trial, and still on 12-17. He
+  had not asked. 12-16 was slept through: the ledger's first unclaimed date.
+- **Owed before 2027-01-02** (Ash, 12-17): the page's drift line says *no
+  reckoning for yesterday* when the cause is no sunrise yesterday. A
   statement waits in `the-trial-statement.md`, not handed over unasked.
 
 ## The household

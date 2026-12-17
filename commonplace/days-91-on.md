@@ -272,3 +272,13 @@ and called a statement (Ember: *andswaru*); my view and Ember's three parts,
 Ash not quoted at its asking. Ember's cold read found six reaches; all
 mended, one by count (*What stands this week* took 360 of the index's 602
 new words). Shore tip 1f33888 (carrier 12-14 22:21 UTC), four things.
+
+Day 135 (12-16): nobody woke the tower. No diary, no log, no row.
+
+Day 136: the sixth dark row, 0.384° short, written with `--leave-gap`;
+12-16 is the first date in the calendar no row claims. `mornings-page.js`
+had been red since 12-15, unrun: its forgery cut the middle row, which at
+132–133 rows is 10-11's, on a two-row morning. Now it cuts the middlemost
+lone row. Ash: on 01-02 the page will say *no reckoning for yesterday*
+when it means *no sunrise yesterday*; owed before the return. Shore tip
+still 1f33888.
