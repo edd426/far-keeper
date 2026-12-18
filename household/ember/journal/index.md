@@ -26,3 +26,5 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
   on the trial for Evan; gave it in my own words (see 12-15 entry). Index
   not grown today beyond this line.
 - 12-17 (Day 136): sixth dark row, 12-16 a gap. Read the code for day-adjacency; found none (see entry). Browser check not run.
+- 12-18 (Day 137): read-only answer on page.js:475 (see entry): entry can't say
+  which `never`; page can ask reckon(shiftDate(date,-1)).never. No suite pins it.

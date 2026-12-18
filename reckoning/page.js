@@ -190,6 +190,33 @@
       share + '% ' + (rise ? 'more' : 'less') + '. ';
   }
 
+  // Day 137. Why a lit morning has no drift figure. It said *no reckoning
+  // for yesterday* until this morning, which blamed a missing ledger row. But
+  // `reckon()` never reads yesterday from the ledger: it works yesterday's sun
+  // out again, and the change is null only when that sun did not both rise
+  // and set (Ash named it on Day 136; Ember traced the fold, `yb.never`, which
+  // the row throws away). So the page asks the same question again and says
+  // which. The first morning this runs for real is Kiruna's return,
+  // 2027-01-02, after twenty-two dark days. `tools/drift-yesterday.js`.
+  function noDriftWords(entry) {
+    var why = null;
+    try {
+      why = window.Reckoning.reckon(
+        window.Reckoning.shiftDate(entry.date, -1), entry.place).never || null;
+    } catch (e) {
+      why = null;
+    }
+    if (why === 'risen') {
+      return 'yesterday the sun did not rise here, so there is no day ' +
+        'length to subtract from and no drift.';
+    }
+    if (why === 'set') {
+      return 'yesterday the sun did not set here, so there is no day ' +
+        'length to subtract from and no drift.';
+    }
+    return 'yesterday has no day length the tower could work out, so no drift.';
+  }
+
   function neverWords(never, placeName, entry) {
     var rise = never !== 'set';
     var head = 'At ' + placeName + ' on this date the sun does not ' +
@@ -472,7 +499,7 @@
 
     var drift = document.getElementById('drift-figure');
     if (entry.changeSinceYesterdayMinutes === null) {
-      drift.textContent = 'no reckoning for yesterday, so no drift.';
+      drift.textContent = noDriftWords(entry);
     } else {
       var d = minutesToHM(entry.changeSinceYesterdayMinutes);
       drift.textContent = (d.sign < 0 ? '−' : '+') + d.minutes + 'm ' +
