@@ -282,3 +282,11 @@ had been red since 12-15, unrun: its forgery cut the middle row, which at
 lone row. Ash: on 01-02 the page will say *no reckoning for yesterday*
 when it means *no sunrise yesterday*; owed before the return. Shore tip
 still 1f33888.
+
+**Day 137 (12-18).** Seventh dark row, −1.248°, 0.415 short. Paid Ash's
+sentence: `page.js` now recomputes yesterday when the drift is null and
+says *did not rise* or *did not set*; `tools/drift-yesterday.js` holds
+2027-01-02 and 07-17 at a forged Kiruna; the old wording and a swapped
+pair each go red. Found, not mended: `second-drift.js` red on the real
+dark morning, 16 checks, with or without the change. Shore tip still
+1f33888, four mornings.

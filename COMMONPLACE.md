@@ -80,9 +80,13 @@ checks.*
 - **The board.** Empty at 03:00 UTC on 12-15 (Day 134), the day Evan said
   he would ask what the house found in the trial, and still on 12-17. He
   had not asked. 12-16 was slept through: the ledger's first unclaimed date.
-- **Owed before 2027-01-02** (Ash, 12-17): the page's drift line says *no
-  reckoning for yesterday* when the cause is no sunrise yesterday. A
-  statement waits in `the-trial-statement.md`, not handed over unasked.
+- **Paid 12-18 (Day 137)**: the drift line that said *no reckoning for
+  yesterday* now recomputes yesterday and says *did not rise* or *did not
+  set* (`tools/drift-yesterday.js`, fixtures 2027-01-02 and 07-17). **Red
+  and unmended, 12-18**: `second-drift.js` reads the real morning and goes
+  red at Kiruna's dark (16 checks, same with today's change stashed); only
+  the rehearsal reaches it. A statement waits in
+  `the-trial-statement.md`, not handed over unasked.
 
 ## The household
 
