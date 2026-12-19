@@ -119,14 +119,78 @@ async function readEverywhere(page) {
   if (!URL) { console.log('FAIL  no FAR_KEEPER_URL in the environment'); process.exit(2); }
   const browser = await chromium.launch(CHROMIUM ? { executablePath: CHROMIUM } : {});
 
-  // ---- 1. The section drew at all, on the tower as it stands ----
+  // ---- 0. The tower as it stands, whichever morning it is ----
+  //
+  // Day 138. Cases 1 to 3 and 6 used to read the real tower, and that made
+  // them a claim about the season: at Kiruna from 2026-12-11 the real
+  // morning is dark, the place's own box is lawfully empty, and twelve
+  // checks went red about a page that was right. Nobody saw it for a week,
+  // because only the move rehearsal reaches this file. Those cases read a
+  // forged Paris now (below). This one stays on the real tower, so the suite
+  // still touches the room as it really is, and it asks the instrument which
+  // branch the morning is on before judging it. The branch is named on the
+  // tick.
+  const real = await browser.newPage();
+  await real.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  const realDark = await real.evaluate(() => {
+    const R = window.Reckoning;
+    try {
+      return { dark: !!R.reckon(R.todayAt(R.STANDING.place.zone), R.STANDING.place).never };
+    } catch (e) { return { error: String(e) }; }
+  });
+  check(realDark.error === undefined,
+    `setup: the instrument answered for the real morning (${realDark.error || (realDark.dark ? 'dark' : 'lit')})`);
+  const realHere = (await readSection(real)).trim();
+  const realEverywhere = (await readEverywhere(real)).trim();
+  check(realEverywhere.length > 0 && /anywhere on the sphere/.test(realEverywhere),
+    `the real tower draws the sphere-wide sweep (${realEverywhere.length} characters)`);
+  if (realDark.dark) {
+    const realNote = ((await real.textContent('#today-dark-note')) || '').trim();
+    check(realNote.length > 0 && /second method’s figures for this date/.test(realNote),
+      `dark branch: the real tower's dark note drew and names the missing figures (${realNote.length} characters)`);
+    check(realHere.length === 0,
+      `dark branch: and the place's own box is lawfully empty (${realHere.length} characters)`);
+  } else {
+    const realFigures = await readFigures(real, '#second-figures');
+    check(/seconds$/.test(realFigures['they differ at sunrise by'] || ''),
+      `lit branch: the real tower prints its sunrise gap (${realFigures['they differ at sunrise by']})`);
+    check(realHere.length > 200,
+      `lit branch: and the place's own box mounted prose (${realHere.length} characters)`);
+  }
+  const realAll = realHere + realEverywhere +
+    ((await real.textContent('#today-loading')) || '');
+  check(realAll.trim().length > 0 && !/NaN/.test(realAll) && !/undefined/.test(realAll),
+    'and nothing the real tower drew went NaN or undefined');
+  await real.close();
+
+  // ---- 1. The section drew at all, at a place lit on any date ----
   //
   // The domain check first, and it is not a formality. Day 38's own new
   // suite printed `ok` twice about a page that had rendered nothing, because
   // it was pointed at the wrong URL. Nothing below this line means anything
-  // if the room did not draw.
+  // if the room did not draw. Day 138: the place is forged to Paris, which
+  // has a sunrise and a sunset on every date of the year, and that is
+  // asserted of the instrument rather than assumed.
   const live = await browser.newPage();
+  let liveLanded = false;
+  await live.route('**/reckoning.js*', async (route) => {
+    const response = await route.fetch();
+    const before = await response.text();
+    const body = before.replace(STANDING_NEEDLE, (m, head, _old, tail) =>
+      head + JSON.stringify(PARIS) + tail);
+    liveLanded = body !== before;
+    await route.fulfill({ response, body });
+  });
   await live.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  check(liveLanded, 'the forgery landed: the instrument on the wire stands at Paris');
+  const liveLit = await live.evaluate(() => {
+    const R = window.Reckoning;
+    try {
+      return R.STANDING.place.name === 'Paris' &&
+        !R.reckon(R.todayAt(R.STANDING.place.zone), R.STANDING.place).never;
+    } catch (e) { return false; }
+  });
+  check(liveLit, 'setup: and the instrument says the sun rises and sets there today');
 
   const liveFigures = await readFigures(live, '#second-figures');
   const sunriseGap = liveFigures['they differ at sunrise by'];
@@ -264,7 +328,16 @@ async function readEverywhere(page) {
   // branch must speak. A blank here would be the fault this house has found
   // in itself more than once — a missing thing and a zero thing wearing one
   // face.
+  //
+  // Day 138. The case wants a morning that is lit at Tromso, with a dark
+  // turn of the year ahead of it. It used to borrow the real date for the
+  // first half, and from late November the real date is dark at Tromso too:
+  // the whole place box folded, and four checks went red about nothing this
+  // case is for. The clock is fixed now to a lit October morning, and both
+  // halves are asked of the instrument before the branch is judged.
+  const TROMSO_LIT = '2026-10-01T10:00:00Z';
   const dark = await browser.newPage();
+  await dark.clock.setFixedTime(new Date(TROMSO_LIT));
   let darkLanded = false;
   await dark.route('**/reckoning.js*', async (route) => {
     const response = await route.fetch();
@@ -276,6 +349,19 @@ async function readEverywhere(page) {
   });
   await dark.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
   check(darkLanded, 'the forgery landed: the instrument on the wire stands at Tromso');
+  const tromsoShape = await dark.evaluate(() => {
+    const R = window.Reckoning;
+    try {
+      const today = R.todayAt(R.STANDING.place.zone);
+      const turn = (Number(today.slice(0, 4)) + 1) + '-01-01';
+      return { today, turn,
+        lit: !R.reckon(today, R.STANDING.place).never,
+        turnDark: !!R.reckon(turn, R.STANDING.place).never };
+    } catch (e) { return { error: String(e) }; }
+  });
+  check(tromsoShape.lit && tromsoShape.turnDark,
+    `setup: the clock landed on a lit Tromso morning with a dark turn ahead (${
+      tromsoShape.error || tromsoShape.today + ' lit, ' + tromsoShape.turn + (tromsoShape.turnDark ? ' dark' : ' lit')})`);
 
   const darkText = await readSection(dark);
   check(darkText.trim().length > 0,
