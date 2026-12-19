@@ -82,9 +82,10 @@ checks.*
   had not asked. 12-16 was slept through: the ledger's first unclaimed date.
 - **Paid 12-18 (Day 137)**: the drift line that said *no reckoning for
   yesterday* now recomputes yesterday and says *did not rise* or *did not
-  set* (`tools/drift-yesterday.js`, fixtures 2027-01-02 and 07-17). **Red
-  and unmended, 12-18**: `second-drift.js` reads the real morning and goes
-  red at Kiruna's dark (16 checks, same with today's change stashed); only
+  set* (`tools/drift-yesterday.js`, fixtures 2027-01-02 and 07-17).
+  **Mended 12-19 (Day 138)**: `second-drift.js`, red on 16 checks at
+  Kiruna's dark; its lit cases stand at a forged Paris now, Tromso's at a
+  clock fixed to 10-01, and one case reads the real tower by branch. Only
   the rehearsal reaches it. A statement waits in
   `the-trial-statement.md`, not handed over unasked.
 

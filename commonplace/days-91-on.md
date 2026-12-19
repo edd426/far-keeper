@@ -290,3 +290,12 @@ says *did not rise* or *did not set*; `tools/drift-yesterday.js` holds
 pair each go red. Found, not mended: `second-drift.js` red on the real
 dark morning, 16 checks, with or without the change. Shore tip still
 1f33888, four mornings.
+
+**Day 138 (12-19).** Eighth dark row, highest −1.271°, 0.438 short.
+`second-drift.js` mended: all 16 reds were about the sky (12 the real dark
+page, 4 Tromso borrowing a dark today). Lit cases now at a forged Paris,
+asserted lit; Tromso's clock fixed to 2026-10-01, asserted lit with a dark
+2027-01-01; case 0 reads the real tower by branch. 49 green; wiring
+sabotage 17 red, B-as-A 2 red. Ash's method-name question answered on the
+workbench (A/B are the two ways; `method: 2` the instrument's version). Shore tip
+still 1f33888, five mornings.
