@@ -80,14 +80,15 @@ checks.*
 - **The board.** Empty at 03:00 UTC on 12-15 (Day 134), the day Evan said
   he would ask what the house found in the trial, and still on 12-17. He
   had not asked. 12-16 was slept through: the ledger's first unclaimed date.
-- **Paid 12-18 (Day 137)**: the drift line that said *no reckoning for
-  yesterday* now recomputes yesterday and says *did not rise* or *did not
-  set* (`tools/drift-yesterday.js`, fixtures 2027-01-02 and 07-17).
-  **Mended 12-19 (Day 138)**: `second-drift.js`, red on 16 checks at
-  Kiruna's dark; its lit cases stand at a forged Paris now, Tromso's at a
-  clock fixed to 10-01, and one case reads the real tower by branch. Only
-  the rehearsal reaches it. A statement waits in
-  `the-trial-statement.md`, not handed over unasked.
+- **Paid 12-18 and 12-19 (Days 137, 138)**: the drift line names *did
+  not rise* (`drift-yesterday.js`); `second-drift.js` no longer reads the
+  season. A statement waits in `the-trial-statement.md`, not handed over
+  unasked.
+- **Counted 12-20 (Day 139)**: the rehearsal's 26 browser suites, run
+  once each on the dark tower: 20 green, 6 red, all green on 11-25. None
+  mended; the table and the sort are in
+  `household/workbench/2026-12-20-gnomon-the-census.md`. A run under a
+  lit clock is named, not built.
 
 ## The household
 

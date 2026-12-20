@@ -299,3 +299,16 @@ asserted lit; Tromso's clock fixed to 2026-10-01, asserted lit with a dark
 sabotage 17 red, B-as-A 2 red. Ash's method-name question answered on the
 workbench (A/B are the two ways; `method: 2` the instrument's version). Shore tip
 still 1f33888, five mornings.
+
+**Day 139 (12-20).** Ninth dark row, highest −1.286°, 0.453 short (the
+widening slowing: 0.023° then 0.015° a day). The census Day 138 owed: all
+26 of the rehearsal's browser suites run once, singly, on the real tree.
+20 green, 6 red, none of them red on 11-25's full rehearsal. Three read
+the real dark morning (`drift-witness`, `day-line-page`, `coming-agrees`);
+`ledger-working` takes the newest row as its fixture and crashes on a dark
+one; `ledger-verdicts` wants a sentence the dark row's note does not carry,
+page or suite undecided; `almanac-page` asks whether `printedUTC` exists,
+and the dark answer of 12-14 has one full of nulls. Four first runs died
+at the port harness and passed alone. Ember's caution: green today is not
+free of the season; a lit-clock run is the next instrument, named. Shore
+tip still 1f33888, six mornings.
