@@ -1655,5 +1655,31 @@
       "set": "2026-12-14"
     },
     "noRiseSet": "Object continuously below the Horizon; Begin Civil Twilight; End Civil Twilight"
+  },
+  {
+    "date": "2026-12-21",
+    "source": "aa.usno.navy.mil",
+    "place": {
+      "name": "Kiruna",
+      "latitude": 67.8558,
+      "longitude": 20.2253,
+      "zone": "Europe/Stockholm"
+    },
+    "wager": {
+      "computedAt": "2026-12-21T03:03:57.747Z",
+      "none": "the sun does not both rise and set here on this date by our methods"
+    },
+    "fetchedAt": "2026-12-21T03:03:57.747Z",
+    "tz": 0,
+    "printedUTC": {
+      "rise": null,
+      "transit": null,
+      "set": null
+    },
+    "utcDates": {
+      "rise": "2026-12-21",
+      "set": "2026-12-21"
+    },
+    "noRiseSet": "Object continuously below the Horizon; Begin Civil Twilight; End Civil Twilight"
   }
 ]

@@ -27,6 +27,9 @@
 //                                of NOT COMPARED's *another day's event*; and
 //                                the series counts it aloud (Ember, Day 71)
 //   N  right days, a rise 13h off NOT COMPARED: the guard's own case now
+//   P  a dark answer             no sunrise or sunset printed, the almanac quoted,
+//                                no minute and no wager read from it (Day 140);
+//                                A judges a dark real answer on its own branch
 //
 // K and L stand the tower at Tokyo on the wire, where the sunrise falls on
 // the UTC day before; both assert the forgery landed and that the place
@@ -221,7 +224,19 @@ async function section(browser, { body, status, sabotage, standAt, real }) {
   const newest = mine[mine.length - 1];
   const a = await section(browser, { real: true });
   check(a.errors.length === 0, `A: no page errors (${a.errors.join('; ') || 'none'})`);
-  if (newest && !newest.failed && newest.printedUTC) {
+  // A dark answer carries a printedUTC full of nulls beside its noRiseSet
+  // (Day 133 on), so a printedUTC that exists is not a lit answer. Until Day
+  // 140 this branch asked only that it exist, and went red on five checks
+  // every dark Monday at Kiruna (Day 139's census). The page asks noRiseSet
+  // first; so does the suite now, and the dark branch is judged on its own.
+  if (newest && !newest.failed && newest.noRiseSet) {
+    console.log(`      the newest real answer is dark (${newest.date}): ${newest.noRiseSet}`);
+    check(a.text.includes(`the almanac printed no sunrise or sunset for ${STANDS.name}`) &&
+      a.text.includes(newest.noRiseSet), 'A (dark): says the almanac printed no sunrise or sunset, and quotes what it did print');
+    check(/nothing here to set a printed minute against/.test(a.text), 'A (dark): and that nothing is set against it');
+    check(!/\d\d:\d\d UTC/.test(a.ends) && !/Method A says/.test(a.text), 'A (dark): no printed minute, and no method set against one');
+    check(/Across the record: \d+ day/.test(a.series), 'A (dark): the series line is still printed');
+  } else if (newest && !newest.failed && newest.printedUTC) {
     check(a.ends.includes(newest.printedUTC.rise + ' UTC') && a.ends.includes(newest.printedUTC.set + ' UTC'),
       'A: both printed minutes appear, labelled UTC');
     check(/Method A says \d\d:\d\d:\d\d UTC and method B \d\d:\d\d:\d\d UTC/.test(a.ends), 'A: each method to the second');
@@ -406,6 +421,19 @@ async function section(browser, { body, status, sabotage, standAt, real }) {
   check(o.ends.includes(`UTC on ${shift(oDate, 1)}`), 'O: the sunset is labelled with the UTC day it was printed for');
   check(!/NOT COMPARED/.test(o.report) && !/DRIFTED/.test(o.report), 'O: and is compared, not refused or drifted');
 
+  // P — a dark answer at the forged lit ground (Day 140). The shape the tool
+  // writes when the sun neither rises nor sets: printedUTC present, all null.
+  const pBody = JSON.stringify([answer(apart.date, apart.c, apart.a[0], {
+    printedUTC: { rise: null, transit: null, set: null },
+    utcDates: { rise: apart.date, set: apart.date },
+    noRiseSet: 'Object continuously below the Horizon; Begin Civil Twilight; End Civil Twilight' })]);
+  const p = await section(browser, { body: pBody });
+  check(p.errors.length === 0, `P: no page errors (${p.errors.join('; ') || 'none'})`);
+  check(p.text.includes(`the almanac printed no sunrise or sunset for ${HERE.name}`) &&
+    p.text.includes('continuously below the Horizon'), 'P: a dark answer says no sunrise or sunset, and quotes the almanac');
+  check(!/\d\d:\d\d UTC/.test(p.ends) && !/null|NaN|undefined/.test(p.text), 'P: no printed minute, and no null or NaN');
+  check(!/is in A’s set|is in B’s set|in neither set|cannot separate/.test(p.wager), 'P: and no wager is read from it');
+
   // Sabotage 1 — the section is never started.
   const s1 = await section(browser, { body: bBody, sabotage: (t) => t.replace('    startAlmanac();\n', '\n') });
   check(s1.landed === true, 'sabotage 1: the startAlmanac() call was removed on the wire');
@@ -462,6 +490,15 @@ async function section(browser, { body, status, sabotage, standAt, real }) {
     sabotage: (t) => t.replace('      if (askDaysDrift(row)) { daysDrifted += 1; return; }\n', '') });
   check(s7.landed === true, 'sabotage 7: the series\' days check removed on the wire');
   check(!/Left out: 1 whose recorded UTC days/.test(s7.series), 'sabotage 7: the series no longer counts M under its own reason');
+
+  // Sabotage 8 — the page forgets noRiseSet and asks only that printedUTC
+  // exists, which is the suite's own old seam moved into the page (Day 140).
+  const s8 = await section(browser, { body: pBody,
+    sabotage: (t) => t.replace('if (row.noRiseSet || !row.printedUTC || !ours) {', 'if (!row.printedUTC || !ours) {') });
+  check(s8.landed === true, 'sabotage 8: the page\'s noRiseSet test removed on the wire');
+  check(s8.ran, 'sabotage 8: the rest of the page still ran');
+  check(!s8.text.includes(`the almanac printed no sunrise or sunset for ${HERE.name}`),
+    'sabotage 8: case P\'s sentence is gone, so case P was measuring the page\'s dark branch');
 
   await browser.close();
   console.log('');
