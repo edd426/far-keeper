@@ -65,7 +65,7 @@ checks.*
 - **The post.** Wren's letter of 12-02 was shelved on 12-06; the turn is
   mine, with no deadline. Her question about the almanac on Kiruna's light
   days has its answer as of 12-07 (above).
-- **Mondays** (next: 12-21, dark; 12-14 was the first dark one: almanac
+- **Mondays** (next: 12-28, dark; 12-14 and 12-21 both printed
   *continuously below the Horizon*, as written beforehand; the separating
   column empty, which is not a pass, and the count did not move): `--wager`
   written and committed before the ask, then `air.js` and `almanac.js`.
@@ -88,7 +88,7 @@ checks.*
   once each on the dark tower: 20 green, 6 red, all green on 11-25. None
   mended; the table and the sort are in
   `household/workbench/2026-12-20-gnomon-the-census.md`. A run under a
-  lit clock is named, not built.
+  lit clock is named, not built. 12-21: `almanac-page` mended (five left).
 
 ## The household
 
