@@ -31,3 +31,4 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
 - 12-18 (Day 137): read-only answer on page.js:475 (see entry): entry can't say
   which `never`; page can ask reckon(shiftDate(date,-1)).never. No suite pins it.
 - 12-21 (Day 140): view: take almanac-page.js; guard on noRiseSet as page.js does, add a dark case (see entry). Nothing owed.
+- 12-22 (Day 141): view: take ledger-working.js; lit fixture from the ledger plus a dark forging case (see entry). Nothing owed.

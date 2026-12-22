@@ -49,16 +49,20 @@ async function withForgedLedger(page, edit) {
   return forged;
 }
 
-// Every rendered ledger row, as { date, verdict, text }.
+// Every rendered ledger row, as { date, verdict, text }. The date is read
+// off the row's own date cell (Day 141, Ember): matching a date anywhere in a
+// row's text would take the first row, newest first, that merely *mentions*
+// the date, and a later row's prose may name an earlier one.
 async function rowsOnPage(page) {
   return page.$$eval('#ledger-list > *', (nodes) => nodes.map((n) => ({
+    date: ((n.querySelector('.ledger__date') || {}).textContent || '').trim(),
     verdict: (n.querySelector('.ledger__verdict') || {}).textContent || '',
     text: n.textContent || ''
   })));
 }
 
 function rowFor(rows, date) {
-  return rows.find((r) => r.text.indexOf(date) !== -1);
+  return rows.find((r) => r.date === date);
 }
 
 (async () => {
@@ -68,6 +72,26 @@ function rowFor(rows, date) {
 
   const ledger = require('../reckoning/ledger.json');
   const newest = ledger[ledger.length - 1];
+  // Day 141. Until this morning every forging case edited the *newest* row's
+  // `working.atSunrise`, `atSunset`, `atSolarNoon` and `crossCheck`. A dark
+  // row (the sun did not rise; Kiruna from 2026-12-11) has none of them, so
+  // the suite crashed at case 1 and said nothing about cases 2 to 8. The
+  // fixture was never a date: it was a shape, *the newest row has a sunrise*,
+  // and the season emptied it. So the forging cases take the newest row that
+  // carries that shape, asked of the ledger, never typed; and case 9 forges
+  // the newest row itself, whichever branch it is on, so the morning's own
+  // row is never left unforged for a whole winter (Ember's condition).
+  const lit = [...ledger].reverse().find((e) =>
+    e.never === undefined && e.working && e.working.atSunrise &&
+    e.working.atSunset && e.working.atSolarNoon && e.crossCheck && e.horizon);
+  if (!lit) {
+    console.error('ledger-working: no row in the ledger has a sunrise, a sunset and a ' +
+      'cross-check, so the forging cases have no ground; this run says nothing');
+    process.exit(2);
+  }
+  console.log(`ledger-working: forging cases stand on ${lit.date} (the newest row with a ` +
+    `sunrise); the newest row is ${newest.date}` +
+    (newest.never !== undefined ? ` (dark: never ${newest.never})` : ''));
   const oldestOnMethod2 = ledger.find((e) => (e.method || 1) === 2);
   const method1 = ledger.find((e) => (e.method || 1) === 1);
 
@@ -108,11 +132,31 @@ function rowFor(rows, date) {
         bad('case 0: the scope sentence names the working it now covers', row.text.slice(0, 400));
       } else ok('case 0: the scope sentence names the working it now covers');
 
+      // The count is judged against the desk's own count of that row's
+      // paths, not a typed floor: a dark row honestly carries far fewer (15
+      // on 12-22, against 62 on the last lit one), and the old `< 50` floor
+      // was a claim about the season (Day 141, Ash).
       const paths = row.text.match(/Under them, (\d+) more numbers/);
+      const deskCount = require('../reckoning/reckoning.js').deepPathCount(newest);
       if (!paths) bad('case 0: the scope sentence counts the deep paths', row.text.slice(0, 400));
-      else if (Number(paths[1]) < 50) {
-        bad('case 0: the deep path count is a real count', `it said ${paths[1]}`);
-      } else ok(`case 0: the scope sentence counts the deep paths — ${paths[1]} of them`);
+      else if (!(deskCount > 0) || Number(paths[1]) !== deskCount) {
+        bad('case 0: the deep path count is the row\'s own count',
+          `the page said ${paths[1]}, the desk counts ${deskCount}`);
+      } else ok(`case 0: the scope sentence counts the deep paths — ${paths[1]} of them, as the desk counts`);
+    }
+
+    // The lit ground the forging cases stand on: on the page, clean, and
+    // carrying the whole showing of the working. 50 is a floor on the
+    // shape of a lit method-2 row, not on any season.
+    const litRow = rowFor(rows, lit.date);
+    if (!litRow) bad('case 0 setup: the lit row the forgeries stand on is on the page');
+    else if (litRow.verdict.indexOf('unchanged') !== 0) {
+      bad('case 0: the lit row is unchanged on an unforged page', `verdict was ${litRow.verdict}`);
+    } else {
+      const litPaths = litRow.text.match(/Under them, (\d+) more numbers/);
+      if (!litPaths || Number(litPaths[1]) < 50) {
+        bad('case 0: the lit row carries the whole working', litPaths ? `it said ${litPaths[1]}` : 'no count');
+      } else ok(`case 0: the lit row ${lit.date} is unchanged and carries ${litPaths[1]} deep paths`);
     }
 
     await page.close();
@@ -126,11 +170,11 @@ function rowFor(rows, date) {
   {
     const page = await browser.newPage();
     await withForgedLedger(page, (rows) => {
-      const r = rows.find((e) => e.date === newest.date);
+      const r = rows.find((e) => e.date === lit.date);
       r.working.atSunrise.declinationDeg += 0.001;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
-    const row = rowFor(await rowsOnPage(page), newest.date);
+    const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 1 setup: the forged row is on the page');
     else if (row.verdict.indexOf('DRIFTED') !== 0) {
       bad('case 1: an edited declination in the working is convicted', `verdict was ${row.verdict}`);
@@ -148,12 +192,12 @@ function rowFor(rows, date) {
   {
     const page = await browser.newPage();
     await withForgedLedger(page, (rows) => {
-      const r = rows.find((e) => e.date === newest.date);
+      const r = rows.find((e) => e.date === lit.date);
       r.crossCheck.sunsetGapMinutes = 0;
       r.crossCheck.sunsetDifferenceMinutes = 0;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
-    const row = rowFor(await rowsOnPage(page), newest.date);
+    const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 2 setup: the forged row is on the page');
     else if (row.verdict.indexOf('DRIFTED') !== 0) {
       bad('case 2: a flattened cross-check gap is convicted', `verdict was ${row.verdict}`);
@@ -179,7 +223,7 @@ function rowFor(rows, date) {
       const page = await browser.newPage();
       await withForgedLedger(page, (rows) => {
         const r = rows.find((e) => e.date === target.date);
-        r.horizon = JSON.parse(JSON.stringify(newest.horizon));
+        r.horizon = JSON.parse(JSON.stringify(lit.horizon));
       });
       await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
       const row = rowFor(await rowsOnPage(page), target.date);
@@ -198,11 +242,11 @@ function rowFor(rows, date) {
   {
     const page = await browser.newPage();
     await withForgedLedger(page, (rows) => {
-      const r = rows.find((e) => e.date === newest.date);
+      const r = rows.find((e) => e.date === lit.date);
       delete r.working.atSolarNoon.hourAngleDeg;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
-    const row = rowFor(await rowsOnPage(page), newest.date);
+    const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 4 setup: the forged row is on the page');
     else if (row.verdict.indexOf('DRIFTED') !== 0) {
       bad('case 4: a deleted path is convicted', `verdict was ${row.verdict}`);
@@ -244,12 +288,12 @@ function rowFor(rows, date) {
   {
     const page = await browser.newPage();
     await withForgedLedger(page, (rows) => {
-      const r = rows.find((e) => e.date === newest.date);
+      const r = rows.find((e) => e.date === lit.date);
       r.working.atSunrise.lastMoveSeconds += 1.36e-11;
       r.working.atSunset.hourAngleDeg += 1e-13;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
-    const row = rowFor(await rowsOnPage(page), newest.date);
+    const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 6 setup: the forged row is on the page');
     else if (row.verdict.indexOf('unchanged') !== 0) {
       bad('case 6: a wobble the size of a real engine difference is NOT convicted',
@@ -268,11 +312,11 @@ function rowFor(rows, date) {
   {
     const page = await browser.newPage();
     await withForgedLedger(page, (rows) => {
-      const r = rows.find((e) => e.date === newest.date);
+      const r = rows.find((e) => e.date === lit.date);
       r.working.atSunrise.lastMoveSeconds *= 2;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
-    const row = rowFor(await rowsOnPage(page), newest.date);
+    const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 7 setup: the forged row is on the page');
     else if (row.verdict.indexOf('DRIFTED') !== 0) {
       bad('case 7: a doubled residual is still convicted',
@@ -298,6 +342,34 @@ function rowFor(rows, date) {
       bad('case 8: the desk and the browser agree about the newest row',
         `desk clean=${deskSaysClean}, browser clean=${browserSaysClean}`);
     } else ok('case 8: the desk and the browser agree about the newest row');
+    await page.close();
+  }
+
+  // ---- Case 9. The newest row itself, forged on whichever branch it is on.
+  //
+  // Day 141 (Ember). With cases 1 to 7 standing on the last lit row, the
+  // morning's own row would go unforged all winter. A dark row's working
+  // still holds the declination the verdict rests on, so a hand moving it
+  // must be convicted, by path. On a lit morning the same edit lands in
+  // `working.atSunrise`. The branch is named on the tick.
+  {
+    const dark = newest.never !== undefined;
+    const path = dark ? 'working.declination' : 'working.atSunrise.declinationDeg';
+    const page = await browser.newPage();
+    await withForgedLedger(page, (rows) => {
+      const r = rows.find((e) => e.date === newest.date);
+      if (dark) r.working.declination += 0.001;
+      else r.working.atSunrise.declinationDeg += 0.001;
+    });
+    await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    const row = rowFor(await rowsOnPage(page), newest.date);
+    const branch = dark ? 'dark' : 'lit';
+    if (!row) bad(`case 9 setup: the forged newest row is on the page (${branch})`);
+    else if (row.verdict.indexOf('DRIFTED') !== 0) {
+      bad(`case 9: an edited declination on the newest row is convicted (${branch})`, `verdict was ${row.verdict}`);
+    } else if (row.text.indexOf(path) === -1) {
+      bad(`case 9: the verdict names ${path}`, row.text.slice(0, 400));
+    } else ok(`case 9: the newest row ${newest.date}, ${branch}, forged in ${path}, is convicted by path`);
     await page.close();
   }
 

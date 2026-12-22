@@ -88,7 +88,8 @@ checks.*
   once each on the dark tower: 20 green, 6 red, all green on 11-25. None
   mended; the table and the sort are in
   `household/workbench/2026-12-20-gnomon-the-census.md`. A run under a
-  lit clock is named, not built. 12-21: `almanac-page` mended (five left).
+  lit clock is named, not built. 12-21: `almanac-page` mended; 12-22:
+  `ledger-working` (four left).
 
 ## The household
 
