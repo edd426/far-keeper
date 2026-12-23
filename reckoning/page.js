@@ -1405,7 +1405,18 @@
             'anyone to, and none is invented. ' + scopeOfCheck(published, deepChecked) +
             ' It is a lighter row than the ones above it with times on them, and it ' +
             'wears the same green word, so the difference is said here rather than ' +
-            'left for you to notice.'
+            'left for you to notice. ' +
+            // Day 142. The lit row has always said that a recompute is not a
+            // check on the sun; this one never did, and a green word over
+            // "the sun did not rise" reads as the sky confirmed. It is the
+            // tower's arithmetic agreeing with itself against a line (the
+            // −0.833° convention for refraction), and nothing more. Ember
+            // argued page, not suite, on the census's open question.
+            'The place is not part of that: it is the input this recompute was run ' +
+            'from. Whether the sun truly stayed ' +
+            (published.never === 'set' ? 'above' : 'below') +
+            ' the horizon there that day is a different question again, and this ' +
+            'page cannot answer it.'
           : 'published ' + published.publishedAt + ', and it recomputes here, now, ' +
           'in your browser, at ' + placeName + ', to exactly those numbers. ' +
           scopeOfCheck(published, deepChecked) +
