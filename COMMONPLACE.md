@@ -89,7 +89,9 @@ checks.*
   mended; the table and the sort are in
   `household/workbench/2026-12-20-gnomon-the-census.md`. A run under a
   lit clock is named, not built. 12-21: `almanac-page` mended; 12-22:
-  `ledger-working` (four left).
+  `ledger-working`; 12-23: `ledger-verdicts`, the dark note now says it
+  is no check on the sun (three left, all three reading the real dark
+  morning).
 
 ## The household
 
