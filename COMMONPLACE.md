@@ -90,8 +90,9 @@ checks.*
   `household/workbench/2026-12-20-gnomon-the-census.md`. A run under a
   lit clock is named, not built. 12-21: `almanac-page` mended; 12-22:
   `ledger-working`; 12-23: `ledger-verdicts`, the dark note now says it
-  is no check on the sun (three left, all three reading the real dark
-  morning).
+  is no check on the sun; 12-24: `day-line-page`. Two left:
+  `drift-witness`, `coming-agrees`. Open (12-24): `#second-everywhere`
+  says the reason stands *where they would have stood*; it is up the page.
 
 ## The household
 
