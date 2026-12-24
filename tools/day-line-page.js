@@ -102,8 +102,62 @@ function secondsIn(figures) {
 
   const hereFigures = await secondMethod(here);
   const hereSeconds = secondsIn(hereFigures);
-  check(hereSeconds.length === 2,
-    `at ${HERE} the section prints two differences (${hereSeconds.length})`);
+
+  // **Day 143: which morning is this?** Asked of the instrument the page
+  // loads, never of what the page printed (Ember's rule): a branch chosen
+  // from the page's own output would follow a broken page onto whichever
+  // branch it happened to draw. Until today this part asked for two
+  // differences on every morning, which is a fact about a lit season; from
+  // the eleventh of December at Kiruna there is no second method to print,
+  // and the case went red about a page that was right. Worse, the gap bound
+  // below passed on the empty list, `— s against 1537.7 s`, and said ok.
+  const hereEntry = await here.evaluate(() => {
+    const R = window.Reckoning;
+    const place = R.STANDING.place;
+    try {
+      const e = R.reckon(R.todayAt(place.zone), place);
+      return { never: e.never || null, crossCheck: !!e.crossCheck };
+    } catch (error) {
+      return { threw: String(error && error.message) };
+    }
+  });
+  check(!hereEntry.threw, `the instrument answers for ${HERE} today` +
+    (hereEntry.threw ? ` (threw: ${hereEntry.threw})` : ''));
+  const hereLit = !hereEntry.threw && hereEntry.crossCheck;
+  console.log(`      (${HERE} today: ${hereLit ? 'lit, with a second method'
+    : `no second method${hereEntry.never ? `, the sun ${hereEntry.never === 'risen' ? 'did not rise' : 'did not set'}` : ''}`})`);
+
+  if (hereLit) {
+    check(hereSeconds.length === 2,
+      `at ${HERE} the section prints two differences (${hereSeconds.length})`);
+  } else {
+    // The dark branch says what the page says, and nothing it does not.
+    //
+    // The first draft of this branch (Day 143, from Ember's reading of the
+    // renderer, and mine) wanted `second method: no result for this date.`
+    // in the section. It went red, and the page was right: that line lives
+    // in `renderToday()`, which a dark morning never reaches, because
+    // `renderTodayOrSayWhyNot()` returns at `entry.never` first. On a dark
+    // morning the section is empty **by design**, and the absence is said
+    // in two other places: the dark note beside the day's figures, and the
+    // first paragraph of `#second-everywhere`. So those are what is asked.
+    // An empty section alone would pass the first check, which is why the
+    // two sentences are asked as well: silence is not the dark branch.
+    check(hereSeconds.length === 0 && Object.keys(hereFigures).length === 0,
+      `at ${HERE} the section prints nothing, no USNO time and no difference ` +
+      `(${JSON.stringify(hereFigures)})`);
+    const darkWords = await here.evaluate(() => ({
+      note: (document.getElementById('today-dark-note') || {}).textContent || '',
+      noteHidden: !!(document.getElementById('today-dark-note') || {}).hidden,
+      everywhere: (document.getElementById('second-everywhere') || {}).textContent || ''
+    }));
+    check(!darkWords.noteHidden &&
+      /second method’s figures for this date are not printed/.test(darkWords.note),
+      `at ${HERE} the dark note says the second method's figures for this date are not printed, and why`);
+    check(darkWords.everywhere.includes(
+      `There are no second-method figures for ${HERE} above this line today`),
+      `at ${HERE} the second-method section's own box names the absence where a reader meets it`);
+  }
 
   // **This was `s < 300` — a typed bound with no band on it, until Day 50.**
   //
@@ -150,7 +204,12 @@ function secondsIn(figures) {
       sweptOn: w.sweptOn
     };
   });
-  check(hereSeconds.every((s) => s <= bound.seconds),
+  // `[].every(...)` is true, so on a dark morning this said ok about
+  // nothing (Day 143). The bound is a lit morning's question; on a dark one
+  // it is not asked, and the run says so rather than passing it.
+  if (!hereLit) {
+    console.log(`      (the gap bound is not asked at ${HERE} today: there is no gap to bound)`);
+  } else check(hereSeconds.length === 2 && hereSeconds.every((s) => s <= bound.seconds),
     `at ${HERE} (${bound.lat.toFixed(1)}°, ` +
     (bound.inside ? `inside ±${bound.narrow}°` : `outside ±${bound.narrow}°`) +
     `) both differences sit under the largest honest gap that sweep ever saw ` +
@@ -221,20 +280,33 @@ function secondsIn(figures) {
   await apart.route('**/reckoning.js*', async (route) => {
     const response = await route.fetch();
     const before = await response.text();
-    const body = before.replace(
-      'var localMeanInItsOwnDay = ((localMean % 24) + 24) % 24;',
-      'var localMeanInItsOwnDay = ((localMean % 24) + 24) % 24 + 2;'
-    );
-    apartLanded = body !== before;
+    // **Day 143.** This split stood on whatever place the tower stood on.
+    // On a dark morning method B never renders, so three of this part's
+    // checks went red and the fourth (`no tidy difference`) passed on an
+    // empty section. The split is a lit place's question: it stands at
+    // `FAR` now, as parts two and four do, and the landing asks both
+    // substitutions took.
+    const body = before
+      .replace(NEEDLE, stand(FAR))
+      .replace(
+        'var localMeanInItsOwnDay = ((localMean % 24) + 24) % 24;',
+        'var localMeanInItsOwnDay = ((localMean % 24) + 24) % 24 + 2;'
+      );
+    apartLanded = body !== before
+      && /% 24 \+ 2;/.test(body)
+      && body.includes(JSON.stringify(FAR));
     await route.fulfill({ response, body });
   });
 
   await apart.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
-  check(apartLanded, 'the second forgery landed: the two methods are two hours apart');
+  check(apartLanded, `the second forgery landed: the two methods are two hours apart, at ${FAR.name}`);
 
   if (apartLanded) {
     const figures = await secondMethod(apart);
     const text = JSON.stringify(figures);
+    // The section must have drawn something before its silences count.
+    check(/USNO/.test(Object.keys(figures).join(' ')),
+      `under the split the section drew method B at all (${Object.keys(figures).join(', ') || 'nothing'})`);
     check(/more than 60 minutes/.test(text),
       'the room says the two methods are further apart than the bound');
     check(/publishes no figure/.test(text),
@@ -361,6 +433,21 @@ function secondsIn(figures) {
 // Part three goes red if the bound is removed, or if the refusal is softened
 // into a number, or if the raw gap is dropped from the sentence — three ways,
 // because a refusal can fail by not firing, by lying, or by going quiet.
+//
+// **Day 143, the dark.** Run unmended on Kiruna's thirteenth dark morning,
+// this file went four red, all about a page that was right: part one asked
+// for two differences, and part three stood its split on the dark standing
+// place, where method B never renders. Two more cases said ok about an empty
+// list (part one's gap bound and part three's `no tidy difference`). Mended:
+// part one branches on the instrument's own `never`/`crossCheck` and asks
+// the dark page's three true things; part three stands at `FAR` and first
+// asks that method B was drawn at all. Four sabotages, in a scratch clone,
+// each turned only its own case red: the dark note's sentence reworded, the
+// `#second-everywhere` sentence reworded, a USNO term drawn into the
+// section on a dark morning, and part three with its stand at `FAR` taken
+// out (four red, the old shape). Part one's lit branch was not reached on
+// the day it was written; it needs a lit standing place, which is the lit-
+// clock run, named and not built.
 //
 // What this file does NOT cover: whether the numbers are RIGHT off the
 // Greenwich band. It shows the two methods are on one line and agree there.
