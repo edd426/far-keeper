@@ -211,12 +211,57 @@ function numberIn(text) {
   const rowsUnderSabotage = (await broken.$$('.ledger__entry')).length;
   check(rowsUnderSabotage > 0,
     `the ledger still drew ${rowsUnderSabotage} rows while the crossing was refusing`);
+  // Day 144, Ember's find: `start()` draws today's figures *before*
+  // `renderComing()` is called, so this line cannot fail for the reason it
+  // once named. It is kept as what it is, a sign the page drew at all; the
+  // two witnesses of survival are the ledger above and the corner below.
   const todayFigures = (await broken.$$('#today-figures dd')).length;
   check(todayFigures > 0,
-    `today's figures still drew (${todayFigures}) while the crossing was refusing`);
+    `today's figures drew (${todayFigures}); they are drawn before the crossing is tried, so this is not a survival witness`);
+
+  // Day 144. The corner's living state is the season's. Until today this
+  // counted `#corner-figures dd`, and on a dark morning a living corner
+  // draws none: it writes `neverWords` into `#corner-verdict` instead (the
+  // census of Day 139 filed it *sky*). So ask the instrument first, with
+  // the page's own inputs and a flat horizon (the corner's default), and
+  // fork on its `never`, not on what the page printed. On the dark arm a
+  // non-empty verdict is not enough (Ash): the catch writes "The reckoning
+  // stopped itself for your corner" into the same box. So the verdict must
+  // open with the dark sentence's own head, and the year's steepest day,
+  // which a dark date still answers (Day 113), must have drawn.
+  const cornerAsked = await broken.evaluate(() => {
+    const R = window.Reckoning;
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const date = document.getElementById('corner-date').value || R.todayAt(zone);
+    const place = {
+      name: 'your corner',
+      latitude: Number(document.getElementById('corner-lat').value || R.STANDING.place.latitude),
+      longitude: Number(document.getElementById('corner-lon').value || R.STANDING.place.longitude),
+      zone,
+    };
+    try {
+      const c = R.corner(date, place, { obstructionDegrees: 0, eyeHeightMetres: 0 });
+      return { date, never: c.never || null };
+    } catch (error) {
+      return { date, error: String(error.message || error) };
+    }
+  });
+  check(!cornerAsked.error,
+    `the instrument answered for the corner on ${cornerAsked.date}${cornerAsked.error ? ` (it threw: ${cornerAsked.error})` : ''}`);
   const cornerFigures = (await broken.$$('#corner-figures dd')).length;
-  check(cornerFigures > 0,
-    `the corner still drew (${cornerFigures}) while the crossing was refusing`);
+  if (!cornerAsked.never) {
+    check(cornerFigures > 0,
+      `the corner still drew (${cornerFigures}) while the crossing was refusing — a lit date, by the instrument`);
+  } else {
+    const cornerVerdict = await broken.$eval('#corner-verdict', (n) => n.textContent.trim());
+    const head = `At your corner on this date the sun does not ${cornerAsked.never === 'set' ? 'set' : 'rise'}.`;
+    check(cornerFigures === 0 && cornerVerdict.startsWith(head),
+      `the corner still spoke while the crossing was refusing — a dark date (${cornerAsked.never}), by the instrument, ` +
+      `so it says "${cornerVerdict.slice(0, 60)}…" and draws ${cornerFigures} figures`);
+    const steepest = (await broken.$$('#steepest-figures dd')).length;
+    check(steepest > 0,
+      `and the corner's steepest day still drew (${steepest}) on the dark date`);
+  }
   await broken.close();
 
   // ---- three: the corner's figure has to be the corner's ---------------
