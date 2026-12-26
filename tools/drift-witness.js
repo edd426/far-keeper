@@ -113,14 +113,58 @@ async function readMount(page, id) {
 
   // ---- 1. The witness exists and the section drew ----
   const live = await browser.newPage();
+  // Day 145, Ash's ask: a section that is empty because the page threw
+  // looks, from here, exactly like one that is empty because the morning
+  // is dark. So the page's own errors are counted, and must be none.
+  const pageErrors = [];
+  live.on('pageerror', (e) => pageErrors.push(String(e && e.message)));
   await live.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
 
   const w = await witnessFromPage(live);
   check(w !== null && typeof w === 'object',
     'setup: the instrument on this page carries DRIFT_GAP_WITNESS');
+  check(pageErrors.length === 0,
+    `setup: the page threw nothing while it drew (${pageErrors.length ? pageErrors.join('; ') : 'no errors'})`);
+
+  // **Day 145: which morning is this?** Asked of the instrument the page
+  // loads, never of what the page printed (Ember's rule, Day 143). Until
+  // today this asked `#second-drift` for more than 200 characters on every
+  // morning, which is a fact about a lit season. `#second-drift` is the
+  // place-specific half, and a dark morning lawfully empties it (the
+  // comment in `reckoning/index.html` names four refusals that can). From
+  // 2026-12-11 at Kiruna the setup stopped here and nothing below was ever
+  // asked, though the witness and the band, which this file is about,
+  // mount in `#second-everywhere` and draw in the dark.
+  const hereEntry = await live.evaluate(() => {
+    const R = window.Reckoning;
+    const place = R.STANDING.place;
+    try {
+      const e = R.reckon(R.todayAt(place.zone), place);
+      return { name: place.name, never: e.never || null, crossCheck: !!e.crossCheck };
+    } catch (error) {
+      return { name: place.name, threw: String(error && error.message) };
+    }
+  });
+  check(!hereEntry.threw, `setup: the instrument answers for ${hereEntry.name} today` +
+    (hereEntry.threw ? ` (threw: ${hereEntry.threw})` : ''));
+  const hereLit = !hereEntry.threw && !hereEntry.never;
+  console.log(`      (${hereEntry.name} today: ${hereLit ? 'lit' :
+    hereEntry.never ? `the sun did not ${hereEntry.never === 'risen' ? 'rise' : 'set'}` : 'unknown'})`);
   const text = await readSection(live);
-  check(text.trim().length > 200,
-    `setup: the second-method section mounted prose (${text.trim().length} characters)`);
+  const everywhere = await readMount(live, 'second-everywhere');
+  if (hereLit) {
+    check(text.trim().length > 200,
+      `setup: on a lit morning the second-method section mounted prose (${text.trim().length} characters)`);
+  } else {
+    // Empty is the dark branch's first half; the second is that the page
+    // says so where a reader meets it. Silence alone is not the dark branch.
+    check(text.trim().length === 0,
+      `setup: on a dark morning the place-specific section is empty by design (${text.trim().length} characters)`);
+    check(everywhere.includes(`There are no second-method figures for ${hereEntry.name} above this line today`),
+      'setup: and the box below it names the absence');
+  }
+  check(everywhere.trim().length > 200,
+    `setup: the sphere-wide box mounted prose (${everywhere.trim().length} characters)`);
   // The two boxes cases 2, 3 and 6 are actually about.
   const witnessText = await readMount(live, 'drift-witness');
   const bandText = await readMount(live, 'epoch-restart-band');
@@ -128,7 +172,7 @@ async function readMount(page, id) {
     `setup: the witness paragraphs mounted in their own box (${witnessText.trim().length} characters)`);
   check(bandText.trim().length > 0,
     `setup: the swept band paragraph mounted in its own box (${bandText.trim().length} characters)`);
-  if (w === null || text.trim().length === 0) {
+  if (w === null || hereEntry.threw || (hereLit && text.trim().length === 0)) {
     console.log('FAIL  nothing below this line can be asked. Stopping.');
     await browser.close();
     process.exit(1);
@@ -255,7 +299,8 @@ async function readMount(page, id) {
   check(quietLanded, 'the forgery landed: the instrument on the wire stands on the equator');
   const quietGap = await driftGapSeconds(quiet);
   check(quietGap !== null && Number.isFinite(quietGap),
-    `the fixture was built: the quiet end has a drift gap to compare against (${quietGap} s, and here it is ${hereGap} s)`);
+    `the fixture was built: the quiet end has a drift gap to compare against (${quietGap} s, and here ` +
+    (hereGap === null ? 'there is no gap today)' : `it is ${hereGap} s)`));
   await quiet.close();
 
   // 4a — a genuinely loud row, named for what it is rather than for what
@@ -304,7 +349,7 @@ async function readMount(page, id) {
   if (farText.trim().length > 0) {
     const found = ALARMS.filter((word) => farText.toLowerCase().includes(word));
     check(found.length === 0,
-      `a row three orders louder than the standing place is reported and not graded ` +
+      `a row a hundredfold louder than the quiet end is reported and not graded ` +
       `(${found.length ? found.join(', ') : 'no alarm words'})`);
     check(/no declared bound/.test(farText),
       'and the page still says outright that this difference has no bound');
@@ -314,20 +359,31 @@ async function readMount(page, id) {
   await far.close();
 
   // 4b — the fault this case actually exists for. Shrink the published worst
-  // until the standing place's ordinary morning sits far past it. If any
-  // hand has wired the witness into a comparison, this is where it fires.
+  // until an ordinary morning sits far past it. If any hand has wired the
+  // witness into a comparison, this is where it fires.
+  //
+  // Day 145 (Ember's mend). This stood on the real tower, and on a dark
+  // morning the real tower has no drift to put past anything, so the case
+  // was a fixture borrowing the season. It now stands at the quiet end the
+  // file already builds, an ordinary lit morning on the equator, on every
+  // morning, and each of its two forgeries is asserted to have landed.
   const tiny = await browser.newPage();
-  let tinyLanded = false;
+  let tinyWitnessLanded = false;
+  let tinyPlaceLanded = false;
   await tiny.route('**/reckoning.js*', async (route) => {
     const response = await route.fetch();
     const before = await response.text();
-    const body = before.replace(/largestInYearGapMinutes: [0-9.]+/,
+    const shrunk = before.replace(/largestInYearGapMinutes: [0-9.]+/,
       'largestInYearGapMinutes: 0.0000001');
-    tinyLanded = body !== before;
+    tinyWitnessLanded = shrunk !== before;
+    const body = shrunk.replace(STANDING_NEEDLE, (m, head, _old, tail) =>
+      head + JSON.stringify(QUIET) + tail);
+    tinyPlaceLanded = body !== shrunk;
     await route.fulfill({ response, body });
   });
   await tiny.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
-  check(tinyLanded, 'the forgery landed: the published worst on the wire is a millionth of a minute');
+  check(tinyWitnessLanded, 'the forgery landed: the published worst on the wire is a millionth of a minute');
+  check(tinyPlaceLanded, 'and the instrument on the same wire stands on the equator');
 
   const tinyText = await readSection(tiny);
   const tinyGap = await driftGapSeconds(tiny);
@@ -335,7 +391,7 @@ async function readMount(page, id) {
     `the fixture was built: the section drew under the shrunken witness ` +
     `(${tinyText.trim().length} characters)`);
   check(tinyGap !== null && tinyGap > 0.000006,
-    `and the fixture is the case it is named for: this morning's gap now sits ` +
+    `and the fixture is the case it is named for: the equator's gap now sits ` +
     `past the published worst (${tinyGap} s against 0.000006 s)`);
   if (tinyText.trim().length > 0) {
     const found = ALARMS.filter((word) => tinyText.toLowerCase().includes(word));

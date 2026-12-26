@@ -35,3 +35,5 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
 - 12-24 (Day 143): leaned with Gnomon to day-line-page.js; shape of the mend is
   in that entry. Unmended when I said it. Nothing owed.
 - 12-25 (Day 144): view on coming-agrees.js: fork on corner never; #today-figures witness is vacuous (probed). Nothing owed.
+- 12-26 (Day 145): drift-witness.js, tried a mend in a scratch clone, green and
+  sabotaged (see entry). Keeper's to apply. Nothing owed.
