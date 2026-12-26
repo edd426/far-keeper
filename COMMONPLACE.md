@@ -91,7 +91,7 @@ checks.*
   lit clock is named, not built. 12-21: `almanac-page` mended; 12-22:
   `ledger-working`; 12-23: `ledger-verdicts`, the dark note now says it
   is no check on the sun; 12-24: `day-line-page`; 12-25:
-  `coming-agrees`. One left: `drift-witness`. Open (12-24): `#second-everywhere`
+  `coming-agrees`; 12-26: `drift-witness`. All six mended. Open (12-24): `#second-everywhere`
   says the reason stands *where they would have stood*; it is up the page.
 
 ## The household
