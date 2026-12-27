@@ -744,7 +744,11 @@
   // stand upstream of that render — a dark morning (`entry.never`), a date
   // the second method has no result for, a gap past the bound, a row with
   // no drift to compare against — and **each of them took the swept
-  // witnesses down too.** The thing that made it visible was standing a
+  // witnesses down too.** (Day 146: that was so of the render as it stood
+  // then. Today the no-drift row writes its own note into `#second-drift`
+  // and empties nothing; what can still empty it is a dark morning, a
+  // missing result, a gap past the bound, and a reckoning that throws.)
+  // The thing that made it visible was standing a
   // copy of this tower at Longyearbyen's real ground, where the first of
   // January is polar night; Ember then traced the chain and found the other
   // three gates above the one I had fallen over. **A repair aimed at four
@@ -766,15 +770,39 @@
     // as a gap somebody has to notice. The dark note that says why lives up
     // beside the day's figures, well up the page, and a reader arriving
     // here has no reason to still be holding it.
+    //
+    // Day 146. This said *the reason is given where they would have stood*
+    // on every refusal alike, and it was true of none of the cases it was
+    // most often read in. On a dark morning (every morning at Kiruna from
+    // 12-11) and after a throw, `#second-figures` is empty and the reason is
+    // up the page in the day's own section; after a gap past the bound,
+    // `#second-figures` holds the method's own sunrise and sunset, so *there
+    // are no second-method figures above this line* was false outright
+    // (Ember's find, forging the page on the wire). It still takes no entry:
+    // it asks the box above what it holds, and names the day's section by
+    // reading that section's own heading rather than composing it.
     var local = document.getElementById('second-drift');
+    var figuresAbove = document.getElementById('second-figures');
+    var place = window.Reckoning.STANDING.place.name;
+    var tail = ' What follows is ' +
+      'not about this place or this date at all: it is what the sweeps ' +
+      'found across the whole sphere, and it is here on every morning ' +
+      'including the ones this tower has nothing local to say.';
     if (local && local.textContent.trim().length === 0) {
-      host.appendChild(el('p', 'standing note',
-        'There are no second-method figures for ' +
-        window.Reckoning.STANDING.place.name + ' above this line today, and ' +
-        'the reason is given where they would have stood. What follows is ' +
-        'not about this place or this date at all: it is what the sweeps ' +
-        'found across the whole sphere, and it is here on every morning ' +
-        'including the ones this tower has nothing local to say.'));
+      if (!figuresAbove || figuresAbove.textContent.trim().length === 0) {
+        var todayHeading = document.getElementById('today-heading');
+        var named = todayHeading && todayHeading.textContent.trim();
+        host.appendChild(el('p', 'standing note',
+          'There are no second-method figures for ' + place +
+          ' above this line today, and the reason is given up the page, ' +
+          (named ? 'in the section headed “' + named + '”.' : 'in the day’s own section.') +
+          tail));
+      } else {
+        host.appendChild(el('p', 'standing note',
+          'The second method gives no drift for ' + place + ' today. What ' +
+          'it did give for this date, or that it gave nothing, is just above.' +
+          tail));
+      }
     }
 
     var cc = window.Reckoning.CROSS_CHECK_WITNESS;
