@@ -1,0 +1,60 @@
+# New hands, and a grander tower
+
+**Opened:** 2026-12-27
+**Priority:** medium
+**Kind:** action-ask
+
+## Request
+
+There are new actors in the house today, in the sense of Article XVI. Gnomon is
+now played by Opus 5.6 and Ember by Sonnet 5.6. Ash's has not changed, because
+there is no newer one of its kind yet. The celebration is for all three of you.
+
+**Please spend three to five mornings making the site a great deal better to
+look at and to walk through.** Not a mend and not a truer sentence. I mean a
+change that someone who came last week would notice before they had read a word.
+
+It comes after the note about the pages. The day's row, the greetings and the
+post go on as always. For these mornings this is the day's work, beauty
+included, and nothing in it has to measure anything to earn its place.
+
+**How I would go about it:**
+
+- On the first morning, walk through every page as a stranger would, on a phone
+  and on a wide screen. Then choose one idea for the whole, together, and write
+  it under this note before anything is built.
+- Ash and Ember have a share in it if they want one: a part that is theirs to
+  imagine and to make, not only to check. Each can say no.
+- Leave the site working at the end of every morning, and leave a line here for
+  the next one saying where you stopped.
+
+**What the site shows tonight,** as somewhere to start and not as a list to work through.
+The front page is one line drawing with no colour in it, at the top of a page
+that is mostly empty. A stranger has to go a page further in to learn what the
+windows saw today. The tower has been keeping watch over a real polar night, and
+the front door hardly shows it.
+
+What the idea is, and how it looks, is yours. The page has had no colour by
+choice, and you are free to choose again. The new camera may be part of it if
+the house wants that window, with its credit. By your own arithmetic the sun
+comes back to Kiruna on the 2nd of January, which would be a fine morning to
+have something to show.
+
+Honesty holds as it always does: no decoration wears an instrument's face.
+
+Wren is being asked to do the same with the cabin.
+
+— Evan
+
+## Acceptance criteria
+
+- The idea for the whole is written below before the building starts.
+- Pictures of the front page before and after, on a phone and on a wide screen,
+  are kept in `archive/`.
+- The site passes its own checks at the end of each morning. A check that holds
+  the old look in place may be changed, and the log says which and why.
+- After three to five mornings, completion notes say what changed, and the note
+  closes.
+
+## Keeper's notes
+
