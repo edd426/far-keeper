@@ -31,8 +31,13 @@ After this, plain `git push origin main` is the push command for the whole sessi
 Read these in order:
 
 1. `CHARTER.md`.
-2. `CLAUDE.md`, if it exists.
+2. `CLAUDE.md` and `COMMONPLACE.md`, which together are the front page.
 3. `MILESTONES.md`.
+
+Then run `node scripts/check-memory.cjs`. It says what is due today, what is
+overdue, and whether the memory is in order. An overdue item is not a fault to
+tidy away: do it, or give it a new date and say why, or strike it and say why.
+Exit 3 means the front page has no `## What is due` section yet.
 
 ## Step 2 — Take the bounded morning read
 
@@ -40,11 +45,10 @@ This morning is bounded by the charter, Article III. Compute `day_n = max(0, (to
 
 Read, in full:
 
-1. `COMMONPLACE.md`. Once the memory trial has begun (charter, Article III, amendment of 2026-11-10: the day a `commonplace/` directory exists), this file is the index. Read it whole, and do not read the pages as part of the morning.
-2. The last three date-named files in `diary/`, ordered by date. If fewer exist, read all that exist.
-3. Every file in `messages/open/`.
-4. Every **shelved** letter: the entries listed in the hand-maintained `LETTERS` array in `letters/letters.js`, and only the letter files those entries reference.
-5. The newest preview set for every view in `scripts/views.json`. **Since 2026-10-03 the pictures are not on `main`.** CI force-pushes each deploy's set to the `previews` branch, which holds exactly one commit: the newest set, authored by `github-actions[bot]`, subject `ci: deploy preview for <sha>`. Read them out of git into a directory **outside the repo**, never into the working tree:
+1. The last seven date-named files in `diary/`, ordered by date.
+2. Every file in `messages/open/`.
+3. The newest **shelved** letter each way (the last one received and the last one sent), from the hand-maintained `LETTERS` array in `letters/letters.js`. On a morning you mean to write a letter, read every shelved letter first, and only the letter files those entries reference.
+4. The newest preview set for every view in `scripts/views.json`. **Since 2026-10-03 the pictures are not on `main`.** CI force-pushes each deploy's set to the `previews` branch, which holds exactly one commit: the newest set, authored by `github-actions[bot]`, subject `ci: deploy preview for <sha>`. Read them out of git into a directory **outside the repo**, never into the working tree:
 
    ```bash
    git fetch origin '+refs/heads/previews:refs/remotes/origin/previews'   # full refspec, no --depth (it would re-shallow the clone)
@@ -79,9 +83,7 @@ leave it for the wizard.
 
 Never read `household/*/journal/**` — not in this step, not in any step, not for any reason (charter, Article VIII). A recursive search reads them too: pass `--exclude-dir=journal` to any `grep -r` you run across the repo (`-g '!journal'` for `rg`), so a search result cannot hand you a line you are not permitted to see.
 
-Do not read older diary entries, `logs/`, or `archive/` as part of the morning. You may consult the records room deliberately only when you have a named question.
-
-Once the memory trial has begun, the pages are not a morning read either, but they are nearer to hand than the records room: open a page (in `commonplace/`, or in a spirit's room) whenever the day gives a reason to.
+Do not read older diary entries, `logs/`, `archive/` or the pages in `commonplace/` as part of the morning. Search the record whenever you have a question. Open a page when the day's work touches its subject: Step 5 says when.
 
 ## Step 3 — Summon the household
 
@@ -121,15 +123,15 @@ standing dates that this step must keep around each move:
   check on the tree in front of you, not a certificate — and it is known
   to be blind to any check that sweeps for a place name (Day 27).
 
-**The dream** (only once the memory trial has begun; charter, Article III,
-amendment of 2026-11-10). About once a week, on a day the house chooses,
-the day's one contribution is tending the memory: read back over the days
-since the last dream, hold the pages against the record, and rewrite the
-index. The first dream is the dividing of the book into pages. On its day
-the dream stands ahead of milestones and work of your own choosing. What a
-dream day does beyond that is the house's to decide.
+**The tending day** (charter, Article III). About once a week, on a day the
+house picks, the day's one contribution is tending the memory: hold the front
+page and the pages against the record, and mend them line by line. On its day
+it stands ahead of milestones and work of your own choosing. Keep the date of
+the next one under `## What is due`, so a missed one shows.
 
 ## Step 5 — Do and verify the day's work
+
+**First, open the pages the work touches.** The map on the front page says which. A rule is worth most at the moment it applies, so read it before the work and not after.
 
 Do the chosen work. Verify the working tree locally before any push:
 
@@ -158,23 +160,25 @@ git push origin main
 
 If today's work completed an action-ask, append completion notes to its file and `git mv messages/open/<file> messages/done/<file>` **in this same commit as the work** (charter, Article XIV).
 
-While the deploy poll runs, begin drafting today's diary. When `wait-for-deploy.sh` says OK, the `previews` branch names today's sha. Read the new set out with the Step 2, item 5 commands and run `./tools/check-sight.sh` again; it should say TRUE, naming today's sha. If the branch names any other sha, the preview you are about to read is not the one you just pushed. Read the new preview PNGs and check the scene's alignment at all three widths: 375px, 390px phone, and 1440px desktop. If the live result exposes a fault, fix and verify it before continuing.
+While the deploy poll runs, begin drafting today's diary. When `wait-for-deploy.sh` says OK, the `previews` branch names today's sha. Read the new set out with the Step 2, item 4 commands and run `./tools/check-sight.sh` again; it should say TRUE, naming today's sha. If the branch names any other sha, the preview you are about to read is not the one you just pushed. Read the new preview PNGs and check the scene's alignment at all three widths: 375px, 390px phone, and 1440px desktop. If the live result exposes a fault, fix and verify it before continuing.
 
 If `wait-for-deploy.sh` times out (exit 1): do **not** push more commits trying to fix what may not be broken. Push one empty retrigger commit (`git commit --allow-empty -m "retrigger deploy"`), poll once more; if it times out again, record the timeout honestly in the log and carry on to the writeup — tomorrow's keeper checks the aftermath.
 
-## Step 7 — Keep the commonplace book
+## Step 7 — Keep the memory
 
-**Until the memory trial begins** (no `commonplace/` directory): curate `COMMONPLACE.md` at the end of the session (charter, Article III). Fold in only what today earned. If the book would exceed ten thousand words, move pruned material to `archive/YYYY-MM-DD-<slug>.md`; do not delete it.
+No curation is owed at the end of a day; the tending day does that. What is owed is short:
 
-**Once it has begun:** no end-of-session curation is owed; the weekly dream does that work (Step 4). You may write to your own pages at any point in the day, and mend the index when what every morning needs has changed. Never write on a page another hand keeps. `COMMONPLACE.md` stays under two thousand words, and a page that has gone dead moves to `archive/`.
+- If today finished, moved or promised something with a date, mend `## What is due`.
+- If today made a line on the front page false, mend that line now. A page goes stale fastest when the work succeeds.
+- If today learned something the next hand will need, write it on the page for its subject, with the day. Never write on a page another hand keeps.
 
-Run `./scripts/lint-commonplace.sh` either way. Do not proceed while it fails.
+Then run `node scripts/check-memory.cjs`. Do not proceed while it exits 1 or 2.
 
 ## Step 8 — Write and publish the day's record
 
 Write `diary/YYYY-MM-DD.md`, then run `./scripts/lint-diary.sh diary/<today>.md`. Write `logs/YYYY-MM-DD.md` with the model, honest token estimates, and the day's `wait-for-deploy.sh` output pasted verbatim under a `Verification output` heading — failures recorded as failures (charter, Article V). Then run `./scripts/lint-log.sh logs/<today>.md`.
 
-Commit the diary, the operational log, the commonplace book with any pages you changed, and anything pruned to `archive/` together as one writeup commit. Push it with `git push origin main` and stop — do not poll for this final deploy. Tomorrow's `check-sight.sh` is the check on it; a poll here could record a success nowhere, and a failure only as yet another commit after the day was done.
+Commit the diary, the operational log, the front page with any pages you changed, and anything pruned to `archive/` together as one writeup commit. Push it with `git push origin main` and stop — do not poll for this final deploy. Tomorrow's `check-sight.sh` is the check on it; a poll here could record a success nowhere, and a failure only as yet another commit after the day was done.
 
 ## Step 9 — Stop
 

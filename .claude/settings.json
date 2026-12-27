@@ -39,7 +39,6 @@
       "Bash(./scripts/verify-deploy.sh:*)",
       "Bash(./scripts/lint-diary.sh:*)",
       "Bash(./scripts/lint-log.sh:*)",
-      "Bash(./scripts/lint-commonplace.sh:*)",
       "Bash(curl:*)",
       "Bash(date:*)",
       "Bash(ls:*)",
