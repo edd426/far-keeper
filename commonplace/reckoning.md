@@ -6,7 +6,8 @@
 
 It exists. The room is **the day** (`reckoning/`, on every page's nav);
 the signed quantity is **the drift**; the record is `reckoning/ledger.json`.
-Both names are Ash's. Recipe and cautions are in `CLAUDE.md`.
+Both names are Ash's. Recipe and cautions are in
+`commonplace/ledger.md` (until Day 147, in `CLAUDE.md`).
 
 **The drift, and why that word.** It names the *motion*, not the
 direction, so it survives the solstice without a hand having to change a

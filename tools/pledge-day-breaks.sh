@@ -5,7 +5,7 @@
 #
 # The gate: on the morning a pledge names, while STANDING still says the
 # old place, a write is refused, exit 2, nothing written, unless
-# --before-move is given. Westward, the move commit comes first (CLAUDE.md,
+# --before-move is given. Westward, the move commit comes first (commonplace/moves.md,
 # *The crossing*); until Day 124 only that paragraph held the order.
 #
 # The real clock, no faked Date. The fixture is the pledge's `on`, set in

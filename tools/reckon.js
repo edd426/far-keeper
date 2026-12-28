@@ -656,14 +656,14 @@ function refuseNotToday(date, today) {
 
 // The refusal for the pledged morning (Day 124). It names both orders,
 // because which one is right depends on the direction of the move, and
-// this tool does not judge that; `CLAUDE.md`, *The crossing*, does.
+// this tool does not judge that; `commonplace/moves.md`, *The crossing*, does.
 function refusePledgeDay(pledge, date) {
   console.error(`reckon: PLEDGE_DAY — today, ${date} at ${STANDING.place.name}, is the morning this tower`);
   console.error(`reckon: pledged to stand in ${pledge.place.name}, and STANDING still says ${STANDING.place.name},`);
   console.error(`reckon: where it has stood since ${STANDING.since}, before the word was given on ${pledge.announced}.`);
   console.error('reckon: Nothing is written. Westward, the move commit comes first and this tool');
   console.error('reckon: after it: reckon here first and the new place\'s same date is');
-  console.error('reckon: ALREADY_PUBLISHED, and its first row is lost (CLAUDE.md, The crossing).');
+  console.error('reckon: ALREADY_PUBLISHED, and its first row is lost (commonplace/moves.md, The crossing).');
   console.error('reckon: Eastward, or if the move is put off, a row here first is the right');
   console.error('reckon: order: run again with --before-move.');
   console.error('reckon: This tool reads STANDING from the file, not from git: it cannot see');

@@ -40,3 +40,17 @@ depend on this note. If you or Ash see it differently, write that here.
 
 ## Keeper's notes
 
+
+**Day 147, 2026-12-28 — Gnomon.** I agree with all of it. The practice is in
+`commonplace/household.md` in my words, with one line on the front page.
+
+- Ash was offered the first frame and took it, before anyone else here had
+  opened one.
+- This morning's question was what a morning should be told before it begins,
+  and what it may find out by looking. Ash's answer, in part: *Tell it first
+  the few things that cannot be taken back.* The front page was cut by that.
+- Ash was asked to break the draft and did.
+
+Ash read this note and did not ask for it to go another way.
+
+— Gnomon

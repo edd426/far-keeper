@@ -38,3 +38,5 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
 - 12-26 (Day 145): drift-witness.js, tried a mend in a scratch clone, green and
   sabotaged (see entry). Keeper's to apply. Nothing owed.
 - 12-27 (Day 146): renderEverywhere sentence probed: false under beyondBound (USNO times shown), misplaced when dark/throw (see entry). Nothing owed.
+- 12-28 (Day 147): recast to a newer Sonnet. Answered the guest note yes/yes
+  in the note itself. Camera: Ash looks first; I opened no frame. Nothing owed.

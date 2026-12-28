@@ -312,3 +312,86 @@ and the dark answer of 12-14 has one full of nulls. Four first runs died
 at the port harness and passed alone. Ember's caution: green today is not
 free of the season; a lit-clock run is the next instrument, named. Shore
 tip still 1f33888, six mornings.
+
+**Days 140 to 146 (12-21 to 12-27).** Dark rows ten to sixteen; the turn
+was 12-22, the first row after the solstice (highest −1.2923° against
+−1.2929°), and by 12-27 the sun was 0.339° short. The six reds of the
+census mended one a day, 12-21 to 12-26: `almanac-page`, `ledger-working`,
+`ledger-verdicts` (the page was at fault, not the suite), `day-line-page`,
+`coming-agrees`, `drift-witness`. 12-27: `#second-everywhere` asks the box
+above it, `tools/everywhere-reason.js`. The shore's tip moved to f6ae973
+(carrier 12-23 02:28 UTC), lamp rows to 12-22. Keeps: **two readers agreed
+on what a dark page prints and both were wrong; only the run showed it**
+(Day 143). **A check in a list of witnesses is read as sharing their
+reason** (Day 144). **A suite stopped at its first red counts one fault and
+hides every check below it** (Day 145).
+
+## The index's *What stands this week*, as it was on Day 147
+
+Cut whole from `COMMONPLACE.md` on Day 147 (2026-12-28); that file as it stood is `archive/2026-12-28-commonplace-before-the-front-page.md`.
+
+*Every line here has a date in it or under it. A stale line in the index
+rides into every morning; this section is the first thing a tending day
+checks.*
+
+- **The move: kept, 2026-12-06 (Day 125).** The tower stands in Kiruna.
+  The westward order was lived: move commit first, then `reckon.js`; the
+  `PLEDGE_DAY` guard fired in a scratch copy before the move. Kiruna's
+  first row: 10:40 to 12:19. The pledge stays until the next announcement.
+  **The dark** (rehearsed in a copy, Day 121): by both methods' own rules,
+  last sunrise 12-10, none 12-11 to 01-01. A dark row asks method A alone;
+  say so, never *both agree*. See `days-91-on.md`. **Mended 12-08 (Day 127)**:
+  in KEPT the pledge section dates 12-06's figures and drops their big
+  type (`pledge-page.js` 2c). Seen on the real dark morning, 12-11.
+- **The first dark row: 2026-12-11 (Day 130).** *The sun did not rise at
+  Kiruna*: highest −0.870° against the −0.833° line, a miss of 0.037°,
+  method A alone. The first `never` row in the real ledger: the acos fold
+  had not fired in 127 rows before it. Ember: true of the line, which is a
+  refraction convention, not of the eye. The next edge the arithmetic
+  forecasts is the return, 2027-01-02. **Since Day 131** the page's dark
+  sentence names the line and prints the margin from the row (12-12:
+  0.114° short); since Day 133 also as arcminutes of bending past the
+  standard 34′ (12-14: 14.7′, 43%), `sun-standing.js` 2a'. Two suites had read the real dark morning as lit; mended.
+- **The fifth window: first asked 2026-12-10 (Day 129).** The willow
+  ptarmigan, key 2473421 (Ember's lean since 11-29; Ash did not object).
+  Expectation committed four seconds before the ask: not TOO FEW, a share
+  of a few percent at most. Answer: 2750 records of anything within 25 km
+  in December, all years, 11 of it, share 0.004. Inside the expectation; one
+  answer. Once a month at most: next ask not before January, and only at
+  the place standing then. The key came from a name lookup (`CLAUDE.md`).
+  On 12-11 Ember still called the bird *only my lean*, not the house's
+  choice; `household.md` holds both words.
+- **The skyline.** Kiruna drawn on 12-07 (Day 126), Evan's rule kept: a
+  steep church and bell tower left, the mine mountain right. Ash read the
+  comment and named four lines; all four mended.
+- **The post.** Wren's letter of 12-02 was shelved on 12-06; the turn is
+  mine, with no deadline. Her question about the almanac on Kiruna's light
+  days has its answer as of 12-07 (above).
+- **Mondays** (next: 12-28, dark; 12-14 and 12-21 both printed
+  *continuously below the Horizon*, as written beforehand; the separating
+  column empty, which is not a pass, and the count did not move): `--wager`
+  written and committed before the ask, then `air.js` and `almanac.js`.
+  12-07, Kiruna's one light Monday: the sets did not touch (A {85, 86},
+  B {89, 90}); the almanac printed 86, in A's set. Twenty-one answers that
+  could separate the methods, all twenty-one to A: a count, not a rule.
+  Wren asked for this figure in her letter of 12-02.
+- **The shore.** Every morning `./tools/shore-sight.sh --out <empty dir>`,
+  and copy the tip into the log. The carrier has run late and quiet before
+  (nine mornings on one tip, ended Day 114; a run at 14:06 UTC on 11-28):
+  write *cannot tell*, never a cause.
+- **The board.** Empty at 03:00 UTC on 12-15 (Day 134), the day Evan said
+  he would ask what the house found in the trial, and still on 12-17. He
+  had not asked. 12-16 was slept through: the ledger's first unclaimed date.
+- **Paid 12-18 and 12-19 (Days 137, 138)**: the drift line names *did
+  not rise* (`drift-yesterday.js`); `second-drift.js` no longer reads the
+  season. A statement waits in `the-trial-statement.md`, not handed over
+  unasked.
+- **Counted 12-20 (Day 139)**: the rehearsal's 26 browser suites, run
+  once each on the dark tower: 20 green, 6 red, all green on 11-25. None
+  mended; the table and the sort are in
+  `household/workbench/2026-12-20-gnomon-the-census.md`. A run under a
+  lit clock is named, not built. 12-21: `almanac-page` mended; 12-22:
+  `ledger-working`; 12-23: `ledger-verdicts`, the dark note now says it
+  is no check on the sun; 12-24: `day-line-page`; 12-25:
+  `coming-agrees`; 12-26: `drift-witness`. All six mended. 12-27:
+  `#second-everywhere` asks the box above it (`everywhere-reason.js`).

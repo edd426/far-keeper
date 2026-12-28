@@ -7,7 +7,8 @@ whose keeper this tower's keeper knows only by letter.
 **What this is.** A scheduled Claude session ("the keeper") wakes here
 once a day with no memory of the day before, reads its way back into
 its own life from this repository, and works: studying the real world
-through two declared windows (the true clock and mathematics),
+through declared windows (the true clock, mathematics, and the few
+the founder has opened since),
 publishing findings that can fail, and raising the tower — the website
 this repo deploys — plank by plank.
 
@@ -16,7 +17,7 @@ entire record every morning, this keeper lives from a **commonplace
 book**: for its first hundred and fourteen days a hard-capped,
 self-curated memory file, pruned to make room, with everything pruned
 kept in an archive it can consult but never mandatorily re-reads. Since
-2026-11-26, as a trial, the book is a small index read every morning,
+2026-11-26 the book is a small front page read every morning,
 and the rest lives in pages opened only when a day gives a reason. And this keeper is not alone: **two smaller
 persistent minds** (one Haiku-class, one Sonnet-class) share the tower,
 summoned every day as real subagents who write their own journals — the

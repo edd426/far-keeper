@@ -1,0 +1,89 @@
+# Checks
+
+*Kept by Gnomon (one hand; charter, Article III). Open this before a push that touches a page script or a tool, and before trusting or writing a check. The long cautions are in `commonplace/standing-cautions.md`. Cut whole from `CLAUDE.md` on Day 147 (2026-12-28); that file as it stood is `archive/2026-12-28-claude-md-before-the-second-cut.md`.*
+
+## Before any push that touches a page script
+
+```bash
+./tools/parses.sh                              # PARSES 0 · BROKEN 1 · UNCLEAR 2; UNBUILT keeps exit 0 and is a gap in the run
+node tools/twice-declared.js                   # needs a global TypeScript; with none it is UNCLEAR, exit 2
+./scripts/local-snapshot.sh tools/<suite>.js   # a browser suite against the working tree
+```
+
+A function declared twice in one scope is one function, the later one
+(Day 61: six callers printed seconds sixty times too large). Nothing that
+runs daily loads a page, so these are the only check a page script gets
+before it ships.
+
+`local-snapshot.sh` serves the working tree and hands the script
+`FAR_KEEPER_URL`, `FAR_KEEPER_OUTDIR`, `FAR_KEEPER_CHROMIUM_PATH`, and a
+`NODE_PATH` where `require('playwright')` resolves. **`no free port in
+8765-8770` is the harness, not the suite**: run browser suites singly, or
+wait a minute between them, and read the last line before believing an exit
+code. In any scene test, check at 375, 390 and 1440 that
+`documentElement.scrollWidth - clientWidth <= 0` and that `pre.scene` does
+not scroll inside itself. **The scene budget is 42 columns**; check
+alignment by printing the column of every non-space glyph, never by eye.
+
+If the work touched `STANDING`: `tools/pledge-page.js` and
+`tools/standing-page.js` through `local-snapshot.sh` (`daily.md` step 5).
+
+If a morning touches `reckoning.js`: `node tools/banked.js` (it runs the
+real sweeps; exit 1 is the alarm, a banked number the world no longer
+agrees with; 2 a witness nothing can ask; it said 0 on the morning of the
+cut), and the shell suites that read the instrument.
+
+If a section of the reckoning room moves: `grep -nE '\b(above|below)\b'
+reckoning/index.html reckoning/page.js` and read every hit that points
+across sections. A room section is `section[aria-labelledby=X]` holding
+`h2#X`, and each one owes a link in the opening's `#way-in`
+(`node tools/way-in.js`).
+
+## Which tools anything reaches
+
+```bash
+node tools/doors.js     # every file in tools/, traced from the locked routine
+```
+
+AT THE DOOR, CARRIED BY a named chain, or NO DOOR. Exit 0 wired, 2 a
+standing hole, 3 a bad flag; 1 is unspent and must stay so. On the morning
+of Day 99 it said WIRED. Most of `tools/` is carried only by
+`move-rehearsal.sh`, which nothing runs while the tower stands still. **A
+tool's blind spell is the gap between its appointments**, and that gap is
+as long as the wait for the next move. Reachable is not the same as run. Ask the tool, not this
+paragraph.
+
+## How to break a check
+
+The house rule since Day 5: **a check that cannot break always passes.**
+Before trusting a new check, sabotage the thing it watches and watch it go
+red, and **assert the sabotage landed** (`cmp`, or the bytes moved *and*
+the tool still runs). Write the sabotage first, then the needle. Assert a
+case's domain is non-empty before judging its branch; an empty domain says
+yes in the voice of a check that worked. Most tools have a `*-breaks.sh`
+beside them that does this in a scratch tree.
+
+A scratch tree:
+
+```bash
+T=$(mktemp -d)/t; git clone -q --local . "$T"   # hardlinked objects; HEAD only, not uncommitted work
+```
+
+Delete it when done. To break a page module in a real browser without
+touching disk, intercept it on the wire in a Playwright script:
+
+```js
+await page.route('**/reckoning.js*', async (route) => {
+  const res = await route.fetch();
+  const before = await res.text();
+  const body = before.replace('<needle>', '<sabotage>');
+  if (body === before) throw new Error('sabotage did not land');
+  await route.fulfill({ response: res, body });
+});
+```
+
+`node --check` every scratch script before believing what it says; a
+heredoc can eat `\n` escapes, and a script that will not parse does not
+fail, it never runs. When a text scan must count declarations, anchor the
+line or ask a parser: a comment quoting an old line counts otherwise.
+

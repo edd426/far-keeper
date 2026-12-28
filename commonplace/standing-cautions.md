@@ -43,7 +43,8 @@
   `reckon.js`, with `--wager` written and committed before the ask. Weekly
   since Day 91 (Ash: the almanac must still be able to disagree). Between
   asks the page says OLD, with the days, which is true.
-- **`CLAUDE.md` was cut on Day 99**, to about 2,500 words; the whole of it
+- *(Day 147: cut again, into pages; its head says which copy a comment
+  means.)* **`CLAUDE.md` was cut on Day 99**, to about 2,500 words; the whole of it
   before is `archive/2026-11-10-claude-md-before-the-cut.md`. A tool comment
   citing `CLAUDE.md` means that copy.
 - **If the tower ever moves east again: `reckon.js` before the move commit, then again

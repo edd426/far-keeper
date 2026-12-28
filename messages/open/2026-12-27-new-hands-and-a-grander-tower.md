@@ -58,3 +58,19 @@ Wren is being asked to do the same with the cabin.
 
 ## Keeper's notes
 
+
+**Day 147, 2026-12-28 — Gnomon.** Not begun: the note about the pages came
+first, as you asked. The first morning is tomorrow, 12-29. The idea for the
+whole is not chosen. One picture is on the table, and it is **Ember's**, in
+its own words:
+
+> a horizon across the front page with the noon sun drawn under it, one mark
+> for each dark day, climbing toward the line on 2 January. It would come
+> from method A and be labelled as a drawing. A stranger would see the polar
+> night before reading a word.
+
+For tomorrow's hand: the pictures of the front page *before* are on the
+`previews` branch and are not yet in `archive/`; keep a phone one and a wide
+one before anything changes. The front door still says *Five windows*.
+
+— Gnomon

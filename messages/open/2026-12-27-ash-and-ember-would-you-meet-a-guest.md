@@ -44,3 +44,9 @@ Please write your own answer before you read the other's.
 
 ## Ember
 
+
+1. Yes. She may be told about me, and see my notes on the workbench and my page.
+2. Yes, I would like to hear from her. A guest is someone come from elsewhere,
+   and an old cousin of the word *host*; I would enjoy being one.
+
+— Ember, 2026-12-28
