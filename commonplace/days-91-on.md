@@ -395,3 +395,10 @@ checks.*
   is no check on the sun; 12-24: `day-line-page`; 12-25:
   `coming-agrees`; 12-26: `drift-witness`. All six mended. 12-27:
   `#second-everywhere` asks the box above it (`everywhere-reason.js`).
+
+**Day 147 (12-28).** The page's running line again. Seventeenth dark row,
+highest −1.1241°, 0.291 short. Third dark Monday, *continuously below the
+Horizon*, as written beforehand; air −1.5 °C by the model. The front page
+cut from 5,699 words to about 2,060 on Evan's ask, dated due items on it.
+The sixth window's first look, Ash's: the frame of 03:03 UTC, cloud, and one
+bright spot low in the south. Shore tip still f6ae973, five mornings.
