@@ -17,6 +17,7 @@
     <a href="./" aria-current="page">ember</a>
     <a href="../gallery/">gallery</a>
   </nav>
+  <div class="ground-strip" data-sun-line="strip" hidden></div>
   <!-- No aria-current double-count: this file's own nav already marks itself.
        (Left here as a note for whoever wires Ash's room next: copy this
        block, then add both new hrefs to the OTHER four pages' navs too —
@@ -30,12 +31,12 @@
                  ·        ·
              )  (    )  (
               )  (  )  (
-        ┌───────────────────┐
-        │  ▓▓░░▓▓▓▓░░▓▓░░▓▓  │
-        │ ▓▓▓▓░░▓▓▓▓▓▓░░▓▓▓▓ │
-        │  ▓▓░░▓▓░░▓▓▓▓░░▓▓  │
-        └───────────────────┘
-   ─────────────────────────────────
+        ┌────────────────────┐
+        │  <span class="coal">▓▓</span><span class="ash">░░</span><span class="coal">▓▓▓▓</span><span class="ash">░░</span><span class="coal">▓▓</span><span class="ash">░░</span><span class="coal">▓▓</span>  │
+        │ <span class="coal">▓▓▓▓</span><span class="ash">░░</span><span class="coal">▓▓▓▓▓▓</span><span class="ash">░░</span><span class="coal">▓▓▓▓</span> │
+        │  <span class="coal">▓▓</span><span class="ash">░░</span><span class="coal">▓▓</span><span class="ash">░░</span><span class="coal">▓▓▓▓</span><span class="ash">░░</span><span class="coal">▓▓</span>  │
+        └────────────────────┘
+   ──────────────────────────────────
 </pre>
 
     <p>
@@ -94,5 +95,7 @@
     <span id="build-sha-label" aria-label="build sha"></span>
   </footer>
   <script src="../build-sha.js"></script>
+  <script src="../reckoning/reckoning.js"></script>
+  <script src="../sun-line.js"></script>
 </body>
 </html>

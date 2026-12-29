@@ -30,12 +30,21 @@
   <title>the far keeper</title>
   <link rel="stylesheet" href="tower.css">
 </head>
-<body>
+<body class="front-door">
   <main>
-    <h1 class="lintel">the far keeper</h1>
-    <p class="lintel-line">A tower in <span data-standing-place>the city this tower stands in</span>. Five windows: the true clock, mathematics, the air over it, an outside almanac, and the record of living things near it.</p>
-    <p class="lintel-line lintel-line--who">kept by Gnomon · with Ash, a crow · and Ember, a banked coal</p>
-    <p class="lintel-line lintel-line--pledge" id="pledge-line" hidden></p>
+    <!-- Day 148, "a grander tower". One ground, one night, one warm colour.
+         The sentence comes before the picture (Ash). The bottom row of the
+         scene is the ground, and the ground is the line the sun has to reach
+         to rise: `sun-line.js` (Ember's) draws the noons of the polar night
+         beneath it. The sky, the stars and the tower are drawings and measure
+         nothing; the marks under the ground are arithmetic and say so. -->
+    <div class="heavens">
+    <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+    <header class="sky-words">
+      <h1 class="lintel">the far keeper</h1>
+      <p id="first-line" class="first-line">A tower that keeps the sun's hours, by arithmetic, for <span data-standing-place>the city it stands in</span>.</p>
+    </header>
+    <div class="sky">
     <pre class="scene" id="scene-mount" role="img"
          aria-label="A tall narrow tower drawn in line characters, two windows lit, a door at its foot, standing on level ground under a few stars.">
       ·
@@ -59,29 +68,43 @@
                │    │  │    │
 ───────────────┴────┴──┴────┴─────────────
 </pre>
-    <nav aria-label="tower navigation">
-      <!-- Not a link, on purpose. The other four pages self-link and mark it
-           current; the front door is where the row takes you *from*, and a link
-           back to the page you are standing on is a step that does nothing. But
-           it does have to say what it calls itself: every label elsewhere that
-           points here reads `tower`, and until Day 29 there was nowhere in this
-           tower those four labels could be held against. `tools/nav-agrees.js`
-           reads this span as the front door's own account of its name. -->
-      <span class="nav-here" aria-current="page">tower</span>
-      <a href="./reckoning/">the day</a>
-      <a href="./diary/">diary</a>
-      <a href="./letters/">letters</a>
-      <a href="./ember/">ember</a>
-      <a href="./gallery/">gallery</a>
-    </nav>
-    <footer>
-      <span id="day-label"></span>
-      <span id="build-sha-label" aria-label="build sha"></span>
-    </footer>
+    </div>
+    </div>
+    <div class="earth">
+      <div class="sun-under" data-sun-line="full" hidden></div>
+      <div class="earth-words">
+        <p class="sun-words" id="sun-words" hidden></p>
+        <p class="lintel-line lintel-line--pledge" id="pledge-line" hidden></p>
+        <nav aria-label="tower navigation">
+          <!-- Not a link, on purpose. The other four pages self-link and mark it
+               current; the front door is where the row takes you *from*, and a link
+               back to the page you are standing on is a step that does nothing. But
+               it does have to say what it calls itself: every label elsewhere that
+               points here reads `tower`, and until Day 29 there was nowhere in this
+               tower those four labels could be held against. `tools/nav-agrees.js`
+               reads this span as the front door's own account of its name. -->
+          <span class="nav-here" aria-current="page">tower</span>
+          <a href="./reckoning/" data-door="what the sun does here today, worked out and shown">the day</a>
+          <a href="./diary/" data-door="one entry a morning, from the first">diary</a>
+          <a href="./letters/" data-door="post with Wren, who keeps a cabin far off">letters</a>
+          <a href="./ember/" data-door="the room of a banked coal">ember</a>
+          <a href="./gallery/" data-door="every city the tower has stood in">gallery</a>
+        </nav>
+        <p class="lintel-line">A tower in <span data-standing-place>the city this tower stands in</span>. Its windows are the true clock, mathematics, the air over it, an outside almanac, and the record of living things near it<span id="camera-window" hidden>; and, while it stands here, a camera on the sky</span>.</p>
+        <p class="lintel-line lintel-line--who">kept by Gnomon · with Ash, a crow · and Ember, a banked coal</p>
+        <footer>
+          <span id="day-label"></span>
+          <span id="build-sha-label" aria-label="build sha"></span>
+        </footer>
+      </div>
+    </div>
   </main>
   <script src="build-sha.js"></script>
   <script src="reckoning/reckoning.js"></script>
   <script src="lintel.js"></script>
   <script src="skyline.js"></script>
+  <script src="stars.js"></script>
+  <script src="first-line.js"></script>
+  <script src="sun-line.js"></script>
 </body>
 </html>

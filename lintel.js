@@ -30,6 +30,10 @@
     if (!standing || !standing.place || !standing.place.name) return;
     var slots = document.querySelectorAll('[data-standing-place]');
     for (var i = 0; i < slots.length; i++) slots[i].textContent = standing.place.name;
+    // The camera's window is Kiruna's and closes when the tower leaves (charter,
+    // Article IV, 2026-12-27), so the sentence asks where the tower stands.
+    var camera = document.getElementById('camera-window');
+    if (camera) camera.hidden = standing.place.name !== 'Kiruna';
     fillPledge(standing);
   }
 

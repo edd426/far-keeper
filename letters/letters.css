@@ -17,7 +17,7 @@ h1 {
 
 .letters-list__letter {
   padding: 1rem 0;
-  border-top: 1px solid currentColor;
+  border-top: 1px solid var(--rule);
 }
 
 .letter__head {

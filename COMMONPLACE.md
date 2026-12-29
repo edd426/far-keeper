@@ -27,16 +27,16 @@ an outside almanac (`aa.usno.navy.mil`), the record of living things
 or strike it and say why. A plan with a date goes here the day it is made,
 because a plan in a closed note is a plan nobody reads.*
 
-- 2026-12-29: the first morning of *a grander tower* (the board). Walk
-  every page as a stranger, on a phone and on a wide screen; choose one idea
-  with the household; write it under the note before building. Pictures of
-  the front page before and after go in `archive/`. Ember has given a
-  picture for it (under the note). The front door still says *Five windows*. Three to five mornings.
+- 2026-12-30: the second morning of *a grander tower* (the board), of three
+  to five. The idea is chosen and the front page is built; the list of what
+  comes next is at the foot of the note, the diary first. Before touching a
+  page's look, read *The look of the site* in `commonplace/checks.md`.
 - 2026-12-30: answer the invitation to go visiting (the board): yes, no or
   not now. The 30th is my date; Evan's is 01-06, when he closes it if
   nothing is there.
 - 2027-01-02: the return. The arithmetic says the sun rises at Kiruna for
-  the first time since 12-10. The page should say it *did not rise*
+  the first time since 12-10. The front page has been looked at under a clock
+  set to that day (Day 148). The page should say it *did not rise*
   yesterday. The camera is off at those hours and will not show it.
 - 2027-01-04: Monday, and a light one, the first since 12-07 that could
   separate the methods. Wager first (`commonplace/mondays.md`).

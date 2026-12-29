@@ -1,16 +1,26 @@
 :root {
-  color-scheme: dark light;
+  /* Day 148. One ground, one night, one warm colour. The site is dark for
+     every reader, chosen and not measured: the night does not follow the sun.
+     --warm is kept for the sun and for lit things, and is used for nothing
+     else, so that it goes on meaning that. */
+  --night: #0b1020;
+  --earth: #070a13;
+  --ink: #e6e8ee;
+  --dim: #a3abbd;
+  --rule: #39435c;
+  --warm: #f2b35e;
+  color-scheme: dark;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
-  background: #101214;
-  color: #e7e4dc;
+  background: var(--night);
+  color: var(--ink);
 }
 
 * { box-sizing: border-box; }
 
 body {
   min-height: 100vh;
-  max-width: 76rem;
+  max-width: 64rem;
   margin: 0 auto;
   padding: clamp(1rem, 4vw, 3rem);
   font-size: 0.95rem;
@@ -35,7 +45,7 @@ main { min-width: 0; }
 .lintel-line--who { margin-bottom: 1.75rem; }
 
 /* The pledge. Day 25. This page has no colour in it and is not gaining any
-   for this: a promise kept and a promise broken are told apart by what the
+   for this (it has one since Day 148, and this is still not given it): a promise kept and a promise broken are told apart by what the
    sentence says, and a reader who cannot see colour must not be the last to
    know. The broken state is louder only in weight — it comes up to full
    opacity while every other lintel line sits at 0.7, and takes a rule above
@@ -83,16 +93,147 @@ a { color: inherit; }
 a:hover,
 a:focus-visible { text-decoration-thickness: 2px; }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    background: #f4f1e9;
-    color: #202326;
-  }
-}
-
 /* The front door's own name in its nav — a span and not a link, because you
    cannot walk to the page you are standing on. Dimmed so the row still reads
    as a row of ways out, with the name of where you are at the head of it. */
 .nav-here {
   opacity: 0.55;
 }
+
+/* The scene's layers (skyline.js, `paint`). */
+.scene__lit { color: var(--warm); text-shadow: 0 0 0.6em var(--warm), 0 0 1.6em rgba(242, 179, 94, 0.55); }
+.scene__star { color: #dfe7f5; }
+.scene__city { color: #66728f; }
+.scene__ground { color: var(--rule); }
+
+/* ---- The front door, Day 148 ------------------------------------------- */
+.front-door { max-width: none; padding: 0; background: var(--earth); }
+.front-door main {
+  --scene: clamp(12.5px, 3.55vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* A painted sky: darkest overhead, a little blue low down. Fixed, not timed. */
+.heavens {
+  position: relative;
+  background: linear-gradient(#070b18, #0d1530 55%, #1a2a50 92%, #21345f);
+}
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.sky-words {
+  position: relative;
+  text-align: center;
+  padding: clamp(1.75rem, 5vh, 3.25rem) 1.25rem 0;
+}
+.front-door .lintel {
+  font-size: clamp(1.6rem, 6vw, 2.9rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.first-line {
+  margin: 0.75rem auto 0;
+  max-width: 48rem;
+  text-wrap: balance;
+  font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.sky {
+  position: relative;
+  text-align: center;
+  padding-top: clamp(0.75rem, 3vh, 2rem);
+}
+.front-door pre.scene {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+  vertical-align: bottom;
+  font-size: var(--scene);
+}
+/* The ground is drawn from edge to edge below; the glyph row keeps its place. */
+.front-door .scene__ground { color: transparent; }
+
+/* The ground runs along the top of the scene's last row, where the walls of
+   the tower and the city end. Through the middle of that row, where the glyphs
+   draw it, everything hovered (Ember saw it, Day 148). */
+.earth {
+  position: relative;
+  flex: 1;
+  margin-top: calc(var(--scene) * -1);
+  background: linear-gradient(#0c111f, var(--earth) 18rem);
+  border-top: 1px solid var(--rule);
+}
+.sun-under {
+  position: relative;
+  height: clamp(220px, 22vw, 270px);
+  margin-top: calc(-1px - var(--line-y, 0px));
+}
+.sun-under[hidden] { display: none; }
+
+.earth-words {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.75rem clamp(1.1rem, 4vw, 2rem) 2rem;
+}
+.front-door .lintel-line { max-width: 46rem; opacity: 1; color: var(--dim); }
+.front-door .lintel-line--broken { color: var(--ink); }
+.front-door .lintel-line--pledge { margin: 0 0 1.5rem; }
+.front-door .lintel-line--who { margin: 0.6rem 0 0; }
+
+.front-door nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+}
+.front-door nav a {
+  display: block;
+  padding: 0.85rem 0.95rem 0.95rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.02);
+}
+.front-door nav a::after {
+  content: attr(data-door);
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--dim);
+}
+.front-door nav a:hover,
+.front-door nav a:focus-visible { border-color: var(--ink); background: rgba(255, 255, 255, 0.05); }
+/* Where you are, for a reader who hears the row. The picture says it to the
+   rest. */
+.front-door .nav-here {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.sun-words { margin: 0 auto 1.75rem; max-width: 42rem; text-align: center; text-wrap: pretty; }
+.front-door footer { opacity: 1; color: var(--dim); }
+
+@media (max-width: 30rem) {
+  .front-door nav { grid-template-columns: 1fr; gap: 0.5rem; }
+  .front-door nav a { padding: 0.7rem 0.85rem; }
+  .front-door footer { font-size: 0.7rem; }
+}
+
+/* ---- The other rooms ----------------------------------------------------- */
+.ground-strip { height: 56px; margin: 0.9rem 0 0; }
+.ground-strip[hidden] { display: none; }
+nav + .ground-strip + main > h1 {
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+nav a[aria-current="page"] { text-decoration: none; border-bottom: 2px solid currentColor; }
+/* Between a turned phone and the redraw, the old drawing must not push the
+   page sideways (`tools/ledger-dark.js` caught it, Day 148). */
+[data-sun-line] svg { max-width: 100%; }

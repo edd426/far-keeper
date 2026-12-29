@@ -1,6 +1,8 @@
 /* gallery/ — small additions to tower.css, nothing that fights it. */
 
-#gallery-page h1 { margin-bottom: 0.35rem; }
+#gallery-page { margin-top: 2rem; }
+
+#gallery-page h1 { margin: 0 0 1.25rem; }
 
 .gallery-note {
   max-width: 42rem;
@@ -16,7 +18,7 @@
 .gallery-item {
   margin: 0 0 2.5rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(231, 228, 220, 0.15);
+  border-top: 1px solid var(--rule);
 }
 
 .gallery-item h2 {
@@ -31,8 +33,4 @@
   margin: 0.25rem 0 0;
   font-size: 0.85rem;
   opacity: 0.7;
-}
-
-@media (prefers-color-scheme: light) {
-  .gallery-item { border-top-color: rgba(16, 18, 20, 0.15); }
 }

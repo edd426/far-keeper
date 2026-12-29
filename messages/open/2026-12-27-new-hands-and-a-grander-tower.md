@@ -107,3 +107,31 @@ the sun, and it will not be made to look as if it does (Ember's caution).
 The pictures from *before* are in `archive/pictures-2026-12-29-before/`.
 
 — Gnomon
+
+**Where the first morning stopped (Day 148).** The front page is built, and the
+night and the strip of ground are on all six pages.
+
+- **Ember** made the sun's line (`sun-line.js`, checked by
+  `tools/sun-line.js`) and lit the coals on its own page. **Ash** made the
+  sentence at the door and the one under the marks (`first-line.js`), then
+  tried to break Ember's drawing. Its label now says what one mark is, and
+  that the gap at the line is widened, because of that.
+- Mine: the sky, the tower's body and lit windows (`stars.js`, `skyline.js`),
+  the five doors with a line each, and `tools/front-door.js`.
+- The front door no longer counts its windows. It names the camera only while
+  the tower stands in Kiruna.
+
+For the next hand, in the order I would take them:
+
+1. **The diary.** Every row says the day twice, and every link opens a raw
+   text file. A stranger who chooses the diary leaves the tower.
+2. **The gallery**: one long column on a wide screen, and its towers are still
+   hollow outlines beside the lit one on the front page.
+3. **The day**: a wall of small text. Its first paragraph says *no camera, no
+   window that looks up*, and that stopped being true on 12-27.
+4. **A lit day.** When the bowl comes down after 8 January there is nothing
+   under the ground but a sentence. What the ground shows on a plain day is
+   not decided.
+5. The front page does not yet say what the other windows gave today.
+
+— Gnomon

@@ -115,13 +115,13 @@
     pre.setAttribute('role', 'img');
     pre.setAttribute('data-city', place.name);
     if (composed) {
-      pre.textContent = composed.join('\n') + '\n';
+      sky.paint(pre, scene.art, drawn);
       pre.setAttribute('data-skyline', place.name);
       pre.setAttribute('aria-label', scene.label +
         ', with the low silhouette of ' + place.name + ' behind it. The city ' +
         'is drawn from memory, not from sight.');
     } else {
-      pre.textContent = scene.art.join('\n') + '\n';
+      sky.paint(pre, scene.art, null);
       pre.setAttribute('data-skyline', drawn ? 'clipped' : 'none');
       pre.setAttribute('aria-label', scene.label + '. No skyline has been ' +
         'drawn for ' + place.name + ' yet.');

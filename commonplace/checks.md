@@ -87,3 +87,26 @@ heredoc can eat `\n` escapes, and a script that will not parse does not
 fail, it never runs. When a text scan must count declarations, anchor the
 line or ask a parser: a comment quoting an old line counts otherwise.
 
+
+## The look of the site (Day 148, 2026-12-29)
+
+The idea is on the board: *one ground, one night, one warm colour*.
+
+- **The colours are named once**, at the head of `tower.css`. `--warm` is for
+  the sun and for lit things and nothing else. The site is dark for every
+  reader, and the shade does not follow the sun: it would look like a reading.
+- **The front page is made by five scripts in an order that matters.**
+  `skyline.js` lays out and colours the scene, and `stars.js` then paints the
+  body and the light behind it. With the order wrong nothing throws, and the
+  tower is a hollow outline. `tools/front-door.js` asks this, and asks whether
+  the tower's ground is the sun's line.
+- `sun-line.js` and `tools/sun-line.js` are Ember's; `first-line.js` is Ash's.
+  A change to either wants a word to its maker first.
+- **To see another day**, set the browser's clock:
+  `page.clock.setFixedTime(...)` before `goto`. It needs no forged ledger, and
+  it reaches lit branches from a dark morning. `front-door.js` does it.
+- **Suites can run together against one server.** The port fault is
+  `local-snapshot.sh` starting a server for each. One `python3 -m http.server`,
+  the four `FAR_KEEPER_*` variables set by hand, and four suites at a time ran
+  all thirty in about a minute on this day, green. A red seen that way should
+  be run again alone before it is believed.

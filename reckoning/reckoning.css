@@ -35,7 +35,7 @@ h3.working-epoch {
 .reckoning {
   margin: 2rem 0 0;
   padding-top: 1.5rem;
-  border-top: 1px solid currentColor;
+  border-top: 1px solid var(--rule);
 }
 
 .loading { opacity: 0.6; font-size: 0.85rem; }
@@ -134,7 +134,7 @@ h3.working-epoch {
 
 .ledger__entry {
   padding: 0.75rem 0;
-  border-top: 1px solid currentColor;
+  border-top: 1px solid var(--rule);
   font-size: 0.85rem;
 }
 

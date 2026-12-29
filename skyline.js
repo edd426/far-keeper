@@ -402,6 +402,49 @@
     return out;
   }
 
+  // Day 148. The picture gets its colours here, by which layer a glyph came
+  // from: the lit windows are the site's one warm colour, the stars are pale,
+  // and the city stands dark behind. Only spans are added. The text of the
+  // scene is the same to the character, because the gallery and
+  // `tools/skyline-scene.js` both read it.
+  function paint(mount, art, sky) {
+    var composed = sky ? compose(art, sky) : null;
+    var lines = composed || art;
+    var top = lastDrawnRow(art) - (composed ? sky.length : 0);
+    mount.textContent = '';
+    mount.towerArt = art; // the tower alone, for `stars.js` to stand it solid
+    var run = '', kind = null;
+    function flush() {
+      if (!run) return;
+      if (kind) {
+        var span = document.createElement('span');
+        span.className = 'scene__' + kind;
+        span.textContent = run;
+        mount.appendChild(span);
+      } else {
+        mount.appendChild(document.createTextNode(run));
+      }
+      run = '';
+    }
+    for (var r = 0; r < lines.length; r++) {
+      for (var c = 0; c < lines[r].length; c++) {
+        var g = lines[r].charAt(c);
+        var next = null;
+        if (g !== ' ') {
+          if (composed && r >= top && glyph(sky, r - top, c) !== ' ') next = 'city';
+          else if (g === '░') next = 'lit';
+          else if (g === '·') next = 'star';
+          else if (r === lastDrawnRow(art)) next = 'ground';
+        }
+        if (next !== kind) { flush(); kind = next; }
+        run += g;
+      }
+      if (kind) { flush(); kind = null; }
+      run += '\n';
+    }
+    flush();
+  }
+
   // The static label describes the tower alone and is true with no script at
   // all. These two extend it; neither replaces the tower's own description,
   // because the tower is still the thing in front.
@@ -439,14 +482,15 @@
     if (!composed) {
       mount.setAttribute('data-skyline', sky ? 'clipped' : 'none');
       mount.setAttribute('aria-label', labelWithout(base, name));
+      paint(mount, art, null);
       return;
     }
-    mount.textContent = composed.join('\n') + '\n';
+    paint(mount, art, sky);
     mount.setAttribute('data-skyline', name);
     mount.setAttribute('aria-label', labelWith(base, name));
   }
 
-  var api = { SKYLINES: SKYLINES, compose: compose, lastDrawnRow: lastDrawnRow };
+  var api = { SKYLINES: SKYLINES, compose: compose, paint: paint, lastDrawnRow: lastDrawnRow };
   root.Skyline = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 
