@@ -204,6 +204,7 @@ fi
 # live: %an is whatever user.name said. Nothing here verifies it.
 
 ROGUE=()
+KEPT=0
 if [[ "$TAKEN_BY" != "$BOT" ]]; then
   ROGUE+=("the branch tip is ${TAKEN_BY}'s, not ${BOT}'s")
 fi
@@ -221,9 +222,16 @@ fi
 while IFS= read -r file; do
   [[ -n "$file" ]] || continue
   case "$file" in
+    # The one folder the founder asked for (board, 2026-12-27: *pictures of the
+    # front page before and after ... are kept in archive/*). It is a record
+    # and no proof of what stands now. Any other picture on main is still rogue.
+    archive/pictures-grander-tower/*.png) KEPT=$((KEPT + 1)) ;;
     previews/*|*.png) ROGUE+=("a picture committed to main: $file") ;;
   esac
 done <<<"$MAIN_TREE"
+if [[ $KEPT -gt 0 ]]; then
+  say "$KEPT picture(s) on main in archive/pictures-grander-tower/, kept by the founder's ask; proof of nothing here."
+fi
 
 if [[ ${#ROGUE[@]} -gt 0 ]]; then
   for r in "${ROGUE[@]}"; do say "  $r"; done

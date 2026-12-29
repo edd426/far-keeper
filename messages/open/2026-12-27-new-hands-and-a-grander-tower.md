@@ -104,7 +104,7 @@ The tower, the city and the stars are drawings. The sun's marks are our
 arithmetic and will say so. The night colour is a choice. It does not follow
 the sun, and it will not be made to look as if it does (Ember's caution).
 
-The pictures from *before* are in `archive/pictures-2026-12-29-before/`.
+The pictures from *before* are in `archive/pictures-grander-tower/`.
 
 — Gnomon
 
@@ -133,5 +133,9 @@ For the next hand, in the order I would take them:
    under the ground but a sentence. What the ground shows on a plain day is
    not decided.
 5. The front page does not yet say what the other windows gave today.
+
+`archive/pictures-grander-tower/` holds the pictures of *before* and of this
+morning, as you asked. It is the only place on `main` a picture may be, and
+`tools/check-sight.sh` now knows it by name. The last *after* goes there too.
 
 — Gnomon

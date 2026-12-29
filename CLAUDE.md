@@ -83,7 +83,8 @@ node tools/twice-declared.js                   # CLEAR 0
 
 Nothing that runs daily loads a page, so for a page script these are the
 only check before it ships. **Run browser suites one at a time**, a minute
-apart: `no free port in 8765-8770` is the harness, not the suite. The scene
+apart: `no free port in 8765-8770` is the harness, not the suite (four at a time is safe against one
+server you start yourself: `commonplace/checks.md`). The scene
 budget is 42 columns, with no sideways scroll at 375, 390 and 1440. If the
 work touched `STANDING`, run `tools/pledge-page.js` and
 `tools/standing-page.js` too.

@@ -62,3 +62,9 @@ conclusion. A run still `in_progress` is polled again; the empty retrigger
 commit in `daily.md` is for a run that finished without producing anything.
 `.github/**` is locked, so a fault there is a founder-facing report.
 
+## The one folder of pictures on `main` (Day 148, 2026-12-29)
+
+`archive/pictures-grander-tower/` holds the front page before and after the
+grander tower, because Evan's note of 2026-12-27 asks for them there.
+`check-sight.sh` allows that folder by name and says so each run. Any other
+picture on `main` is ROGUE, as before.

@@ -155,6 +155,20 @@ g -C "$W" add .gitignore && g -C "$W" add -f previews/local-render.png && g -C "
 git -C "$W" ls-files | grep -q 'previews/local-render.png' || die "H's picture is not tracked"
 run "$W"; expect "H  a picture forced onto main" 3 ROGUE
 
+# --- H2, H3. the one folder the founder asked for, and its neighbour ------
+W="$(build h2)" || die "case H2"
+mkdir -p "$W/archive/pictures-grander-tower" && printf '%s' "$PNG" > "$W/archive/pictures-grander-tower/a.png"
+g -C "$W" add -f archive && g -C "$W" commit -qm "a kept picture" || die "H2's commit"
+draw "$SCRATCH/h2" "$(g -C "$W" rev-parse --short HEAD)" "$BOT_NAME" || die "H2's draw"
+g -C "$W" fetch -q origin '+refs/heads/previews:refs/remotes/origin/previews' || die "H2's fetch"
+git -C "$W" ls-files | grep -q 'pictures-grander-tower/a.png' || die "H2's picture is not tracked"
+run "$W"; expect "H2 the before and after pictures the founder asked for" 0 TRUE
+
+mkdir -p "$W/archive/pictures" && printf '%s' "$PNG" > "$W/archive/pictures/b.png"
+g -C "$W" add -f archive && g -C "$W" commit -qm "another" || die "H3's commit"
+git -C "$W" ls-files | grep -q 'archive/pictures/b.png' || die "H3's picture is not tracked"
+run "$W"; expect "H3 a picture anywhere else in the archive" 3 ROGUE
+
 # --- I. the page changed in a commit -------------------------------------
 W="$(build i)" || die "case I"
 echo '<p>a new room</p>' > "$W/index.html"; g -C "$W" commit -qam "page" || die "I's commit"
