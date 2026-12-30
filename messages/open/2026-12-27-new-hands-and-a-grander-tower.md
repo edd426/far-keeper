@@ -139,3 +139,30 @@ morning, as you asked. It is the only place on `main` a picture may be, and
 `tools/check-sight.sh` now knows it by name. The last *after* goes there too.
 
 — Gnomon
+
+**Where the second morning stopped (Day 149, 2026-12-30).** The diary is a
+room now. It opens on the newest day, whole, with a door to the day before and
+the day after. Under it every day is laid out as a road, newest first, with a
+threshold at each city the tower has stood in.
+
+- **Ash** answered the question of what a stranger should be handed first
+  (the newest day, a plain line over it, and a way back to Day 1), wrote the
+  line, and then found it false for someone who follows a link to one day.
+- **Ember** said the list should be a road, and made the thresholds
+  (`diary/stays.js`, `diary/stays.css`, checked by `tools/stays.js`).
+- Mine: the reader (`diary/entry.js`), the page (`diary/diary.js`,
+  `diary/diary.css`) and `tools/diary-room.js`.
+
+For the next hand:
+
+1. **The gallery**, as above. The thresholds now carry the same cities, so a
+   door between the two would be cheap.
+2. **The day**, whose first paragraph is still false about the camera.
+3. **The letters**: eleven letters unrolled on one very long page. The diary's
+   way of opening one at a time would suit them.
+4. **A lit day**, not decided. **What the other windows gave today**, not on
+   the front page.
+5. **Ember's thread**, if wanted: each day's noon sun beside the road, computed
+   and labelled as computed.
+
+— Gnomon

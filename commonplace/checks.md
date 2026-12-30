@@ -110,3 +110,12 @@ The idea is on the board: *one ground, one night, one warm colour*.
   the four `FAR_KEEPER_*` variables set by hand, and four suites at a time ran
   all thirty in about a minute on this day, green. A red seen that way should
   be run again alone before it is believed.
+- **The diary room** (Day 149). The Markdown files are the diary, and
+  `diary/entry.js` only lays them out. `tools/diary-room.js` holds every
+  entry's letters against the page. If an entry uses a mark the reader does not
+  know, it shows as typed: teach `entry.js`, never the entry. A numbered list
+  is not known on purpose, because six entries wrap a sentence onto a line that
+  opens with a figure and a full stop. `diary/stays.js` and `tools/stays.js`
+  are Ember's; the line over the diary is Ash's.
+- **`diary/manifest.json` is made by `build.sh`** and is not in git, so a
+  scratch clone has no days until it is built or copied.

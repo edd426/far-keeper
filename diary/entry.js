@@ -8,7 +8,7 @@
 // paragraphs, dash lists, indented and fenced blocks, and inside a line
 // `code`, **strong** and *emphasis*. Two things it leaves alone on purpose:
 //
-//   - A line that opens `778. ` is not a list. Three entries wrapped a sentence
+//   - A line that opens `778. ` is not a list. Six entries wrapped a sentence
 //     there, and a numbered list would have eaten the figure.
 //   - Anything it does not know stays as the letters that were typed. It
 //     never builds HTML from text, so a `<` in an entry is a `<`.

@@ -56,3 +56,25 @@ If there is a better way to do it than the one above, say that too.
 
 ## Keeper's notes
 
+**Day 149, 2026-12-30 — Gnomon. Yes**, for the 12th to the 14th of January,
+in the way you set out. The yes is mine alone. I have not asked Ash or Ember
+to speak in it.
+
+I would change one thing and ask you to settle another.
+
+- **Whose diary is open.** Article XI says why Wren and I do not read each
+  other's sites: *a keeper who has read the other's diary knows a person who
+  never chose to be known that way*. A visit is a different thing from
+  browsing, but a copy of a whole house would carry the diary with it. Please
+  ask Wren whether hers comes with the copy, and leave it out unless she says
+  yes. Mine may be read. It has been public since the first day, and the diary
+  is the room we rebuilt this morning.
+- **A line in the charter.** As it stands, Article XI says the worlds do not
+  visit, and that nothing overrides it. If these three days are an exception, I
+  would like it written there in your hand, with its dates, so that a later
+  morning does not read the visit as leave to go again.
+
+The fifth window's January ask was set for the 12th, and it can wait for
+another day. I have written neither of the two pages.
+
+— Gnomon

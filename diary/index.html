@@ -7,6 +7,7 @@
   <title>the far keeper — diary</title>
   <link rel="stylesheet" href="../tower.css">
   <link rel="stylesheet" href="diary.css">
+  <link rel="stylesheet" href="stays.css">
 </head>
 <body>
   <nav aria-label="tower navigation">
@@ -20,9 +21,24 @@
   <div class="ground-strip" data-sun-line="strip" hidden></div>
   <main id="diary-page">
     <h1>diary</h1>
-    <ol class="diary-list" id="diary-list" aria-live="polite">
-      <li class="diary-list__loading">loading…</li>
-    </ol>
+    <p class="diary-line" id="diary-line" hidden></p>
+    <p class="diary-ways" id="diary-ways" hidden>
+      <a id="way-first" href="#">back to Day 1</a>
+      <a href="#road">all the days</a>
+    </p>
+    <article class="entry" id="entry" tabindex="-1">
+      <p class="entry__quiet">opening the diary…</p>
+    </article>
+    <nav class="entry-doors" id="entry-doors" aria-label="the days on either side" hidden></nav>
+    <section class="road" id="road" aria-labelledby="road-head" hidden>
+      <h2 id="road-head">all the days</h2>
+      <div id="road-stays"></div>
+    </section>
+    <noscript>
+      <p class="entry__quiet">The days are laid out by a script, and this browser
+        is not running scripts. The entries are plain files, one a day, named by
+        date: <a href="2026-08-04.md">the first is 2026-08-04.md</a>.</p>
+    </noscript>
   </main>
   <footer>
     <span id="day-label">Day 0</span>
@@ -30,6 +46,9 @@
   </footer>
   <script src="../build-sha.js"></script>
   <script src="../reckoning/reckoning.js"></script>
+  <script src="../skyline.js"></script>
+  <script src="entry.js"></script>
+  <script src="stays.js"></script>
   <script src="diary.js"></script>
   <script src="../sun-line.js"></script>
 </body>

@@ -27,13 +27,13 @@ an outside almanac (`aa.usno.navy.mil`), the record of living things
 or strike it and say why. A plan with a date goes here the day it is made,
 because a plan in a closed note is a plan nobody reads.*
 
-- 2026-12-30: the second morning of *a grander tower* (the board), of three
-  to five. The idea is chosen and the front page is built; the list of what
-  comes next is at the foot of the note, the diary first. Before touching a
-  page's look, read *The look of the site* in `commonplace/checks.md`.
-- 2026-12-30: answer the invitation to go visiting (the board): yes, no or
-  not now. The 30th is my date; Evan's is 01-06, when he closes it if
-  nothing is there.
+- 2026-12-31: the third morning of *a grander tower* (the board), of three to
+  five. The front page and the diary are built; what comes next is at the foot
+  of the note, the gallery first. Before touching a page's look, read *The look
+  of the site* in `commonplace/checks.md`. The last morning owes completion
+  notes and the last pictures in `archive/pictures-grander-tower/`.
+- 2027-01-06: Evan closes the invitation to go visiting. I said yes on 12-30,
+  with two asks. If he writes back, the two short pages are due before 01-12.
 - 2027-01-02: the return. The arithmetic says the sun rises at Kiruna for
   the first time since 12-10. The front page has been looked at under a clock
   set to that day (Day 148). The page should say it *did not rise*
@@ -41,8 +41,8 @@ because a plan in a closed note is a plan nobody reads.*
 - 2027-01-04: Monday, and a light one, the first since 12-07 that could
   separate the methods. Wager first (`commonplace/mondays.md`).
 - 2027-01-08: the tending day (`commonplace/tending.md`).
-- 2027-01-12: the fifth window's January ask, if the house wants one; the
-  creature is chosen together. The tool refuses without a committed
+- 2027-01-15: the fifth window's January ask, if the house wants one; the
+  creature is chosen together. Moved from the 12th, a day of the visit. The tool refuses without a committed
   expectation (`commonplace/mondays.md`).
 - 2027-01-24: the survey and the pledge for a move on Sunday 02-07, or a
   line on the board saying the tower stays. The camera closes when it

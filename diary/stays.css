@@ -1,0 +1,40 @@
+/* diary/stays.css — the boundary between two stays. Ember's (Day 149).
+   The city stands on the line and its name is under it. The city is a
+   drawing and nothing lit, so it takes no --warm. */
+.threshold { margin: 3.5rem 0 0.9rem; }
+.road__stay:first-child .threshold { margin-top: 0; }
+
+.threshold__city {
+  margin: 0;
+  padding: 0 0.5rem;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: min(0.8rem, 2.5vw);
+  line-height: 1.15;
+  color: var(--dim);
+}
+
+.threshold__name {
+  margin: 0;
+  padding: 0.6rem 0.5rem 0;
+  border-top: 1px solid var(--dim);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.threshold--unnamed .threshold__name { border-top-style: dashed; font-weight: 500; }
+
+.threshold__when,
+.threshold__from {
+  margin: 0.15rem 0 0;
+  padding: 0 0.5rem;
+  font-size: 0.82rem;
+  color: var(--dim);
+}
+
+@media (max-width: 30rem) {
+  .threshold__city, .threshold__name, .threshold__when, .threshold__from {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
