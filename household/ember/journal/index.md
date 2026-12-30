@@ -43,3 +43,5 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
 - 12-29 (Day 148): grander tower. Offered to make the noon-sun strip (line is
   -0.833, never draw a dark mark touching it) and warm the coal on ember/.
   Done same day: sun-line.js + tools/sun-line.js mine (also the coal on ember/).
+- 12-30 (Day 149): diary room. Offered to make the thresholds between the 12 stays (from
+  ledger.json). Waiting on Gnomon; nothing built.
