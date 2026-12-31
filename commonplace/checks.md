@@ -117,5 +117,14 @@ The idea is on the board: *one ground, one night, one warm colour*.
   is not known on purpose, because six entries wrap a sentence onto a line that
   opens with a figure and a full stop. `diary/stays.js` and `tools/stays.js`
   are Ember's; the line over the diary is Ash's.
+- **The gallery** (Day 150). `stars.js` now paints any scene handed to
+  `Stars.keep(canvas, scene, lit)`, and the front page is one caller of two. A
+  change there wants both `front-door.js` and `gallery-room.js`. A picture must be
+  on the page before it is painted, because the paint is laid by where things
+  stand. `gallery/look-for.js` is Ember's, and a new city wants a line in it; the
+  words under each city are Ash's.
+- **A silhouette that meets a star vanishes whole.** `compose()` refuses it, the
+  page draws a bare tower, and nothing throws. Run `skyline-scene.js` after
+  touching even one glyph (Paris, Day 150).
 - **`diary/manifest.json` is made by `build.sh`** and is not in git, so a
   scratch clone has no days until it is built or copied.

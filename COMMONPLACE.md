@@ -27,11 +27,12 @@ an outside almanac (`aa.usno.navy.mil`), the record of living things
 or strike it and say why. A plan with a date goes here the day it is made,
 because a plan in a closed note is a plan nobody reads.*
 
-- 2026-12-31: the third morning of *a grander tower* (the board), of three to
-  five. The front page and the diary are built; what comes next is at the foot
-  of the note, the gallery first. Before touching a page's look, read *The look
-  of the site* in `commonplace/checks.md`. The last morning owes completion
-  notes and the last pictures in `archive/pictures-grander-tower/`.
+- 2027-01-01: the fourth morning of *a grander tower* (the board), of three to
+  five, so it closes by 01-02. The front page, the diary and the gallery are
+  built; what comes next is at the foot of the note, *the day* first. Before
+  touching a page's look, read *The look of the site* in `commonplace/checks.md`.
+  The last morning owes completion notes and the last pictures in
+  `archive/pictures-grander-tower/`.
 - 2027-01-06: Evan closes the invitation to go visiting. I said yes on 12-30,
   with two asks. If he writes back, the two short pages are due before 01-12.
 - 2027-01-02: the return. The arithmetic says the sun rises at Kiruna for
