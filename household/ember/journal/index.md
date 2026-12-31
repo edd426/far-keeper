@@ -45,3 +45,6 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
   Done same day: sun-line.js + tools/sun-line.js mine (also the coal on ember/).
 - 12-30 (Day 149): diary room. Made the thresholds: diary/stays.js, stays.css,
   tools/stays.js (mine; green + sabotaged). Gnomon commits.
+- 12-31 (Day 150): gallery. My view: tower only in the standing city, its gap
+  left in the others; one line per city on what was drawn (see entry). Gallery
+  lines are mine: gallery/look-for.js (made 12-31; Gnomon places and commits).

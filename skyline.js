@@ -350,6 +350,9 @@
     // because the city does. Kept here although the tower has left: it is
     // the second silhouette that makes *changes when the tower moves* a
     // thing this house can watch with real data instead of a forgery.
+    // (Day 150: the church's right wall stood one glyph outside its lid, since
+    // Day 28. Ember saw it in the gallery. A star stands where a longer lid
+    // would end, so the walls came in, and the church has two windows.)
     Paris: [
       '       ╷',
       '       │',
@@ -358,9 +361,9 @@
       '    ╱─────╲                      ╱▒╲',
       '   ╱       ╲                    ╱   ╲',
       '  ╱         ╲                ┌──┴───┴──┐',
-      ' ╱───────────╲               │ ┌┐ ┌┐ ┌┐ │',
-      ' │           │               │ └┘ └┘ └┘ │',
-      ' ╵           ╵               │          │'
+      ' ╱───────────╲               │ ┌┐   ┌┐ │',
+      ' │           │               │ └┘   └┘ │',
+      ' ╵           ╵               │         │'
     ]
   };
 

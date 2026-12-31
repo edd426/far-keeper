@@ -30,6 +30,13 @@
 // this morning, before its first row is written. `STANDING` knows it, so a
 // standing place with no row is added at the end under `since`, and said so.
 //
+// Day 150, for *a grander tower*. The city is drawn bright and the tower faint
+// and dark in every place it has left, and lit only where it stands. Ash held
+// that the tower must stay in each picture, because an empty frame would say it
+// was never there; Ember, that the city is what is new to a walker. The dark is
+// a drawing's choice, and the page says so at the top, because Ash saw that it
+// could be read as a reading.
+//
 // `data-city` and `data-skyline` on each picture are read by
 // `tools/gallery-room.js` and by nothing on the page.
 (function () {
@@ -48,7 +55,7 @@
 
   var sky = window.Skyline;
   var reckoning = window.Reckoning;
-  if (!sky || !reckoning) {
+  if (!sky || !reckoning || !window.Stars) {
     say('The drawings could not be loaded, so there is nothing to show.');
     return;
   }
@@ -85,74 +92,114 @@
     };
   }
 
-  function datesLine(place, standingName) {
-    var here = place.name === standingName;
-    if (!place.rows) {
-      return 'arrived ' + place.since + '. Standing here now; the ledger has ' +
-        'no row from here yet.';
-    }
-    var span = place.first === place.last
-      ? 'one ledger row, ' + place.first
-      : 'ledger rows from ' + place.first + ' to ' + place.last +
-        ' (' + place.rows + ')';
-    return span + (here ? '. Standing here now.' : '.');
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
+
+  function day(iso) {
+    var p = iso.split('-');
+    return +p[2] + ' ' + MONTHS[+p[1] - 1] + ' ' + p[0];
   }
 
-  function figure(place, scene, standingName) {
-    var li = document.createElement('li');
-    li.className = 'gallery-item';
+  function make(tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
 
-    var h = document.createElement('h2');
-    h.textContent = place.name;
-    li.appendChild(h);
+  // Ash's words (Day 150). `first` and `last` are ledger rows.
+  function datesLine(place, here) {
+    if (!place.rows) {
+      return 'The tower came here on ' + day(place.since) + '. No ledger row from here yet.';
+    }
+    return (place.first === place.last
+      ? 'One ledger row, ' + day(place.first)
+      : 'Ledger rows from ' + (place.first.slice(0, 4) === place.last.slice(0, 4)
+        ? day(place.first).slice(0, -5) : day(place.first)) + ' to ' + day(place.last)) +
+      (here ? '. Standing here now.' : '. The tower has left.');
+  }
+
+  function figure(place, scene, here, days) {
+    var li = make('li', 'gallery-item ' + (here ? 'gallery-item--here' : 'gallery-item--left'));
 
     var drawn = Object.prototype.hasOwnProperty.call(sky.SKYLINES, place.name)
       ? sky.SKYLINES[place.name] : null;
     var composed = drawn ? sky.compose(scene.art, drawn) : null;
 
-    var pre = document.createElement('pre');
-    pre.className = 'scene';
+    var picture = make('div', 'gallery-picture');
+    var canvas = make('canvas', 'gallery-stars');
+    canvas.setAttribute('aria-hidden', 'true');
+    picture.appendChild(canvas);
+
+    // The front page's label says the windows are lit. Only one tower's are.
+    var label = here ? scene.label : scene.label.replace('two windows lit', 'two windows dark');
+    var pre = make('pre', 'scene');
     pre.setAttribute('role', 'img');
     pre.setAttribute('data-city', place.name);
+    sky.paint(pre, scene.art, composed ? drawn : null);
     if (composed) {
-      sky.paint(pre, scene.art, drawn);
       pre.setAttribute('data-skyline', place.name);
-      pre.setAttribute('aria-label', scene.label +
+      pre.setAttribute('aria-label', label +
         ', with the low silhouette of ' + place.name + ' behind it. The city ' +
         'is drawn from memory, not from sight.');
     } else {
-      sky.paint(pre, scene.art, null);
       pre.setAttribute('data-skyline', drawn ? 'clipped' : 'none');
-      pre.setAttribute('aria-label', scene.label + '. No skyline has been ' +
-        'drawn for ' + place.name + ' yet.');
+      pre.setAttribute('aria-label', label + '. ' + (here
+        ? 'No skyline has been drawn for ' + place.name + ' yet.'
+        : 'No skyline is shown for ' + place.name + '.'));
     }
-    li.appendChild(pre);
+    // The label is the front page's and has the tower standing (Ash, Day 150).
+    if (!here) {
+      pre.setAttribute('aria-label', pre.getAttribute('aria-label') + ' The tower has left.');
+    }
+    var earth = make('div', 'gallery-earth');
+    earth.setAttribute('aria-hidden', 'true');
+    picture.appendChild(earth);
+    picture.appendChild(pre);
+    li.appendChild(picture);
 
-    var p = document.createElement('p');
-    p.className = 'gallery-dates';
-    p.textContent = datesLine(place, standingName);
-    li.appendChild(p);
+    li.appendChild(make('h2', '', place.name));
+    li.appendChild(make('p', 'gallery-dates', datesLine(place, here)));
 
+    var lines = window.GalleryLookFor || {}; // Ember's
+    if (composed && Object.prototype.hasOwnProperty.call(lines, place.name)) {
+      li.appendChild(make('p', 'gallery-look', lines[place.name]));
+    }
     if (!composed) {
-      var gap = document.createElement('p');
-      gap.className = 'gallery-dates';
-      gap.textContent = drawn
+      li.appendChild(make('p', 'gallery-look', drawn
         ? 'Its drawing does not fit behind the tower, so it is not shown.'
-        : 'Not drawn yet. A city is drawn the morning after the tower arrives.';
-      li.appendChild(gap);
+        : here ? 'Not drawn yet. A city is drawn the morning after the tower arrives.'
+          : 'No drawing was made for this city.')); // Ash's
     }
-    return li;
+
+    // A way into the diary, at the first day written while the tower was there.
+    var from = place.first || place.since;
+    var written = days.filter(function (d) {
+      return d >= from && (here || d <= place.last);
+    }).sort()[0];
+    if (written) {
+      var way = make('p', 'gallery-way');
+      var a = make('a', '', here ? 'the diary since it came' : 'the diary from those days');
+      a.href = '../diary/#' + written;
+      way.appendChild(a);
+      li.appendChild(way);
+    }
+    return { li: li, light: function () { window.Stars.keep(canvas, pre, here); } };
   }
 
   Promise.all([
     fetch('../index.html', { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('front page ' + r.status);
+      if (!r.ok) throw new Error('the front page could not be read');
       return r.text();
     }),
     fetch('../reckoning/ledger.json', { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('ledger ' + r.status);
+      if (!r.ok) throw new Error('the ledger could not be read');
       return r.json();
-    })
+    }),
+    // Without the list of days the pictures still stand, with no ways out.
+    fetch('../diary/manifest.json', { cache: 'no-cache' }).then(function (r) {
+      return r.ok ? r.json() : [];
+    }).catch(function () { return []; })
   ]).then(function (got) {
     var scene = sceneOf(got[0]);
     if (!scene) {
@@ -168,11 +215,15 @@
     var standingName = reckoning.STANDING && reckoning.STANDING.place &&
       reckoning.STANDING.place.name;
     list.innerHTML = '';
+    var days = (Array.isArray(got[2]) ? got[2] : []).filter(function (e) { return e.kind === 'daily'; })
+      .map(function (e) { return e.date; });
     places.forEach(function (place) {
-      list.appendChild(figure(place, scene, standingName));
+      var made = figure(place, scene, place.name === standingName, days);
+      list.appendChild(made.li);
+      made.light(); // on the page first: the light is laid by where things stand
     });
   }).catch(function (error) {
-    say('The pictures could not be laid out (' + error.message + '), so ' +
+    say('The pictures could not be laid out: ' + error.message + '. So ' +
       'nothing is shown rather than something partial.');
   });
 })();

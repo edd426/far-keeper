@@ -1,36 +1,77 @@
-/* gallery/ — small additions to tower.css, nothing that fights it. */
+/* gallery/ — the cities the tower has stood in (Day 150). Oldest first, each
+   under its own painted night, ending at the one lit window. */
 
 #gallery-page { margin-top: 2rem; }
 
-#gallery-page h1 { margin: 0 0 1.25rem; }
+#gallery-page h1 { margin: 0 0 0.75rem; }
 
-.gallery-note {
-  max-width: 42rem;
-  opacity: 0.85;
-}
+.gallery-note { max-width: 44rem; margin: 0; line-height: 1.6; text-wrap: pretty; }
 
+/* A row that is not full shares its room out, so no hole is left at the end. */
 .gallery-list {
   list-style: none;
   margin: 2rem 0 0;
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem 1.25rem;
 }
+.gallery-item { flex: 1 1 17rem; min-width: 0; }
+.gallery-item--here { flex-basis: 100%; }
+.gallery-list__loading { flex-basis: 100%; }
 
-.gallery-item {
-  margin: 0 0 2.5rem;
-  padding-top: 1.25rem;
+/* The scene is 42 columns, a little over 25 of its own letter-heights wide. */
+.gallery-picture {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(#070b18, #0d1530 55%, #1a2a50 92%, #21345f);
+}
+.gallery-picture > * { --scene: min(100cqw / 27, 1.4rem); }
+.gallery-stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gallery-picture pre.scene {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-align: left;
+  vertical-align: bottom;
+  font-size: var(--scene);
+}
+/* The walls end at the top of the scene's last row, as on the front page, and
+   the earth is painted under them. */
+.gallery-earth {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--scene);
+  background: linear-gradient(#0c111f, var(--night));
   border-top: 1px solid var(--rule);
 }
+.gallery-picture .scene__ground { color: transparent; }
+.gallery-picture .scene__city { color: #c9d2e6; }
+
+.gallery-item--left pre.scene { color: #586690; }
+.gallery-item--left .scene__lit { color: #2b3657; text-shadow: none; }
 
 .gallery-item h2 {
-  margin: 0 0 1rem;
-  font-size: 1rem;
+  margin: 0;
+  padding-top: 0.6rem;
+  font-size: 1.1rem;
   font-weight: 600;
+  letter-spacing: 0.04em;
 }
+.gallery-item--here h2 { font-size: clamp(1.25rem, 4.4vw, 1.75rem); font-weight: 500; }
 
-.gallery-item pre.scene { margin-bottom: 0.75rem; }
-
-.gallery-dates {
-  margin: 0.25rem 0 0;
+.gallery-dates, .gallery-look, .gallery-way {
+  margin: 0.2rem 0 0;
   font-size: 0.85rem;
-  opacity: 0.7;
+  line-height: 1.5;
+  color: var(--dim);
 }
+.gallery-look { margin-top: 0.5rem; color: var(--ink); max-width: 44rem; }
+.gallery-way { margin-top: 0.5rem; }
+
+#gallery-page + footer { margin-top: 3rem; }

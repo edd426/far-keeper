@@ -1,6 +1,6 @@
-// stars.js — the painted back of the front page: a field of stars, the tower's
-// solid body in front of them, and the glow of its lit windows. It measures
-// nothing.
+// stars.js — the painted back of a scene, on the front page and in the gallery:
+// a field of stars, the tower's solid body in front of them, and the glow of
+// its lit windows. It measures nothing.
 //
 // Day 148, for "a grander tower". Decoration, called by its name (charter,
 // Article V, 2026-08-30): these are not the stars over the standing place and
@@ -10,10 +10,12 @@
 // it to be told.
 (function () {
   'use strict';
-  var canvas = document.getElementById('stars');
-  if (!canvas || !canvas.getContext) return;
 
-  function draw() {
+  // `canvas` lies behind `mount`, a scene `skyline.js` has painted. With `lit`
+  // false the tower gets its body and no light: the gallery (Day 150) draws the
+  // places the tower has left with their windows dark.
+  function draw(canvas, mount, lit) {
+    if (!canvas || !canvas.getContext) return;
     var width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height) return;
     var scale = Math.min(window.devicePixelRatio || 1, 2);
@@ -40,13 +42,12 @@
       ctx.fill();
     }
     ctx.globalAlpha = 1;
-    standTower(ctx);
+    standTower(ctx, canvas, mount, lit);
   }
 
   // The tower is drawn in lines, and without this the stars show through it.
   // Its outline is read off its own art, row by row, never kept here.
-  function standTower(ctx) {
-    var mount = document.getElementById('scene-mount');
+  function standTower(ctx, canvas, mount, lit) {
     var art = mount && mount.towerArt;
     if (!art) return;
     var home = canvas.getBoundingClientRect();
@@ -84,10 +85,11 @@
     ctx.closePath();
     ctx.fillStyle = '#0a0f1e';
     ctx.fill();
+    if (!lit) return;
 
     var warm = getComputedStyle(document.documentElement).getPropertyValue('--warm').trim() || '#f2b35e';
-    Array.prototype.forEach.call(mount.querySelectorAll('.scene__lit'), function (lit) {
-      var w = lit.getBoundingClientRect();
+    Array.prototype.forEach.call(mount.querySelectorAll('.scene__lit'), function (pane) {
+      var w = pane.getBoundingClientRect();
       var x = w.left - home.left, y = w.top - home.top + (w.height - size) / 2;
       var cx = x + w.width / 2, cy = y + size / 2, reach = size * 6;
       var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, reach);
@@ -102,14 +104,26 @@
     });
   }
 
-  // After `skyline.js` has laid out the scene: it waits for the same event and
-  // is loaded first. Drawn any earlier, the tower has no body and no light.
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', draw, { once: true });
-  } else {
-    draw();
+  // Draws now, and again whenever the size changes or the letters arrive.
+  function keep(canvas, mount, lit) {
+    function again() { draw(canvas, mount, lit); }
+    again();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+    if (window.ResizeObserver) new ResizeObserver(again).observe(canvas);
+    else window.addEventListener('resize', again);
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-  if (window.ResizeObserver) new ResizeObserver(draw).observe(canvas);
-  else window.addEventListener('resize', draw);
+  window.Stars = { keep: keep };
+
+  // The front page. After `skyline.js` has laid out the scene: it waits for the
+  // same event and is loaded first. Drawn any earlier, the tower has no body
+  // and no light.
+  function front() {
+    var canvas = document.getElementById('stars');
+    if (canvas) keep(canvas, document.getElementById('scene-mount'), true);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', front, { once: true });
+  } else {
+    front();
+  }
 })();
