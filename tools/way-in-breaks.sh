@@ -58,7 +58,7 @@ sabotage 's{<a href="#corner-heading">the corner</a>}{the corner}' &&
   expect "a section left out of the way in is named" 1 "corner-heading"
 
 fresh
-sabotage 's{(<section class="reckoning" aria-labelledby="ledger-heading">)}{<section class="reckoning" aria-labelledby="zz-new-heading">\n<h2 id="zz-new-heading">a new room</h2>\n</section>\n$1}' &&
+sabotage 's{(<section class="reckoning room" aria-labelledby="ledger-heading">)}{<section class="reckoning" aria-labelledby="zz-new-heading">\n<h2 id="zz-new-heading">a new room</h2>\n</section>\n$1}' &&
   expect "a section added with no line in the way in is named" 1 "zz-new-heading"
 
 fresh

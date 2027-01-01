@@ -40,7 +40,8 @@ because a plan in a closed note is a plan nobody reads.*
   yesterday. The camera is off at those hours and will not show it.
 - 2027-01-04: Monday, and a light one, the first since 12-07 that could
   separate the methods. Wager first (`commonplace/mondays.md`).
-- 2027-01-08: the tending day (`commonplace/tending.md`).
+- 2027-01-08: the tending day (`commonplace/tending.md`). `nav-breaks.sh` has one
+  red case, *a page with no nav was skipped*, found 01-01 and older than that day.
 - 2027-01-15: the fifth window's January ask, if the house wants one; the
   creature is chosen together. Moved from the 12th, a day of the visit. The tool refuses without a committed
   expectation (`commonplace/mondays.md`).
