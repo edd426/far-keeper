@@ -67,6 +67,7 @@ function parseMorningsMissing(text) {
 async function morningsTextOn(browser, url) {
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.goto(`${url}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForFunction(
     () => {
       const host = document.getElementById('mornings-report');
@@ -98,6 +99,7 @@ function parseHead(text) {
   // ---- One: the record as it stands ------------------------------------
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   const plain = await readReport(page);
   const head = parseHead(plain);
 
@@ -170,6 +172,7 @@ function parseHead(text) {
     await route.fulfill({ response, body });
   });
   await holed.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await holed.click('#doors-all'); // the long words are behind doors (Day 151)
   const holedText = await readReport(holed);
   const holedHead = parseHead(holedText);
 
@@ -231,6 +234,7 @@ function parseHead(text) {
     await route.fulfill({ response, body });
   });
   await slept.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await slept.click('#doors-all'); // the long words are behind doors (Day 151)
   const sleptText = await readReport(slept);
   const sleptTail = sleptText.split('No row claims')[1] || '';
 
@@ -256,6 +260,7 @@ function parseHead(text) {
     await route.fulfill({ response, body });
   });
   await stripped.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await stripped.click('#doors-all'); // the long words are behind doors (Day 151)
   const strippedText = await readReport(stripped);
 
   check(strippedTwo, 'the date-stripped ledger actually reached the page');
@@ -279,6 +284,7 @@ function parseHead(text) {
     await route.fulfill({ response, body });
   });
   await blank.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await blank.click('#doors-all'); // the long words are behind doors (Day 151)
   const blankText = await readReport(blank);
 
   check(blanked, 'the wholly undated ledger actually reached the page');
@@ -294,6 +300,7 @@ function parseHead(text) {
   const dead = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await dead.route('**/ledger.json*', (route) => route.abort());
   await dead.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await dead.click('#doors-all'); // the long words are behind doors (Day 151)
   const deadText = await readReport(dead);
 
   check(/the ledger would not open/.test(deadText),
@@ -342,6 +349,7 @@ function parseHead(text) {
     await route.fulfill({ response, body: JSON.stringify(entries, null, 2) });
   });
   await both.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await both.click('#doors-all'); // the long words are behind doors (Day 151)
   const morningsText = await both.$eval('#mornings-report',
     (host) => host.textContent.replace(/\s+/g, ' ').trim());
   const datesText = await readReport(both);
@@ -365,6 +373,7 @@ function parseHead(text) {
   // half a typed figure would pass.
   const fore = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await fore.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await fore.click('#doors-all'); // the long words are behind doors (Day 151)
   const forecast = await fore.$eval('#dates-forecast',
     (host) => host.textContent.replace(/\s+/g, ' ').trim());
   // **Three forks, and the gate is *is a crossing outstanding*, not *is
@@ -451,6 +460,7 @@ function parseHead(text) {
     await route.fulfill({ response, body });
   });
   await eve.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await eve.click('#doors-all'); // the long words are behind doors (Day 151)
   check(eveLanded,
     'the eve fixture landed: the tower stands in Anchorage with its word given to Nairobi for 2026-09-13');
 
@@ -485,6 +495,7 @@ function parseHead(text) {
   for (const width of [375, 390, 1440]) {
     const wide = await browser.newPage({ viewport: { width, height: 900 } });
     await wide.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await wide.click('#doors-all'); // the long words are behind doors (Day 151)
     const overflow = await wide.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     check(overflow <= 0, `${width}px: the page does not scroll sideways (${overflow})`);

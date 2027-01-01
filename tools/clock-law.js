@@ -86,6 +86,7 @@ async function rowFor(browser, ledgerBody, date, sabotage) {
     });
   }
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForSelector('.ledger__entry');
   const row = await page.$$eval('.ledger__entry', (rows, d) => {
     const hit = rows.find((r) => (r.querySelector('.ledger__date')?.textContent || '').trim() === d);

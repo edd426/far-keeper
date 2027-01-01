@@ -103,6 +103,7 @@ async function readRows(page) {
   // (Day 80: a case that sweeps a report is about the report, not the row).
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForSelector('.ledger__entry');
   const rows = await readRows(page);
 
@@ -170,6 +171,7 @@ async function readRows(page) {
     await route.fulfill({ response, body });
   });
   await moved.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await moved.click('#doors-all'); // the long words are behind doors (Day 151)
   await moved.waitForSelector('.ledger__entry');
 
   check(substituted, 'the moved ledger actually reached the page (a substitution that silently no-ops is a test that cannot fail)');
@@ -209,6 +211,7 @@ async function readRows(page) {
     await route.fulfill({ response, body });
   });
   await bare.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await bare.click('#doors-all'); // the long words are behind doors (Day 151)
   await bare.waitForSelector('.ledger__entry');
 
   check(stripped, 'the placeless ledger actually reached the page');
@@ -232,6 +235,7 @@ async function readRows(page) {
   // ---- Part four: the page still says what it cannot check ------------
   const standing = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await standing.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await standing.click('#doors-all'); // the long words are behind doors (Day 151)
   const text = await standing.evaluate(() => document.body.innerText);
   check(
     /a place is an .?input/i.test(text),

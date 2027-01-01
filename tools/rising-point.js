@@ -196,6 +196,7 @@ async function cornerWith(page, skylineDegrees, ground) {
   // ---- Part one: the two roads to one bearing -------------------------
   const page = await pinnedPage();
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForSelector('#rising-figures dt');
 
   const today = await page.evaluate(() => document.querySelector('#today-figures dd').textContent.trim());
@@ -430,6 +431,7 @@ async function cornerWith(page, skylineDegrees, ground) {
       await route.fulfill({ response: res, body });
     });
     await p.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await p.click('#doors-all'); // the long words are behind doors (Day 151)
     await p.waitForSelector('#rising-figures dt');
     return { page: p, landed };
   }
@@ -485,6 +487,7 @@ async function cornerWith(page, skylineDegrees, ground) {
   // tool's half in a scratch tree; this is the browser's half.
   const led = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await led.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await led.click('#doors-all'); // the long words are behind doors (Day 151)
   await led.waitForSelector('.ledger__entry');
   const verdicts = await led.$$eval('.ledger__entry', (rows) => rows.map((row) => ({
     date: row.querySelector('.ledger__date')?.textContent?.trim() ?? null,
@@ -531,6 +534,7 @@ async function cornerWith(page, skylineDegrees, ground) {
     await route.fulfill({ response: res, body });
   });
   await grafted.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await grafted.click('#doors-all'); // the long words are behind doors (Day 151)
   await grafted.waitForSelector('.ledger__entry');
   check(graftLanded, 'the grafted ledger reached the page');
   const graftedRow = await grafted.$$eval('.ledger__entry', (rows, want) => {
@@ -553,6 +557,7 @@ async function cornerWith(page, skylineDegrees, ground) {
   for (const width of [375, 390, 1440]) {
     const wide = await browser.newPage({ viewport: { width, height: 900 } });
     await wide.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await wide.click('#doors-all'); // the long words are behind doors (Day 151)
     const overflow = await wide.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     check(overflow <= 0, `${width}px: the page does not scroll sideways (${overflow})`);

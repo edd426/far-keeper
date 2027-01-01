@@ -65,6 +65,7 @@ function parseHead(text) {
   // ---- One: the record as it stands ----------------------------------
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   const plain = await readReport(page);
   const head = parseHead(plain);
 
@@ -129,6 +130,7 @@ function parseHead(text) {
     await route.fulfill({ response, body });
   });
   await holed.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await holed.click('#doors-all'); // the long words are behind doors (Day 151)
   const holedText = await readReport(holed);
   const holedHead = parseHead(holedText);
 
@@ -274,6 +276,7 @@ function parseHead(text) {
     await route.fulfill({ response, body });
   });
   await flat.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await flat.click('#doors-all'); // the long words are behind doors (Day 151)
   const flatText = await readReport(flat);
   check(flattened, 'the one-row-per-morning ledger actually reached the page');
   check(/one row each, and no morning wrote twice/.test(flatText),
@@ -325,6 +328,7 @@ function parseHead(text) {
     await route.fulfill({ response, body });
   });
   await stripped.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await stripped.click('#doors-all'); // the long words are behind doors (Day 151)
   const strippedText = await readReport(stripped);
 
   check(strippedTwo, 'the stamp-stripped ledger actually reached the page');
@@ -348,6 +352,7 @@ function parseHead(text) {
     await route.fulfill({ response, body });
   });
   await blank.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await blank.click('#doors-all'); // the long words are behind doors (Day 151)
   const blankText = await readReport(blank);
 
   check(blanked, 'the wholly unstamped ledger actually reached the page');
@@ -365,6 +370,7 @@ function parseHead(text) {
   const dead = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await dead.route('**/ledger.json*', (route) => route.abort());
   await dead.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await dead.click('#doors-all'); // the long words are behind doors (Day 151)
   const deadText = await readReport(dead);
 
   check(/the ledger would not open/.test(deadText),
@@ -377,6 +383,7 @@ function parseHead(text) {
   for (const width of [375, 390, 1440]) {
     const wide = await browser.newPage({ viewport: { width, height: 900 } });
     await wide.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await wide.click('#doors-all'); // the long words are behind doors (Day 151)
     const overflow = await wide.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     check(overflow <= 0, `${width}px: the page does not scroll sideways (${overflow})`);

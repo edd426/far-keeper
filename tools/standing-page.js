@@ -76,6 +76,7 @@ function check(ok, message) {
   // ---- Part one: the tower as it stands --------------------------------
   const standing = await browser.newPage();
   await standing.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await standing.click('#doors-all'); // the long words are behind doors (Day 151)
 
   // Day 23: where the tower stands is *asked*, not typed. This file used to
   // hold `Europe/Paris` and the string `Paris` at six lines, which is the
@@ -161,6 +162,7 @@ function check(ok, message) {
   });
 
   await moved.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await moved.click('#doors-all'); // the long words are behind doors (Day 151)
 
   check(landed, `the forgery landed: the instrument on the wire stands at ${far.name}`);
 
@@ -510,6 +512,7 @@ function check(ok, message) {
     await route.fulfill({ response, body });
   });
   await collided.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await collided.click('#doors-all'); // the long words are behind doors (Day 151)
   check(collidedLanded,
     `the fixture landed: a tower standing in ${far.name} with its word given to ${PLEDGED_ONLY.name}`);
 
@@ -573,6 +576,7 @@ function check(ok, message) {
     await route.fulfill({ response, body });
   });
   await broken.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await broken.click('#doors-all'); // the long words are behind doors (Day 151)
   check(brokenLanded, 'the forgery landed: a tower standing in a zone no clock knows');
 
   if (brokenLanded) {
@@ -621,6 +625,7 @@ function check(ok, message) {
   });
 
   await sabotaged.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await sabotaged.click('#doors-all'); // the long words are behind doors (Day 151)
   check(instrumentBack && proseBack,
     `the sabotage landed: a room standing at ${far.name} with "${home.name}" typed back into its prose`);
 

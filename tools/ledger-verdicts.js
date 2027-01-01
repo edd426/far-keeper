@@ -54,6 +54,7 @@ async function readRows(page) {
   // ---- Part one: the tower as it stands -------------------------------
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForSelector('.ledger__entry');
   const rows = await readRows(page);
 
@@ -126,6 +127,7 @@ async function readRows(page) {
     await route.fulfill({ response, body });
   });
   await forged.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await forged.click('#doors-all'); // the long words are behind doors (Day 151)
   await forged.waitForSelector('.ledger__entry');
 
   check(substituted, 'the forged ledger actually reached the page (a substitution that silently no-ops is a test that cannot fail)');
@@ -164,6 +166,7 @@ async function readRows(page) {
   for (const width of [375, 390, 1440]) {
     const wide = await browser.newPage({ viewport: { width, height: 900 } });
     await wide.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await wide.click('#doors-all'); // the long words are behind doors (Day 151)
     const overflow = await wide.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     check(overflow <= 0, `${width}px: the page does not scroll sideways (${overflow})`);
@@ -228,6 +231,7 @@ async function readRows(page) {
       await route.fulfill({ response, body });
     });
     await narrow.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await narrow.click('#doors-all'); // the long words are behind doors (Day 151)
     await narrow.waitForSelector('.ledger__entry');
     check(moved, `${tag}: the moved numbers reached the page`);
     // The domain before the branch: the row must be DRIFTED and must print

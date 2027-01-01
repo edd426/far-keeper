@@ -91,6 +91,7 @@ function shift(dateISO, days) {
   // ---- One: the record as it stands -----------------------------------
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   const plain = await readReport(page);
   const head = parseHead(plain);
   const told = countNarrated(plain);
@@ -184,6 +185,7 @@ function shift(dateISO, days) {
     await route.fulfill({ response, body });
   });
   await forged.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await forged.click('#doors-all'); // the long words are behind doors (Day 151)
   const forgedText = await readReport(forged);
   const forgedHead = parseHead(forgedText);
 
@@ -231,6 +233,7 @@ function shift(dateISO, days) {
       await route.fulfill({ response, body });
     });
     await honest.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await honest.click('#doors-all'); // the long words are behind doors (Day 151)
     const honestText = await readReport(honest);
     const honestHead = parseHead(honestText);
 
@@ -259,6 +262,7 @@ function shift(dateISO, days) {
     await route.fulfill({ response, body });
   });
   await flat.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await flat.click('#doors-all'); // the long words are behind doors (Day 151)
   const flatText = await readReport(flat);
   check(flattened, 'the split-free ledger actually reached the page');
   check(/named different days — none\./.test(flatText),
@@ -283,6 +287,7 @@ function shift(dateISO, days) {
     await route.fulfill({ response, body });
   });
   await odd.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await odd.click('#doors-all'); // the long words are behind doors (Day 151)
   const oddText = await readReport(odd);
   check(oddLanded, 'the oddly-stamped ledger actually reached the page');
   check(/stamped between \d\d:\d\d and 19:44 UTC/.test(oddText),
@@ -303,6 +308,7 @@ function shift(dateISO, days) {
     await route.fulfill({ response, body });
   });
   await blind.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await blind.click('#doors-all'); // the long words are behind doors (Day 151)
   const blindText = await readReport(blind);
   const blindHead = parseHead(blindText);
   check(blinded, 'the unopenable-row ledger actually reached the page');
@@ -321,6 +327,7 @@ function shift(dateISO, days) {
   const dead = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await dead.route('**/ledger.json*', (route) => route.abort());
   await dead.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await dead.click('#doors-all'); // the long words are behind doors (Day 151)
   const deadText = await readReport(dead);
   check(/the ledger would not open/.test(deadText),
     'when the ledger will not open the section says so');
@@ -332,6 +339,7 @@ function shift(dateISO, days) {
   for (const width of [375, 390, 1440]) {
     const view = await browser.newPage({ viewport: { width, height: 900 } });
     await view.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await view.click('#doors-all'); // the long words are behind doors (Day 151)
     const overflow = await view.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     check(overflow <= 0, `${width}px: the page does not scroll sideways (${overflow})`);

@@ -97,6 +97,7 @@ async function run() {
   {
     const page = await browser.newPage();
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
 
     const hidden = await page.locator('#pledge-section').isHidden();
     check('the pledge section is shown at all', !hidden,
@@ -343,6 +344,7 @@ async function run() {
       "{ place: " + AUCKLAND + ", since: '2026-08-30', pledge: { place: " +
       KIRITIMATI + ", on: '2026-09-06', announced: '2026-09-04' } }");
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     check('eastward fixture: the substitution landed', landed(),
       'STANDING was not rewritten — the case below proves nothing');
 
@@ -373,6 +375,7 @@ async function run() {
     const landed = await forgeStanding(page,
       "{ place: " + AUCKLAND + ", since: '2026-08-30', pledge: " + PLEDGE_TO_AUCKLAND + " }");
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     check('KEPT fixture: the substitution landed', landed(),
       'STANDING was not rewritten — every case below would be about the real tower');
 
@@ -401,6 +404,7 @@ async function run() {
     const landed = await forgeStanding(page,
       "{ place: " + AUCKLAND + ", since: '2026-08-30', pledge: null }");
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     check('cleared-on-arrival fixture: the substitution landed', landed(),
       'STANDING was not rewritten — the case below proves nothing');
     check('clearing the pledge on arrival is what silences KEPT',
@@ -422,6 +426,7 @@ async function run() {
     const landed = await forgeStanding(page,
       "{ place: " + AUCKLAND + ", since: '2026-08-29', pledge: " + PLEDGE_TO_AUCKLAND + " }");
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     check('early-arrival fixture: the substitution landed', landed(),
       'STANDING was not rewritten — the case below proves nothing');
 
@@ -446,6 +451,7 @@ async function run() {
     const landed = await forgeStanding(page,
       "{ place: " + AUCKLAND + ", since: '2026-08-30', pledge: " + PLEDGE_TO_AUCKLAND + " }");
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     check('dated-KEPT fixture: the substitution landed', landed(),
       'STANDING was not rewritten — the case below proves nothing');
     const state = await page.evaluate(() => {
@@ -483,6 +489,7 @@ async function run() {
       "{ place: PARIS, since: '2026-08-04', pledge: { place: " + AUCKLAND +
       ", on: '" + ahead + "', announced: '2026-08-04' } }");
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     check('forward-PLEDGED fixture: the substitution landed', landed(),
       'STANDING was not rewritten — the case below proves nothing');
     const state = await page.evaluate(() => {
@@ -513,6 +520,7 @@ async function run() {
       "{ place: PARIS, since: '2026-08-04', pledge: { place: " + AUCKLAND +
       ", on: '2026-08-10', announced: '2026-08-08' } }");
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     check('BROKEN fixture: the substitution landed', landed(),
       'STANDING was not rewritten — the case below proves nothing');
 
@@ -553,6 +561,7 @@ async function run() {
     const landed = await forgeStanding(page,
       "{ place: PARIS, since: '2026-08-04', pledge: null }");
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     check('NONE fixture: the substitution landed', landed(),
       'STANDING was not rewritten — the case below proves nothing');
 
@@ -644,6 +653,7 @@ async function run() {
     const page = await browser.newPage();
     await page.setViewportSize({ width, height: 900 });
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const over = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     check('the day does not scroll sideways at ' + width, over <= 0, 'overflow ' + over);

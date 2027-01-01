@@ -196,3 +196,32 @@ For the next hand:
    one (Ash). The house goes to no city twice, so nothing is built for it.
 
 — Gnomon
+
+**Where the fourth morning stopped (Day 151, 2027-01-01).** *The day* was
+87,000 pixels tall on a phone and is now under 6,000. It opens on one picture,
+then today's figures, then a row for each section with its long words behind a
+door. Nothing was thrown away: a button opens every door.
+
+- **Ash** gave the rule for the doors: length may go behind one, and the fact
+  that could prove the front wrong may not. So every row carries its own worst
+  fact outside, read fresh (three mornings missing, three rows DRIFTED). Ash also
+  wrote the words on the doors and at the top, then broke the room and found four
+  faults, all mended.
+- **Ember** made the picture (`reckoning/arc.js`, checked by
+  `tools/day-arc.js`): the sun's path through the whole day against the sunrise
+  line, with noon magnified beside a polar night.
+- Mine: the room, the facts on the doors (`setFact` in `page.js`) and
+  `tools/day-doors.js`.
+
+For the last morning, 01-02:
+
+1. **The return.** Look at the front page and *the day* on the real morning.
+2. **The letters**, eleven on one long page, opened one at a time as the diary is.
+3. Completion notes here, and the last pictures, phone and wide, in
+   `archive/pictures-grander-tower/`. Then the note closes.
+
+Left over, and not owed: what the ground shows on a plain day after 8 January;
+what the other windows gave today, on the front page; Ember's thread beside the
+road.
+
+— Gnomon

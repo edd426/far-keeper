@@ -103,6 +103,7 @@ function rowFor(rows, date) {
   {
     const page = await browser.newPage();
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const rows = await rowsOnPage(page);
     if (!rows.length) bad('case 0 setup: the ledger drew rows', 'no rows rendered at all');
     else ok(`case 0 setup: the ledger drew ${rows.length} rows`);
@@ -174,6 +175,7 @@ function rowFor(rows, date) {
       r.working.atSunrise.declinationDeg += 0.001;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 1 setup: the forged row is on the page');
     else if (row.verdict.indexOf('DRIFTED') !== 0) {
@@ -197,6 +199,7 @@ function rowFor(rows, date) {
       r.crossCheck.sunsetDifferenceMinutes = 0;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 2 setup: the forged row is on the page');
     else if (row.verdict.indexOf('DRIFTED') !== 0) {
@@ -226,6 +229,7 @@ function rowFor(rows, date) {
         r.horizon = JSON.parse(JSON.stringify(lit.horizon));
       });
       await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+      await page.click('#doors-all'); // the long words are behind doors (Day 151)
       const row = rowFor(await rowsOnPage(page), target.date);
       if (!row) bad('case 3 setup: the forged row is on the page');
       else if (row.verdict.indexOf('DRIFTED') !== 0) {
@@ -246,6 +250,7 @@ function rowFor(rows, date) {
       delete r.working.atSolarNoon.hourAngleDeg;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 4 setup: the forged row is on the page');
     else if (row.verdict.indexOf('DRIFTED') !== 0) {
@@ -265,6 +270,7 @@ function rowFor(rows, date) {
   {
     const page = await browser.newPage();
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const row = rowFor(await rowsOnPage(page), method1.date);
     if (!row) bad('case 5 setup: the method-1 row is on the page');
     else if (row.text.indexOf('can never be checked by anyone') === -1) {
@@ -293,6 +299,7 @@ function rowFor(rows, date) {
       r.working.atSunset.hourAngleDeg += 1e-13;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 6 setup: the forged row is on the page');
     else if (row.verdict.indexOf('unchanged') !== 0) {
@@ -316,6 +323,7 @@ function rowFor(rows, date) {
       r.working.atSunrise.lastMoveSeconds *= 2;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const row = rowFor(await rowsOnPage(page), lit.date);
     if (!row) bad('case 7 setup: the forged row is on the page');
     else if (row.verdict.indexOf('DRIFTED') !== 0) {
@@ -336,6 +344,7 @@ function rowFor(rows, date) {
     const deskSaysClean = R.deepDifferences(newest, fresh).length === 0;
     const page = await browser.newPage();
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const row = rowFor(await rowsOnPage(page), newest.date);
     const browserSaysClean = row && row.verdict.indexOf('unchanged') === 0;
     if (deskSaysClean !== browserSaysClean) {
@@ -362,6 +371,7 @@ function rowFor(rows, date) {
       else r.working.atSunrise.declinationDeg += 0.001;
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const row = rowFor(await rowsOnPage(page), newest.date);
     const branch = dark ? 'dark' : 'lit';
     if (!row) bad(`case 9 setup: the forged newest row is on the page (${branch})`);

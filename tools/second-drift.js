@@ -132,6 +132,7 @@ async function readEverywhere(page) {
   // tick.
   const real = await browser.newPage();
   await real.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await real.click('#doors-all'); // the long words are behind doors (Day 151)
   const realDark = await real.evaluate(() => {
     const R = window.Reckoning;
     try {
@@ -182,6 +183,7 @@ async function readEverywhere(page) {
     await route.fulfill({ response, body });
   });
   await live.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await live.click('#doors-all'); // the long words are behind doors (Day 151)
   check(liveLanded, 'the forgery landed: the instrument on the wire stands at Paris');
   const liveLit = await live.evaluate(() => {
     const R = window.Reckoning;
@@ -287,6 +289,7 @@ async function readEverywhere(page) {
     await route.fulfill({ response, body });
   });
   await quito.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await quito.click('#doors-all'); // the long words are behind doors (Day 151)
   check(quitoLanded, 'the forgery landed: the instrument on the wire stands at Quito');
 
   const quitoText = await readSection(quito);
@@ -311,6 +314,7 @@ async function readEverywhere(page) {
     await route.fulfill({ response, body });
   });
   await paris.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await paris.click('#doors-all'); // the long words are behind doors (Day 151)
   check(parisLanded, 'the forgery landed: the instrument on the wire stands at Paris');
   const parisText = await readSection(paris);
   const seamParis = parisText.match(/differ about the drift by ([\d.]+) seconds/);
@@ -348,6 +352,7 @@ async function readEverywhere(page) {
     await route.fulfill({ response, body });
   });
   await dark.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await dark.click('#doors-all'); // the long words are behind doors (Day 151)
   check(darkLanded, 'the forgery landed: the instrument on the wire stands at Tromso');
   const tromsoShape = await dark.evaluate(() => {
     const R = window.Reckoning;
@@ -428,6 +433,7 @@ async function readEverywhere(page) {
     await route.fulfill({ response, body });
   });
   await pole.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await pole.click('#doors-all'); // the long words are behind doors (Day 151)
   check(poleLanded, 'the forgery landed: the instrument on the wire stands at latitude 89.5');
 
   const poleDark = await pole.evaluate(() => {

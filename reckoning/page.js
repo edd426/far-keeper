@@ -41,6 +41,20 @@
     list.appendChild(dd);
   }
 
+  // ---- The fact on the outside of a door, Day 151 ----
+  //
+  // The long words of each section are behind a door (`<details>`). Ash's
+  // rule for what may go there: length may be hidden, and the fact that could
+  // prove the front wrong may not. So every renderer below that can find a
+  // gap, a drift or a refusal says so here as well, from the same variables
+  // it prints inside, never from a second count.
+  function setFact(name, text, alarm) {
+    var node = document.getElementById('fact-' + name);
+    if (!node) return;
+    node.textContent = text;
+    node.classList.toggle('door-fact--alarm', Boolean(alarm));
+  }
+
   function minutesToHM(minutes) {
     var sign = minutes < 0 ? -1 : 1;
     var abs = Math.abs(minutes);
@@ -306,12 +320,16 @@
 
     if (entry.risingPointStepArcminutes === null) {
       addFigure(list, 'step to tomorrow', '—');
+      setFact('rising', 'Today it comes up ' + quarterWords(entry.risingPointDegrees) +
+        ', on a flat plain. Tomorrow has no rising point to step to.');
     } else {
       var step = entry.risingPointStepArcminutes;
       addFigure(list, 'from this morning to tomorrow morning',
         (step < 0 ? '−' : '+') + round(Math.abs(step), 2) + '′ along your skyline', 'big');
       addFigure(list, 'that, in widths of the sun itself',
         round(Math.abs(entry.risingPointStepSunWidths), 3) + ' × 32′', 'big');
+      setFact('rising', 'By tomorrow it moves ' + round(Math.abs(entry.risingPointStepSunWidths), 2) +
+        ' of the sun’s own width to the ' + (step > 0 ? 'right' : 'left') + ', on a flat plain.');
     }
     addFigure(list, 'rising point today, on a flat plain',
       round(entry.risingPointDegrees, 2) + '° — ' + quarterWords(entry.risingPointDegrees));
@@ -339,6 +357,12 @@
     }
 
     renderStepOutsideItsBand();
+    var band = document.getElementById('rising-band');
+    var rising = document.getElementById('fact-rising');
+    if (band && !band.hidden && rising) {
+      setFact('rising', rising.textContent + ' This far from the equator your own ' +
+        'skyline can change that; the caution is inside.', true);
+    }
   }
 
   // ---- The reason the step is on this page, and where it stops holding ----
@@ -469,6 +493,18 @@
       'arithmetic as how high it gets, asked once and read twice.';
   }
 
+  // Each figure with its name, as one block, so that a row of them can wrap
+  // without parting a name from its number. Day 151.
+  function tileFigures(list) {
+    Array.prototype.slice.call(list.querySelectorAll('dt')).forEach(function (dt) {
+      var dd = dt.nextElementSibling;
+      var tile = el('div', 'figure' + (dd.className ? ' figure--' + dd.className : ''));
+      list.insertBefore(tile, dt);
+      tile.appendChild(dt);
+      tile.appendChild(dd);
+    });
+  }
+
   function renderToday(entry) {
     document.getElementById('today-loading').hidden = true;
 
@@ -505,7 +541,7 @@
       drift.textContent = (d.sign < 0 ? '−' : '+') + d.minutes + 'm ' +
         (d.seconds < 10 ? '0' : '') + d.seconds + 's — today is ' +
         (d.sign < 0 ? 'shorter' : 'longer') + ' than yesterday.';
-      drift.className = 'drift-figure ' + (d.sign < 0 ? 'drift--shorter' : 'drift--longer');
+      drift.className = 'door-fact drift-figure ' + (d.sign < 0 ? 'drift--shorter' : 'drift--longer');
     }
 
     addCulminations(figures, entry);
@@ -518,6 +554,9 @@
     if (note) { note.hidden = false; note.textContent = culminationNote(); }
 
     renderRisingPoint(entry);
+    tileFigures(figures);
+    setFact('working', 'One of the numbers is soft: the horizon is taken to be ' +
+      entry.working.horizonZenithDeg + '° from overhead, and the air is not obliged to agree.');
 
     var working = document.getElementById('working-list');
     var w = entry.working;
@@ -607,6 +646,8 @@
     // softened when it is past the bound. Explicit null, not truthiness: a
     // real gap of zero is falsy.
     if (entry.crossCheck.beyondBound) {
+      setFact('second', 'The two methods part by more than ' + entry.crossCheck.maxGapMinutes +
+        ' minutes today. Something is broken here.', true);
       second.appendChild(el('dt', null, 'they differ by'));
       second.appendChild(el('dd', 'soft-number',
         'more than ' + entry.crossCheck.maxGapMinutes + ' minutes — ' +
@@ -617,6 +658,9 @@
         'the honest answer is that something is broken here, not a tidy number.'));
       return;
     }
+    setFact('second', 'Today they part by ' +
+      round(Math.abs(entry.crossCheck.sunriseDifferenceMinutes) * 60, 1) + ' seconds at sunrise and ' +
+      round(Math.abs(entry.crossCheck.sunsetDifferenceMinutes) * 60, 1) + ' at sunset.');
     addFigure(second, 'they differ at sunrise by',
       round(Math.abs(entry.crossCheck.sunriseDifferenceMinutes) * 60, 1) + ' seconds');
     addFigure(second, 'they differ at sunset by',
@@ -1155,6 +1199,7 @@
     }
 
     var sorted = entries.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var verdicts = { unchanged: 0, drifted: [], unplaced: [] };
 
     sorted.forEach(function (published) {
       var row = el('div', 'ledger__entry');
@@ -1266,6 +1311,9 @@
       var verdict = el('span', 'ledger__verdict',
         unplaced ? 'UNPLACED'
           : (broken.length ? 'DRIFTED' : 'unchanged') + ' at ' + placeName);
+      if (unplaced) verdicts.unplaced.push(published.date);
+      else if (broken.length) verdicts.drifted.push(published.date);
+      else verdicts.unchanged += 1;
       verdict.classList.add(broken.length ? 'ledger__verdict--bad' : 'ledger__verdict--good');
       head.appendChild(verdict);
       row.appendChild(head);
@@ -1456,6 +1504,13 @@
 
       host.appendChild(row);
     });
+
+    setFact('ledger', sorted.length + ' rows. ' + verdicts.unchanged + ' unchanged' +
+      (verdicts.drifted.length ? ', ' + verdicts.drifted.length + ' DRIFTED: ' +
+        verdicts.drifted.slice().reverse().join(', ') : ', none drifted') +
+      (verdicts.unplaced.length ? ', ' + verdicts.unplaced.length + ' UNPLACED: ' +
+        verdicts.unplaced.slice().reverse().join(', ') : '') + '.',
+      verdicts.drifted.length || verdicts.unplaced.length);
   }
 
   // Today's figures, or an honest account of why there are none.
@@ -1514,6 +1569,16 @@
         addFigure(darkFigures, 'place',
           Math.abs(entry.place.latitude).toFixed(4) + '°' + (entry.place.latitude < 0 ? 'S' : 'N') + ', ' +
           Math.abs(entry.place.longitude).toFixed(4) + '°' + (entry.place.longitude < 0 ? 'W' : 'E'));
+        tileFigures(darkFigures);
+        // The rows that have nothing to say on a day with no crossing say
+        // that on the outside, rather than leaving a blank to be noticed.
+        var wont = entry.never === 'set' ? 'set' : 'rise';
+        document.getElementById('drift-figure').textContent =
+          'The sun does not ' + wont + ' here today, so there is no day length and no drift.';
+        setFact('rising', 'The sun does not ' + wont + ' here today, so there is no rising point.');
+        setFact('working', 'The sun does not ' + wont + ' here today, so there is no sunrise to show the working of.');
+        setFact('second', 'The sun does not ' + wont + ' here today, so the second method has ' +
+          'nothing to be set against. That is not agreement.');
         var darkNote = document.getElementById('today-dark-note');
         if (darkNote) {
           darkNote.hidden = false;
@@ -1552,6 +1617,12 @@
     } catch (error) {
       var loading = document.getElementById('today-loading');
       loading.hidden = false;
+      // The rows that lean on today say so too (Ash, Day 151).
+      document.getElementById('drift-figure').textContent =
+        'The reckoning stopped itself today, so there is no drift to print.';
+      ['rising', 'working', 'second'].forEach(function (name) {
+        setFact(name, 'The reckoning stopped itself today. The reason is at the top of the page.', true);
+      });
       // `today` is null when the throw came from working out what day it is
       // — which is now one of the ways this can fail, and the reader is owed
       // a sentence that does not read "stopped itself for null".
@@ -1605,11 +1676,17 @@
     try {
       crossing = window.Reckoning.nextSeasonCrossingAt(new Date());
     } catch (error) {
+      setFact('coming', 'The next crossing could not be found.', true);
       note.textContent = 'The reckoning could not find the next crossing — ' +
         error.message + ' Nothing is printed here rather than an estimate.';
       return;
     }
 
+    setFact('coming', crossing.name.charAt(0).toUpperCase() + crossing.name.slice(1) + ', ' +
+      crossing.instantUTC.slice(0, 10) + ' at ' + crossing.instantUTC.slice(11, 16) +
+      ' UTC by the first method. The second puts it ' +
+      round(Math.abs(crossing.methodDifferenceHours), 1) + ' hours ' +
+      (Date.parse(crossing.instantUTCMethodB) < Date.parse(crossing.instantUTC) ? 'earlier' : 'later') + '.');
     addFigure(list, 'the next crossing', crossing.name, 'big');
     addFigure(list, 'when, by method A', crossing.instantUTC.replace('.000Z', 'Z') + ' UTC', 'big');
     addFigure(list, 'how far off', round(crossing.daysAway, 3) + ' days');
@@ -2033,6 +2110,13 @@
       verdict = window.Reckoning.pledgeStanding(
         standing, window.Reckoning.todayAt(standing.place.zone));
     } catch (error) {
+      // Until Day 151 this returned with the section still hidden, so a pledge
+      // the page could not read was a pledge nobody was told of. Ash forced it.
+      var unread = document.getElementById('pledge-said');
+      unread.textContent = 'This page could not work out whether the tower kept its word: ' +
+        error.message;
+      unread.classList.add('door-fact--alarm');
+      section.hidden = false;
       return;
     }
     if (!verdict || verdict.state === 'NONE') return;
@@ -2071,6 +2155,8 @@
     try {
       entry = window.Reckoning.reckon(pledge.on, pledge.place);
     } catch (error) {
+      said.appendChild(document.createTextNode(' The sun there on that morning could ' +
+        'not be worked out; the reason is inside.'));
       note.textContent = 'The instrument will not reckon ' + to + ' on ' +
         pledge.on + ' — ' + error.message + ' The pledge above stands ' +
         'regardless: it is a promise about where this tower will be, not ' +
@@ -2450,6 +2536,8 @@
       ? '. ' + lost.length + (lost.length === 1 ? ' morning is' : ' mornings are') + ' missing.'
       : ' — none missing.';
     host.appendChild(el('p', 'standing', head));
+    setFact('mornings', lost.length + ' of ' + span + ' mornings missing' +
+      (lost.length ? ': ' + lost.join(', ') : '') + '. Counted up to ' + last + '.', lost.length);
     // The sight limit, said in the same breath as the count. The span stops
     // at the most recent row, so a morning lost *since* that row cannot be
     // inside it — the loss becomes visible only when the next row lands and
@@ -2601,6 +2689,9 @@
         ' unclaimed.'
       : ' — none unclaimed.';
     host.appendChild(el('p', 'standing', head));
+    setFact('dates', unclaimed.length + ' of ' + span + ' dates unclaimed' +
+      (unclaimed.length ? ': ' + unclaimed.join(', ') : '') + '. Counted up to ' + last + '.',
+      unclaimed.length);
 
     host.appendChild(el('p', 'standing note',
       'This looks between ' + first + ' and ' + last + ' and no further. A ' +
@@ -2871,6 +2962,11 @@
     var split = readable.filter(function (r) { return r.utcDay !== r.date; });
     var unaccounted = readable.filter(function (r) { return r.here !== r.date; });
 
+    setFact('two-clocks', split.length + ' of ' + readable.length + ' rows were written while the ' +
+      'two named different days. ' + (unaccounted.length || 'None') + ' unaccounted' +
+      (unaccounted.length ? ': ' + unaccounted.map(function (r) { return r.date; }).join(', ') : '') + '.' +
+      (unreadable ? ' ' + unreadable + ' could not be read.' : ''), unaccounted.length || unreadable);
+
     // Both counts go out on every load, zero included. A check that speaks
     // only when it has something to show is built for one event, and its
     // silence reads as an all-clear it never earned.
@@ -3083,14 +3179,16 @@
     var place = window.Reckoning.STANDING.place.name;
     var mine = Array.isArray(rows) ? rows.filter(airPlaceIsStanding) : [];
     if (!Array.isArray(rows)) {
+      setFact('air', 'The record of the air would not open.', true);
       host.appendChild(el('p', 'standing', 'The record of the air would not ' +
         'open, so there is no reading here. It remains at reckoning/air.json. ' +
         'Nothing has been put in its place.'));
       return;
     }
     if (mine.length === 0) {
+      setFact('air', 'No reading over ' + place + ' yet.');
       host.appendChild(el('p', 'standing', 'No reading of the air over ' +
-        place + ' has been written yet. The tower asks once a morning; ' +
+        place + ' has been written yet. The tower asks on Mondays; ' +
         'until it has asked here, this section stays empty rather than ' +
         'showing another city’s air.'));
       return;
@@ -3098,6 +3196,7 @@
     var row = mine[mine.length - 1];
     var asked = Date.parse(row.fetchedAt);
     if (row.failed) {
+      setFact('air', 'NOT READ. The last ask, at ' + hhmmUTC(row.fetchedAt) + ', got no reading.', true);
       host.appendChild(el('p', 'standing air-failed', 'NOT READ. The tower ' +
         'asked ' + row.source + ' for the air over ' + place + ' at ' +
         hhmmUTC(row.fetchedAt) + ', and did not get a reading: ' + row.failed +
@@ -3130,8 +3229,12 @@
       'is why it comes first.'));
 
     var hours = (now - asked) / 3600000;
+    setFact('air', row.temperatureC.toFixed(1) + ' °C and ' + row.seaLevelPressureHPa.toFixed(1) +
+      ' hPa at sea level, by the model, asked ' + hhmmUTC(row.fetchedAt) + '.');
     if (isFinite(hours) && hours > AIR_STALE_HOURS) {
       var days = Math.floor(hours / 24);
+      setFact('air', 'OLD, by ' + days + ' day' + (days === 1 ? '' : 's') + ': ' +
+        document.getElementById('fact-air').textContent, true);
       host.appendChild(el('p', 'standing air-stale', 'OLD. This reading was ' +
         'asked for ' + days + ' day' + (days === 1 ? '' : 's') + ' ago, and ' +
         'the tower has not asked since. It is the air as it was then.'));
@@ -3312,7 +3415,7 @@
     var mine = rows.filter(almanacPlaceIsStanding);
     if (mine.length === 0) {
       host.appendChild(el('p', 'standing', 'The outside almanac has not yet ' +
-        'been asked about ' + place + '. The tower asks once a morning; ' +
+        'been asked about ' + place + '. The tower asks on Mondays; ' +
         'until it has asked here, this section stays empty rather than ' +
         'showing another city’s answer.'));
       return;
@@ -3462,6 +3565,8 @@
     p.id = 'almanac-series';
     // Rows left out are counted aloud, each under its own reason. Until Day
     // 71 `wrongDay` was counted here and printed nowhere.
+    almanacTally = { n: n, A: tally.A, B: tally.B, both: tally.both,
+      neither: tally.neither, left: daysDrifted + wrongDay };
     var left = [];
     if (daysDrifted) left.push(daysDrifted + ' whose recorded UTC days do ' +
       'not match the days recomputed here (DRIFTED)');
@@ -3494,17 +3599,79 @@
     return (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2);
   }
 
+  // The almanac's outside fact, read off what was just drawn, so that any word
+  // of alarm inside the door is also on it. Day 151.
+  var almanacTally = null;
+  function frontAlmanac(rows) {
+    var host = document.getElementById('almanac-report');
+    if (!host) return;
+    if (!Array.isArray(rows)) {
+      setFact('almanac', 'The record of the almanac would not open.', true);
+      return;
+    }
+    var alarms = [['almanac-failed', 'NOT READ'], ['almanac-days-drifted', 'DRIFTED'],
+      ['almanac-wrong-day', 'NOT COMPARED'], ['almanac-drifted', 'DRIFTED'],
+      ['almanac-stale', 'OLD']].filter(function (pair) {
+      return host.querySelector('.' + pair[0]);
+    }).map(function (pair) { return pair[1]; });
+    var mine = rows.filter(almanacPlaceIsStanding);
+    var row = mine[mine.length - 1];
+    var t = almanacTally;
+    setFact('almanac', (alarms.length ? alarms.join(', ') + '. ' : '') +
+      (!row ? 'Not asked about this city yet. '
+        : 'Last asked about ' + row.date + (row.noRiseSet ? ': it printed no sunrise' : '') + '. ') +
+      (t && t.n ? 'Of ' + t.n + ' day lengths, ' + t.A + ' fit only our first method, ' +
+        t.B + ' only our second, ' + t.both + ' both, ' + t.neither + ' neither.' : '') +
+      (t && t.left ? ' ' + t.left + ' left out.' : ''), alarms.length || (t && t.left));
+  }
+
   function startAlmanac() {
     fetch('almanac.json', { cache: 'no-cache' })
       .then(function (response) {
         if (!response.ok) throw new Error(String(response.status));
         return response.json();
       })
-      .then(function (rows) { renderAlmanac(rows, Date.now()); })
-      .catch(function () { renderAlmanac(null, Date.now()); });
+      .then(function (rows) { renderAlmanac(rows, Date.now()); frontAlmanac(rows); })
+      .catch(function () { renderAlmanac(null, Date.now()); frontAlmanac(null); });
+  }
+
+  // ---- The doors, Day 151 ----
+  // A link to a section opens it: whoever follows one has asked for what is
+  // inside. Printing opens them all, because paper has no doors.
+  function startDoors() {
+    var all = Array.prototype.slice.call(document.querySelectorAll('details.door'));
+    var button = document.getElementById('doors-all');
+    function openFor(hash) {
+      var target = hash && hash.length > 1 && document.getElementById(hash.slice(1));
+      var section = target && target.closest('section');
+      var door = section && section.querySelector('details.door');
+      if (door && !section.classList.contains('today')) door.open = true;
+    }
+    function say() {
+      var open = all.every(function (d) { return d.open; });
+      button.setAttribute('aria-pressed', String(open));
+      button.textContent = open ? 'close every door' : 'open every door';
+    }
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[href^="#"]');
+      if (link) openFor(link.getAttribute('href'));
+    });
+    window.addEventListener('hashchange', function () { openFor(location.hash); });
+    window.addEventListener('beforeprint', function () {
+      all.forEach(function (d) { d.open = true; });
+    });
+    openFor(location.hash);
+    if (!button) return;
+    button.addEventListener('click', function () {
+      var open = !all.every(function (d) { return d.open; });
+      all.forEach(function (d) { d.open = open; });
+      say();
+    });
+    all.forEach(function (d) { d.addEventListener('toggle', say); });
   }
 
   function start() {
+    startDoors();
     renderStandingProse();
     renderPledge();
     matchWayInToPledge();
@@ -3533,6 +3700,9 @@
         host.replaceChildren();
         host.appendChild(el('p', 'loading',
           'the ledger would not open — it remains at reckoning/ledger.json.'));
+        ['ledger', 'mornings', 'dates', 'two-clocks'].forEach(function (name) {
+          setFact(name, 'The ledger would not open, so nothing is counted here.', true);
+        });
         // The mornings are a reading of that same file, so they cannot be
         // read either. Say so where the count would have been rather than
         // leaving `counting the mornings…` standing for ever — a placeholder

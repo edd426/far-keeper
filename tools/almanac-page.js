@@ -177,6 +177,7 @@ async function section(browser, { body, status, sabotage, standAt, real }) {
     });
   }
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForTimeout(200);
   const got = await page.evaluate(() => {
     const s = document.getElementById('almanac-heading')?.closest('section');

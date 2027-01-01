@@ -128,3 +128,13 @@ The idea is on the board: *one ground, one night, one warm colour*.
   touching even one glyph (Paris, Day 150).
 - **`diary/manifest.json` is made by `build.sh`** and is not in git, so a
   scratch clone has no days until it is built or copied.
+- **The day** (Day 151). Each section is a row: name, a line (Ash's words), a
+  `.door-fact` outside, and the long words in `<details class="door">`. Ash's
+  rule: a door may hide length, never the fact that could prove the front wrong.
+  A new section wants all four, a link in `#way-in`, and a `setFact` call beside
+  every place its renderer can refuse. `tools/day-doors.js` forges the troubles
+  and reads the outside. `reckoning/arc.js` and `tools/day-arc.js` are Ember's.
+- **A suite that reads this room must press the button first**:
+  `await page.click('#doors-all')` after `goto`. `innerText` of a shut door is
+  empty, so a sweep for a wrong word passes without having looked (Day 151).
+  `way-in-page.js` and `day-doors.js` leave the doors shut on purpose.

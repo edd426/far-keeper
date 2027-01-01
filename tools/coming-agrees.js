@@ -63,6 +63,7 @@ function numberIn(text) {
   // ---- one: the page's account of its own disagreement ----------------
   const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForSelector('#coming-figures dd');
 
   const coming = await figures(page, 'coming-figures');
@@ -194,6 +195,7 @@ function numberIn(text) {
     await route.fulfill({ response, body });
   });
   await broken.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await broken.click('#doors-all'); // the long words are behind doors (Day 151)
 
   check(substituted,
     'the sabotage reached the page (a substitution that silently no-ops is a test that cannot fail)');
@@ -267,6 +269,7 @@ function numberIn(text) {
   // ---- three: the corner's figure has to be the corner's ---------------
   const mine = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await mine.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await mine.click('#doors-all'); // the long words are behind doors (Day 151)
   await mine.waitForSelector('#steepest-figures dd');
 
   const flat = await figures(mine, 'steepest-figures');
@@ -405,6 +408,7 @@ function numberIn(text) {
   const DARK_GROUND = { latitude: 69, longitude: 18.9 };
   const dark = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await dark.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await dark.click('#doors-all'); // the long words are behind doors (Day 151)
   await dark.waitForSelector('#steepest-figures dd');
   const asked = await dark.evaluate((g) => {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
@@ -478,6 +482,7 @@ function numberIn(text) {
     await route.fulfill({ response, body });
   });
   await stale.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await stale.click('#doors-all'); // the long words are behind doors (Day 151)
   await stale.waitForSelector('#coming-figures dd');
   check(snapped,
     'the stale-grain sabotage reached the page (a substitution that no-ops is a test that cannot fail)');
@@ -502,6 +507,7 @@ function numberIn(text) {
   for (const width of [375, 390, 1440]) {
     const wide = await browser.newPage({ viewport: { width, height: 900 } });
     await wide.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await wide.click('#doors-all'); // the long words are behind doors (Day 151)
     await wide.waitForSelector('#coming-figures dd');
     const overflow = await wide.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);

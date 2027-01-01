@@ -161,6 +161,7 @@ function deskConvicts(scratch, entries, targetDate, field) {
   // ---- Part one: pick a target, and prove it is clean before anything -----
   const first = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await first.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await first.click('#doors-all'); // the long words are behind doors (Day 151)
   await first.waitForSelector('.ledger__entry');
   const cleanRows = (await rowsOf(first)).filter((r) => r.word === 'unchanged');
   await first.close();
@@ -237,6 +238,7 @@ function deskConvicts(scratch, entries, targetDate, field) {
       await route.fulfill({ response, body });
     });
     await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     await page.waitForSelector('.ledger__entry');
     const row = (await rowsOf(page)).find((r) => r.date === targetDate);
     await page.close();
@@ -280,6 +282,7 @@ function deskConvicts(scratch, entries, targetDate, field) {
     await route.fulfill({ response, body });
   });
   await stampPage.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await stampPage.click('#doors-all'); // the long words are behind doors (Day 151)
   await stampPage.waitForSelector('#two-clocks-report p');
   const clocksText = await stampPage.$eval('#two-clocks-report', (n) => n.textContent);
   const rowStillClean = (await rowsOf(stampPage)).find((r) => r.date === targetDate);

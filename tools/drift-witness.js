@@ -119,6 +119,7 @@ async function readMount(page, id) {
   const pageErrors = [];
   live.on('pageerror', (e) => pageErrors.push(String(e && e.message)));
   await live.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await live.click('#doors-all'); // the long words are behind doors (Day 151)
 
   const w = await witnessFromPage(live);
   check(w !== null && typeof w === 'object',
@@ -296,6 +297,7 @@ async function readMount(page, id) {
     await route.fulfill({ response, body });
   });
   await quiet.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await quiet.click('#doors-all'); // the long words are behind doors (Day 151)
   check(quietLanded, 'the forgery landed: the instrument on the wire stands on the equator');
   const quietGap = await driftGapSeconds(quiet);
   check(quietGap !== null && Number.isFinite(quietGap),
@@ -336,6 +338,7 @@ async function readMount(page, id) {
     await route.fulfill({ response, body });
   });
   await far.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await far.click('#doors-all'); // the long words are behind doors (Day 151)
   check(farLanded, `the forgery landed: the instrument on the wire stands at latitude ${FAR.latitude}`);
 
   const farText = await readSection(far);
@@ -382,6 +385,7 @@ async function readMount(page, id) {
     await route.fulfill({ response, body });
   });
   await tiny.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await tiny.click('#doors-all'); // the long words are behind doors (Day 151)
   check(tinyWitnessLanded, 'the forgery landed: the published worst on the wire is a millionth of a minute');
   check(tinyPlaceLanded, 'and the instrument on the same wire stands on the equator');
 
@@ -421,6 +425,7 @@ async function readMount(page, id) {
     await route.fulfill({ response, body });
   });
   await forged.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await forged.click('#doors-all'); // the long words are behind doors (Day 151)
   check(forgedLanded, 'the forgery landed: the witness on the wire says 42 and 48');
 
   const forgedText = await readMount(forged, 'epoch-restart-band');

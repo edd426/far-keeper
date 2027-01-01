@@ -98,6 +98,7 @@ function secondsIn(figures) {
   // check says it tested.
   const here = await browser.newPage();
   await here.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await here.click('#doors-all'); // the long words are behind doors (Day 151)
   const HERE = await here.evaluate(() => window.Reckoning.STANDING.place.name);
 
   const hereFigures = await secondMethod(here);
@@ -242,6 +243,7 @@ function secondsIn(figures) {
   });
 
   await moved.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await moved.click('#doors-all'); // the long words are behind doors (Day 151)
   check(landed, `the forgery landed: the instrument on the wire stands at ${FAR.name}`);
 
   if (landed) {
@@ -299,6 +301,7 @@ function secondsIn(figures) {
   });
 
   await apart.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await apart.click('#doors-all'); // the long words are behind doors (Day 151)
   check(apartLanded, `the second forgery landed: the two methods are two hours apart, at ${FAR.name}`);
 
   if (apartLanded) {
@@ -373,6 +376,7 @@ function secondsIn(figures) {
   });
 
   await folded.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await folded.click('#doors-all'); // the long words are behind doors (Day 151)
   check(foldedLanded, 'the third forgery landed: the fold is back, at Tokyo');
 
   if (foldedLanded) {

@@ -65,6 +65,7 @@ async function withStanding(page, place, then) {
     await route.fulfill({ response: res, body });
   });
   await page.goto(URL + '/reckoning/', { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await then(landed);
   await page.unroute('**/reckoning.js*');
 }
@@ -83,6 +84,7 @@ async function bandText(page) {
 
   // ---- 1. The mount exists at all ----
   await page.goto(URL + '/reckoning/', { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   const mountExists = await page.evaluate((sel) => !!document.querySelector(sel), BAND);
   check(mountExists, 'the band hedge has a mount on the page');
   if (!mountExists) {
@@ -368,6 +370,7 @@ async function bandText(page) {
       await route.fulfill({ response: res, body });
     });
     await page.goto(URL + '/reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     check(landed, 'the moved-band forgery landed (edge pulled in to 5°, tower at 20°)');
     const b = await bandText(page);
     check(b && !b.hidden && b.text.length > 0,
@@ -380,6 +383,7 @@ async function bandText(page) {
   for (const width of [375, 390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(URL + '/reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     const over = await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth);
     check(over <= 0, 'the day does not scroll sideways at ' + width);

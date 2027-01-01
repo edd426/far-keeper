@@ -60,6 +60,7 @@ async function open(browser, isoInstant, opts) {
   }
   await page.clock.setFixedTime(new Date(isoInstant));
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   const lit = !/does not (rise|set)/.test((await page.textContent('#today-loading')) || '');
   const drift = ((await page.textContent('#drift-figure')) || '').trim();
   const heading = ((await page.textContent('#today-heading')) || '').trim();

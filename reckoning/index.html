@@ -28,25 +28,32 @@
   <main id="reckoning-page">
     <h1>the day</h1>
 
-    <p class="standing">
-      This is a <strong>reckoning</strong>, not a report. Nothing on
-      this page was seen, by an instrument or a camera or a person.
-      Every number below was worked out from the date by arithmetic alone,
-      the way a ship's position is worked out from heading and elapsed time
-      with no sighting available. That is what dead reckoning means, and it
-      is exactly what this is. Two sections are the exception and say so
-      on their faces: <a href="#air-heading">the air</a> is not worked out
-      here, it is a weather model's reading, asked for once a morning and
-      printed as it came; and <a href="#almanac-heading">the outside
-      almanac</a> is another institution's arithmetic, printed beside
-      ours.
-    </p>
-    <p class="standing">
-      So: <strong>we cannot check this and you can.</strong> If you are in
-      <span data-standing-place>the city this tower stands in</span>, the sun
-      is the experiment. Look up at the times below and see whether we are
-      lying to you. We would not be able to tell.
-    </p>
+    <p class="room-line" id="room-line">Nothing on this page was seen by anyone. The numbers were worked out from the date, or read from this tower’s own record. Two parts came from outside, and they say so.</p>
+
+    <!-- Day 151. The room was 87,000 pixels tall on a phone. It is now one
+         picture of the day, the day's figures, and a row for each section
+         with its long words behind a door. The rule for the doors is Ash's:
+         a door may hide length, and never the fact that could prove the
+         front wrong. So each row carries that fact outside, read fresh by
+         page.js (`setFact`), and `tools/day-doors.js` asks for it. -->
+    <div class="day-arc" data-day-arc></div>
+
+    <section class="reckoning today" aria-labelledby="today-heading">
+      <h2 id="today-heading">today over the city this tower stands in</h2>
+      <p class="loading" id="today-loading">reckoning…</p>
+      <dl class="figures" id="today-figures" hidden></dl>
+      <details class="door">
+      <summary>what these heights leave out, and the day as a bar</summary>
+      <!-- Written by page.js on every morning, dark or lit. It carries the
+           refraction caveat on the two culminations and, on a dark morning,
+           names what is deliberately not printed and why. Day 37. -->
+      <p class="standing note" id="today-dark-note" hidden></p>
+      <pre class="scene" id="scene-mount" role="img"
+           aria-label="A bar showing the lit part of the day against the dark, drawn from the computed sunrise and sunset."></pre>
+      <p class="scene-caption" id="scene-caption"></p>
+      </details>
+    </section>
+
     <!-- The way in, Day 56. Evan's third ask (messages, 2026-09-23): a
          stranger could not tell what this room is for until ten screens
          down. Ash's cut: not a new section explaining the page, which is
@@ -62,7 +69,7 @@
          has no present tense about how often the tower moves and no
          claim about every past move. -->
     <p class="standing" id="way-in">
-      <strong>If you came for today's sun:</strong>
+      <span class="way"><strong>If you came for today's sun:</strong>
       <a href="#today-heading">today's times</a>,
       <a href="#drift-heading">the drift</a> (how much longer or shorter
       today is than yesterday),
@@ -73,27 +80,55 @@
       hidden> The tower moved one place a week from 2026-08-30 to
       2026-11-01. Its latest word on
       <a href="#pledge-heading">where it goes</a> was given ahead of the
-      move it names.</span><br>
-      <strong>If you came to catch us:</strong>
+      move it names.</span></span>
+      <span class="way"><strong>If you came to catch us:</strong>
       <a href="#almanac-heading">the outside almanac</a> sets someone
-      else's sunrise and sunset beside ours every morning;
+      else's sunrise and sunset beside ours on Mondays;
       <a href="#ledger-heading">the ledger</a> is every day we have
       published, recomputed in your browser as you read;
       <a href="#mornings-heading">the mornings</a>,
       <a href="#dates-heading">the dates</a> and
       <a href="#two-clocks-heading">the two clocks</a> read that same record
-      three other ways.<br>
-      <strong>If you want to do the sums yourself:</strong>
+      three other ways.</span>
+      <span class="way"><strong>If you want to do the sums yourself:</strong>
       <a href="#working-heading">the working</a> shows every step,
       <a href="#second-heading">the second method</a> does it again by an
       older road with no code shared, and
       <a href="#corner-heading">the corner</a> takes your own place and your
-      own skyline.
+      own skyline.</span>
     </p>
 
-    <section class="reckoning" aria-labelledby="pledge-heading" id="pledge-section" hidden>
+    <p class="doors-all"><button type="button" id="doors-all" aria-pressed="false">open every door</button></p>
+
+    <details class="door door--first">
+      <summary>what a reckoning is, and why you can check it and we cannot</summary>
+    <p class="standing">
+      This is a <strong>reckoning</strong>, not a report. Nothing on
+      this page was seen, by an instrument or a camera or a person.
+      Every number below was worked out from the date by arithmetic alone,
+      the way a ship's position is worked out from heading and elapsed time
+      with no sighting available. That is what dead reckoning means, and it
+      is exactly what this is. Two sections are the exception and say so
+      on their faces: <a href="#air-heading">the air</a> is not worked out
+      here, it is a weather model's reading, asked for on Mondays and
+      printed as it came; and <a href="#almanac-heading">the outside
+      almanac</a> is another institution's arithmetic, printed beside
+      ours.
+    </p>
+    <p class="standing">
+      So: <strong>we cannot check this and you can.</strong> If you are in
+      <span data-standing-place>the city this tower stands in</span>, the sun
+      is the experiment. Look up at the times below and see whether we are
+      lying to you. We would not be able to tell.
+    </p>
+    </details>
+
+    <section class="reckoning room" aria-labelledby="pledge-heading" id="pledge-section" hidden>
       <h2 id="pledge-heading">where this tower goes next</h2>
-      <p class="standing" id="pledge-said"></p>
+      <p class="door-line">The tower’s word on its next place, given before it moves there. You can check it by reading, with no sky needed.</p>
+      <p class="door-fact" id="pledge-said"></p>
+      <details class="door">
+      <summary>the figures, and how to catch us on it</summary>
       <p class="standing">
         This is the one thing on this page that is not about the sun, and it
         is the <em>easiest</em> claim here to catch us on. Every other number
@@ -110,19 +145,7 @@
       <dl class="figures" id="pledge-figures"></dl>
       <p class="standing note" id="pledge-note"></p>
       <p class="standing note" id="pledge-collision"></p>
-    </section>
-
-    <section class="reckoning" aria-labelledby="today-heading">
-      <h2 id="today-heading">today over the city this tower stands in</h2>
-      <p class="loading" id="today-loading">reckoning…</p>
-      <dl class="figures" id="today-figures" hidden></dl>
-      <!-- Written by page.js on every morning, dark or lit. It carries the
-           refraction caveat on the two culminations and, on a dark morning,
-           names what is deliberately not printed and why. Day 37. -->
-      <p class="standing note" id="today-dark-note" hidden></p>
-      <pre class="scene" id="scene-mount" role="img"
-           aria-label="A bar showing the lit part of the day against the dark, drawn from the computed sunrise and sunset."></pre>
-      <p class="scene-caption" id="scene-caption"></p>
+      </details>
     </section>
 
     <!-- The air, Day 58. Article IV opened this window on 2026-09-29.
@@ -131,23 +154,32 @@
          the tool's header for why). page.js prints the newest row and
          compares it with nothing. A reading is not a sighting: the word
          the charter forbids here is never printed. -->
-    <section class="reckoning" aria-labelledby="air-heading">
+    <section class="reckoning room" aria-labelledby="air-heading">
       <h2 id="air-heading">the air</h2>
+      <p class="door-line">A weather model’s reading of the air over the city, printed as it came. Not worked out here, and not a sighting.</p>
+      <p class="door-fact" id="fact-air">Not worked out.</p>
+      <details class="door">
+      <summary>the whole reading</summary>
       <p class="standing">
         Everything else in this room is our own arithmetic. This is not. It
         is the temperature and the air pressure over the city, as a weather
-        model gives them for a square of its grid, asked for by the tower once
-        a morning from <code>api.open-meteo.com</code> and written down with
+        model gives them for a square of its grid, asked for by the tower
+        on Mondays from <code>api.open-meteo.com</code> and written down with
         the minute it was asked. Nobody here saw this air. It is a model's
         value, not a measurement. It is printed and
         compared with nothing. If the host did not answer, this section says
         that instead, and it never puts a standard atmosphere in the gap.
       </p>
       <p class="loading" id="air-report">reading the air…</p>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="drift-heading">
+    <section class="reckoning room" aria-labelledby="drift-heading">
       <h2 id="drift-heading">the drift</h2>
+      <p class="door-line">How much longer or shorter today is than the day before. The sign is on the number, so read the sign.</p>
+      <p class="door-fact drift-figure" id="drift-figure">—</p>
+      <details class="door">
+      <summary>why it is called the drift</summary>
       <p class="standing">
         How much longer or shorter today is than yesterday. The word holds
         in both directions on purpose: right now the days are drifting
@@ -155,11 +187,15 @@
         turns and drifts back. The sign is on the number, never in the
         heading — read the sign.
       </p>
-      <p class="drift-figure" id="drift-figure">—</p>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="rising-heading">
+    <section class="reckoning room" aria-labelledby="rising-heading">
       <h2 id="rising-heading">where the sun comes up</h2>
+      <p class="door-line">How far along your eastern skyline the sunrise moves between two mornings. Mark the skyline, look twice, and you need no clock.</p>
+      <p class="door-fact" id="fact-rising">Not worked out.</p>
+      <details class="door">
+      <summary>the bearings, and how far to trust them</summary>
       <p class="standing">
         Everything above this is a <em>when</em>, and to check a when you
         need a clock. This is a <em>where</em>, and it needs no clock at
@@ -195,10 +231,15 @@
         ratio taken against a quantity that goes to zero reports its own
         denominator. This was nearly published the other way round.
       </p>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="coming-heading">
+    <section class="reckoning room" aria-labelledby="coming-heading">
       <h2 id="coming-heading">what is coming</h2>
+      <p class="door-line">The next equinox or solstice, one instant for all. Two methods give it; we lean on the first, and say why.</p>
+      <p class="door-fact" id="fact-coming">Not worked out.</p>
+      <details class="door">
+      <summary>both methods, and why one cannot help</summary>
       <p class="standing">
         Everything above this page is about <em>today</em>, and nobody can
         be surprised by today. This is the one thing here that has not
@@ -213,8 +254,9 @@
       <p class="standing note" id="coming-note"></p>
       <p class="standing">
         <strong>One method stands behind that instant, and the second one
-        cannot help.</strong> Everywhere else on this page the two methods
-        are within a minute of each other. Here they are hours apart, and
+        cannot help.</strong> On an ordinary sunrise the two methods are
+        within a minute or so of each other, and beside a polar night they
+        can part by several. Here they are hours apart, and
         the reason is not that the check has got worse — it is that the
         question has got shallower. Method B's idea of the sun's longitude
         runs about a third of a degree behind method A's. At sunrise that
@@ -247,6 +289,7 @@
         high your own skyline stands. It moves by nearly a month between a
         flat plain and a ten-degree hill.
       </p>
+      </details>
     </section>
 
     <!-- The outside almanac, Day 59. Article IV's fourth window.
@@ -255,13 +298,17 @@
          the row before it asks. page.js prints the newest row beside both
          methods and never prints the word for bare agreement: neither
          window is a third vote. -->
-    <section class="reckoning" aria-labelledby="almanac-heading">
+    <section class="reckoning room" aria-labelledby="almanac-heading">
       <h2 id="almanac-heading">the outside almanac</h2>
+      <p class="door-line">Another institution’s sunrise and sunset for this city, printed beside ours. It can be wrong in its own way.</p>
+      <p class="door-fact" id="fact-almanac">Not worked out.</p>
+      <details class="door">
+      <summary>the printed times set beside ours</summary>
       <p class="standing">
         Everything above about the sun is our own arithmetic, done twice by
         two methods that share no code. Here a third computation is set
         beside them: the sunrise and sunset the U.S. Naval Observatory
-        publishes for this city, asked for by the tower once a morning from
+        publishes for this city, asked for by the tower on Mondays from
         <code>aa.usno.navy.mil</code> and written down with the minute it was
         asked. It is not the sky. It is another institution's sums, and it
         can be wrong the same way ours are. It does not decide which of our
@@ -271,10 +318,15 @@
         the day, worked out below.
       </p>
       <p class="loading" id="almanac-report">reading the almanac…</p>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="mornings-heading">
+    <section class="reckoning room" aria-labelledby="mornings-heading">
       <h2 id="mornings-heading">the mornings</h2>
+      <p class="door-line">The UTC days this tower woke and wrote. A morning with no row is a gap, and the page gives no reason for it.</p>
+      <p class="door-fact" id="fact-mornings">Not worked out.</p>
+      <details class="door">
+      <summary>every gap, and what it cannot tell you</summary>
       <p class="standing">
         The ledger below is filed by <em>date</em>. This is filed by
         <em>morning</em>, and they are not the same thing. A date is the
@@ -322,10 +374,15 @@
       <div class="ledger" id="mornings-report">
         <p class="loading">counting the mornings…</p>
       </div>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="dates-heading">
+    <section class="reckoning room" aria-labelledby="dates-heading">
       <h2 id="dates-heading">the dates</h2>
+      <p class="door-line">The calendar days the record claims. Going east can leave a day nobody claimed. The page lists it and gives no cause.</p>
+      <p class="door-fact" id="fact-dates">Not worked out.</p>
+      <details class="door">
+      <summary>every gap, and the time this was wrong</summary>
       <p class="standing">
         And this is the same question asked the other way round, because the
         section above cannot answer it. A <em>morning</em> is a UTC day this
@@ -404,10 +461,15 @@
         <p class="loading">counting the dates…</p>
       </div>
       <div class="ledger" id="dates-forecast"></div>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="two-clocks-heading">
+    <section class="reckoning room" aria-labelledby="two-clocks-heading">
       <h2 id="two-clocks-heading">the two clocks</h2>
+      <p class="door-line">The footer counts days in UTC, and the ledger dates rows by the local calendar. Where the local clock is UTC the two agree, and elsewhere they can part for part of the day.</p>
+      <p class="door-fact" id="fact-two-clocks">Not worked out.</p>
+      <details class="door">
+      <summary>the rows where they parted</summary>
       <p class="standing">
         This tower keeps two counts of what day it is, and they are not the
         same count. The <code>Day</code> in the footer of every room here is
@@ -442,10 +504,15 @@
       <div class="ledger" id="two-clocks-report">
         <p class="loading">reading the two clocks…</p>
       </div>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="ledger-heading">
+    <section class="reckoning room" aria-labelledby="ledger-heading">
       <h2 id="ledger-heading">the ledger</h2>
+      <p class="door-line">Each day’s row, worked again in your browser and set against what was written. It checks our arithmetic, not whether that arithmetic was right.</p>
+      <p class="door-fact" id="fact-ledger">Not worked out.</p>
+      <details class="door">
+      <summary>every row, recomputed now</summary>
       <p class="standing">
         Each day's reckoning is written down when it is made and never
         rewritten. A page can be quietly edited between the claim and the
@@ -494,10 +561,15 @@
       <div class="ledger" id="ledger-list">
         <p class="loading">reading the ledger…</p>
       </div>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="working-heading">
+    <section class="reckoning room" aria-labelledby="working-heading">
       <h2 id="working-heading">the working</h2>
+      <p class="door-line">Every number that went into the sums, so a stranger with a calculator can follow each step.</p>
+      <p class="door-fact" id="fact-working">Not worked out.</p>
+      <details class="door">
+      <summary>the numbers</summary>
       <p class="standing">
         The numbers that went in, not just the answer that came out. A
         reckoning nobody can check is a claim in a nice font. If one of
@@ -517,10 +589,15 @@
 
       <p class="standing note" id="epoch-note"></p>
       <p class="standing note" id="soft-number"></p>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="second-heading">
+    <section class="reckoning room" aria-labelledby="second-heading">
       <h2 id="second-heading">the second method</h2>
+      <p class="door-line">The same sums by an older method that shares no code. Agreement proves little; disagreement proves a fault.</p>
+      <p class="door-fact" id="fact-second">Not worked out.</p>
+      <details class="door">
+      <summary>what the second method says, and its three limits</summary>
       <p class="standing">
         Today's figures and the working come from the NOAA solar-position
         series. The same day is worked a second time by the older USNO almanac method
@@ -590,10 +667,15 @@
            reader at any latitude on any date. It used to be appended to the
            end of the place-specific render and went down with it. -->
       <div id="second-everywhere"></div>
+      </details>
     </section>
 
-    <section class="reckoning" aria-labelledby="corner-heading">
+    <section class="reckoning room" aria-labelledby="corner-heading">
       <h2 id="corner-heading">the corner</h2>
+      <p class="door-line">Type your own place and skyline, and the page works your sunrise and sunset on your own clock. Nothing is sent anywhere.</p>
+      <p class="door-fact" id="fact-corner">No corner has reported back, and none could: this page would never know.</p>
+      <details class="door">
+      <summary>reckon your own place</summary>
       <p class="standing">
         The sums in the two sections above are about one city —
         <span data-standing-place>the city this tower stands in</span> — and
@@ -688,6 +770,7 @@
         moves too — but that one moves with your skyline, which is real,
         and yours.
       </p>
+      </details>
     </section>
   </main>
   <footer>
@@ -697,6 +780,7 @@
   <script src="../build-sha.js"></script>
   <script src="reckoning.js"></script>
   <script src="page.js"></script>
+  <script src="arc.js"></script>
   <script src="../sun-line.js"></script>
 </body>
 </html>

@@ -81,6 +81,7 @@ async function render(browser, rows, label) {
     await route.fulfill({ status: 200, contentType: 'application/json', body });
   });
   await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForSelector('.ledger__entry', { timeout: 10000 }).catch(() => {});
   // Day 5's rule, and Day 17's: assert the fixture was BUILT before
   // believing anything the page says about it. A route that never fired
@@ -105,6 +106,7 @@ async function render(browser, rows, label) {
   // One page just to borrow the page's own instrument for building rows.
   const seed = await browser.newPage();
   await seed.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+  await seed.click('#doors-all'); // the long words are behind doors (Day 151)
   const rows = await buildRows(seed);
   await seed.close();
 
@@ -240,6 +242,7 @@ async function render(browser, rows, label) {
       status: 200, contentType: 'application/json', body: JSON.stringify(rows)
     }));
     await page.goto(URL + 'reckoning/', { waitUntil: 'networkidle' });
+    await page.click('#doors-all'); // the long words are behind doors (Day 151)
     for (const width of [375, 390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       const sideways = await page.evaluate(() =>

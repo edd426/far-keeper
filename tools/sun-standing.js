@@ -79,6 +79,7 @@ async function readFigures(page, selector) {
   const lit = await browser.newPage();
   await lit.clock.setFixedTime(new Date('2027-03-20T12:00:00Z'));
   await lit.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await lit.click('#doors-all'); // the long words are behind doors (Day 151)
   const litSaid = (await lit.textContent('#today-loading') || '').trim();
   check(!/does not (rise|set)/.test(litSaid),
     `the fixture was built: on the equinox the room is lit, not in the dark branch`);
@@ -142,6 +143,7 @@ async function readFigures(page, selector) {
   // a page that never entered the branch.
   await dark.clock.setFixedTime(new Date('2026-12-21T12:00:00Z'));
   await dark.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await dark.click('#doors-all'); // the long words are behind doors (Day 151)
 
   check(landed, 'the forgery landed: the instrument on the wire stands at Tromso');
 
@@ -275,6 +277,7 @@ async function readFigures(page, selector) {
   });
   await wrong.clock.setFixedTime(new Date('2026-12-21T12:00:00Z'));
   await wrong.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await wrong.click('#doors-all'); // the long words are behind doors (Day 151)
   check(placeLanded && lineLanded, '2b: both forgeries landed (the place, and the line moved five degrees)');
   const wrongSaid = (await wrong.textContent('#today-loading') || '').trim();
   check(/does not rise/.test(wrongSaid), '2b: the fixture was built: the room is in the dark branch');
@@ -336,6 +339,7 @@ async function readFigures(page, selector) {
     await route.fulfill({ response, body });
   });
   await auditor.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await auditor.click('#doors-all'); // the long words are behind doors (Day 151)
 
   check(ledgerLanded, 'the forged ledger landed: the page read its record through us');
 

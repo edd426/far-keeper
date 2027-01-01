@@ -69,6 +69,7 @@ async function open(browser, mode, which) {
     });
   }
   await page.goto(URL, { waitUntil: 'load' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForTimeout(1200);
   const read = await page.evaluate(() => {
     const t = (id) => {
@@ -95,6 +96,7 @@ async function open(browser, mode, which) {
   // The fixtures, asked of the instrument in a page.
   const probe = await browser.newPage();
   await probe.goto(URL, { waitUntil: 'load' });
+  await probe.click('#doors-all'); // the long words are behind doors (Day 151)
   const fx = await probe.evaluate(() => {
     const R = window.Reckoning;
     const place = R.STANDING.place;

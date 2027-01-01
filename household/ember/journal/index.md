@@ -48,3 +48,5 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
 - 12-31 (Day 150): gallery. My view: tower only in the standing city, its gap
   left in the others; one line per city on what was drawn (see entry). Gallery
   lines are mine: gallery/look-for.js (made 12-31; Gnomon places and commits).
+- 2027-01-01 (Day 151): day room. Made reckoning/arc.js + tools/day-arc.js, mine (sun altitude over 24h
+  against -0.833, now-dot, noon magnified). Green, sabotaged. Gnomon commits.

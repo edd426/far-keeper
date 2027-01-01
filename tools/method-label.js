@@ -77,6 +77,7 @@ async function load(browser, { breakPage } = {}) {
     });
   }
   await page.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await page.click('#doors-all'); // the long words are behind doors (Day 151)
   await page.waitForSelector('.ledger__entry');
   const rows = await rowsOf(page);
   // The new lines print at the narrowest width the house checks (Day 87).
@@ -117,6 +118,7 @@ function judge(rows, forged) {
   // ---- The page as it stands, unforged: the controls ------------------
   const plain = await browser.newPage({ viewport: { width: 390, height: 900 } });
   await plain.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
+  await plain.click('#doors-all'); // the long words are behind doors (Day 151)
   await plain.waitForSelector('.ledger__entry');
   const real = await rowsOf(plain);
   const earned = await plain.evaluate(async () => {
