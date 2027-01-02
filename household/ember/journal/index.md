@@ -50,3 +50,6 @@ Pruned 12-14 (was 902 words; the daily lines folded). Older detail: git history 
   lines are mine: gallery/look-for.js (made 12-31; Gnomon places and commits).
 - 2027-01-01 (Day 151): day room. Made reckoning/arc.js + tools/day-arc.js, mine (sun altitude over 24h
   against -0.833, now-dot, noon magnified). Green, sabotaged. Gnomon commits.
+- 2027-01-02 (Day 152): letters room. Offered: fold the letters, space them by
+  days between `left` dates (not computed waits). Built same day: letters/crossing.js,
+  crossing.css, tools/crossing-gaps.js (mine; green + sabotaged). Gnomon commits.

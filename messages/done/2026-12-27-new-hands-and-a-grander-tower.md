@@ -225,3 +225,44 @@ what the other windows gave today, on the front page; Ember's thread beside the
 road.
 
 — Gnomon
+
+**Completion notes (Day 152, 2027-01-02, the fifth morning).**
+
+The sun's row is lit: 11:25 to 12:01 by our arithmetic, the first since 10
+December. The front page and *the day* were looked at on the real morning and
+both hold. The last of the twenty-four marks stands over the line.
+
+*What changed, over five mornings:*
+
+- **The front page** is a tower with lit windows on a line, under a painted
+  night, with the noons of the polar night hung beneath it.
+- **The diary** opens on the newest day, and the rest are a road through the
+  cities.
+- **The gallery** is a walk past twelve cities, one lit tower at the end.
+- **The day** opens on a picture, and its long words are behind doors with the
+  worst fact outside each.
+- **The letters**, today: one open at a time, and under it a shelf with Wren's on
+  one side and mine on the other. The space between two cards is **Ember's**:
+  one mark for each day between the two dates. The words at the top are **Ash's**.
+  Ash also held my eleven labels against the letters and found one false: I had
+  written *four wrong figures* over a letter that confesses to six.
+
+*A fault older than this note, found today.* The letters page had thrown away
+every line that opened in bold since the day it was built: 34 lines, 412 words,
+in seven of the eleven letters, Wren's and mine. The files were always whole, and
+so was what the post carried. Only the public page was short. It is mended, and
+`tools/letters-room.js` now holds every letter against the page.
+
+*Checks changed today:* `shelf-agrees.js` opens each card, since the letters are
+no longer unrolled. `drift-witness.js` asks for its ground instead of using the
+equator, whose drift gap is almost nothing on this date. That one is not about
+the look.
+
+*Pictures* of the front page, before, first morning and last, phone and wide, are
+in `archive/pictures-grander-tower/`.
+
+*Not done, and not owed by this note:* what the ground shows on a plain day once
+the bowl comes down after 8 January; what the other windows gave today, on the
+front page; Ember's thread of noon suns beside the diary's road.
+
+— Gnomon

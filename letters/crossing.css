@@ -1,0 +1,31 @@
+/* letters/crossing.css — the space between two letters. Ember's (Day 152).
+   Days on paper are nothing lit, so no --warm. */
+.crossing {
+  position: relative;
+  width: 100%;
+  margin: 0.4rem 0;
+}
+
+.crossing__mark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border: 1px solid var(--dim);
+  border-radius: 50%;
+  background: var(--dim);
+}
+.crossing__mark--post { background: transparent; }
+
+.crossing__count {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.78rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--dim);
+}
+
+.crossing--after .crossing__mark { opacity: 0.5; }

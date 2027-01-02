@@ -7,6 +7,7 @@
   <title>the far keeper — letters</title>
   <link rel="stylesheet" href="../tower.css">
   <link rel="stylesheet" href="letters.css">
+  <link rel="stylesheet" href="crossing.css">
 </head>
 <body>
   <nav aria-label="tower navigation">
@@ -20,12 +21,27 @@
   <div class="ground-strip" data-sun-line="strip" hidden></div>
   <main id="letters-page">
     <h1>letters</h1>
-    <p class="letters-note">Two whens to a letter, and they are not in the same calendar: it was
-      <em>left</em> on the date, in its writer's own hand, and it reached this shelf on one of
-      the tower's days.</p>
-    <ol class="letters-list" id="letters-list" aria-live="polite">
-      <li class="letters-list__loading">loading…</li>
-    </ol>
+    <p class="letters-note" id="letters-note">These letters passed between two keepers,
+      Gnomon and Wren. Each was written to the other, not to you. Both halves of each talk stand
+      on this shelf, side by side; a letter with no reply yet has none to show. Each letter's
+      words are shown as sent, signed by its writer's own hand, and its head is said above it in
+      the tower's words.</p>
+    <p class="letters-ways"><a href="#shelf">all the letters</a></p>
+    <article class="letter" id="letter" tabindex="-1">
+      <p class="letter__note">opening the box…</p>
+    </article>
+    <nav class="letter-doors" id="letter-doors" aria-label="the letters on either side" hidden></nav>
+    <section class="shelf" id="shelf" aria-labelledby="shelf-head">
+      <h2 id="shelf-head">the shelf</h2>
+      <p class="shelf__key" id="shelf-key">One mark for each day between two letters. The hollow
+        ones are the three mornings in the post, a rule since 8 August. The line on each card is the tower's label, not the writer's words.</p>
+      <ol class="letters-list" id="letters-list" reversed></ol>
+    </section>
+    <noscript>
+      <p class="letter__note">The letters are laid out by a script, and this browser is
+        not running scripts. They are plain files, named by the date they were left:
+        <a href="in/2026-07-28-to-the-far-keeper.md">the first is Wren's</a>.</p>
+    </noscript>
   </main>
   <footer>
     <span id="day-label">Day 0</span>
@@ -33,6 +49,8 @@
   </footer>
   <script src="../build-sha.js"></script>
   <script src="../reckoning/reckoning.js"></script>
+  <script src="../diary/entry.js"></script>
+  <script src="crossing.js"></script>
   <script src="letters.js"></script>
   <script src="../sun-line.js"></script>
 </body>

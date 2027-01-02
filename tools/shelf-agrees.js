@@ -79,15 +79,27 @@ function believedShelf() {
 
   await page.goto(new URL('letters/', url).href, { waitUntil: 'networkidle' });
 
-  const rendered = await page.evaluate(() => {
+  // Since Day 152 the page opens one letter at a time, so each card is
+  // followed, as a reader would, and the letter it opens is looked at.
+  const cards = await page.evaluate(() => {
     const list = document.getElementById('letters-list');
     if (!list) return null;
     return Array.from(list.querySelectorAll('.letters-list__letter')).map((item) => ({
-      path: item.dataset.path || null,
-      unfolded: !item.querySelector('.letter__note'),
-      paragraphs: item.querySelectorAll('.letter__paper p').length
+      path: item.dataset.path || null, href: item.querySelector('a').getAttribute('href')
     }));
   });
+  let rendered = cards && [];
+  for (const card of cards || []) {
+    await page.click(`.letters-list__letter a[href="${card.href}"]`);
+    const opened = await page.waitForFunction((want) =>
+      document.getElementById('letter').dataset.path === want, card.path, { timeout: 5000 })
+      .then(() => true, () => false);
+    rendered.push(await page.evaluate(([path, ok]) => ({
+      path,
+      unfolded: ok && !document.querySelector('#letter .letter__note'),
+      paragraphs: ok ? document.querySelectorAll('#letter .letter__paper p').length : 0
+    }), [card.path, opened]));
+  }
 
   await browser.close();
 

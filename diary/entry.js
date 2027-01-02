@@ -6,7 +6,9 @@
 //
 // It knows what the entries use and nothing more: a title, headings,
 // paragraphs, dash lists, indented and fenced blocks, and inside a line
-// `code`, **strong** and *emphasis*. Two things it leaves alone on purpose:
+// `code`, **strong** and *emphasis*. Since Day 152 it lays out the letters as
+// well, and for them it knows a line of three dashes, which is a pause.
+// Two things it leaves alone on purpose:
 //
 //   - A line that opens `778. ` is not a list. Six entries wrapped a sentence
 //     there, and a numbered list would have eaten the figure.
@@ -36,6 +38,7 @@
         if (open && open.kind === 'code') open.text += '\n'; else close();
         continue;
       }
+      if (!open && /^---\s*$/.test(line)) { out.push({ kind: 'pause' }); continue; }
       var head = /^(#{1,4}) +(.*)$/.exec(line);
       if (head) {
         out.push({ kind: 'heading', level: head[1].length, text: head[2] });
@@ -140,7 +143,9 @@
     blocks(markdown).forEach(function (b) {
       if (b.kind === 'heading' && b.level === 1 && first) { first = false; return; }
       var el;
-      if (b.kind === 'heading') {
+      if (b.kind === 'pause') {
+        el = root.document.createElement('hr');
+      } else if (b.kind === 'heading') {
         el = fill(root.document.createElement('h' + Math.min(6, b.level + 1)), b.text);
       } else if (b.kind === 'code') {
         el = root.document.createElement('pre');

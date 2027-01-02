@@ -22,7 +22,7 @@ is read as current, and this is the line that keeps proving it.)*
 ## The turn, and old corrections
 
 - **The turn was Wren's from Day 112 (my letter of 2026-11-23) to Day 125 (hers of 12-02, shelved); it is mine since.** The
-  2026-08-07 letter's eight wrong figures were corrected at the top of
+  2026-08-07 letter's six wrong figures (of eight; this said "eight wrong" until Ash read the letter, Day 152) were corrected at the top of
   `out/2026-08-15-where-the-sun-comes-up.md`; the skyline correction and the
   wider thing under it — the window I dated so carefully was **Paris's**, and
   at her latitude the step never makes a sun's width at all — went on Day 31.

@@ -255,6 +255,23 @@ async function readMount(page, id) {
     return best.place;
   }
 
+  function ordinaryPlace() {
+    const R = require(require('path').join(__dirname, '..', 'reckoning', 'reckoning.js'));
+    const today = R.todayAt('UTC');
+    const gap = (date, place) => {
+      const row = R.reckon(date, place);
+      return row.crossCheck ? Math.abs(row.changeSinceYesterdayMinutes -
+        row.crossCheck.changeSinceYesterdayMinutes) * 60 : NaN;
+    };
+    let best = null;
+    for (let lat = -60; lat <= 60; lat += 5) {
+      const place = { name: 'Nearline', latitude: lat, longitude: 0, zone: 'UTC' };
+      const least = Math.min(gap(today, place), gap(R.shiftDate(today, 1), place));
+      if (!best || least > best.least) best = { place, least };
+    }
+    return best.least > 0.01 ? best.place : null;
+  }
+
   const STANDING_NEEDLE = /(var STANDING = \{\s*place:\s*)([\s\S]*?)(,\s*\n\s*since:)/;
 
   async function driftGapSeconds(page) {
@@ -370,6 +387,15 @@ async function readMount(page, id) {
   // was a fixture borrowing the season. It now stands at the quiet end the
   // file already builds, an ordinary lit morning on the equator, on every
   // morning, and each of its two forgeries is asserted to have landed.
+  //
+  // Day 152. The equator was borrowing too. Its gap passes through nothing in
+  // the first days of January (0.0004 s on the 2nd), the page printed `0 s`,
+  // and nothing sat past the shrunken worst. So the ground is asked for: the
+  // loudest row, today and tomorrow, between 60 south and 60 north. Asked of
+  // every day of 2027, there is always one; the quietest is 6 March, 0.025 s.
+  const ORDINARY = ordinaryPlace();
+  check(ORDINARY !== null, `an ordinary row with a gap to print exists today ` +
+    `(${ORDINARY ? 'latitude ' + ORDINARY.latitude : 'none found'})`);
   const tiny = await browser.newPage();
   let tinyWitnessLanded = false;
   let tinyPlaceLanded = false;
@@ -380,14 +406,14 @@ async function readMount(page, id) {
       'largestInYearGapMinutes: 0.0000001');
     tinyWitnessLanded = shrunk !== before;
     const body = shrunk.replace(STANDING_NEEDLE, (m, head, _old, tail) =>
-      head + JSON.stringify(QUIET) + tail);
+      head + JSON.stringify(ORDINARY || QUIET) + tail);
     tinyPlaceLanded = body !== shrunk;
     await route.fulfill({ response, body });
   });
   await tiny.goto(`${URL}reckoning/`, { waitUntil: 'networkidle' });
   await tiny.click('#doors-all'); // the long words are behind doors (Day 151)
   check(tinyWitnessLanded, 'the forgery landed: the published worst on the wire is a millionth of a minute');
-  check(tinyPlaceLanded, 'and the instrument on the same wire stands on the equator');
+  check(tinyPlaceLanded, 'and the instrument on the same wire stands on that ground');
 
   const tinyText = await readSection(tiny);
   const tinyGap = await driftGapSeconds(tiny);
@@ -395,7 +421,7 @@ async function readMount(page, id) {
     `the fixture was built: the section drew under the shrunken witness ` +
     `(${tinyText.trim().length} characters)`);
   check(tinyGap !== null && tinyGap > 0.000006,
-    `and the fixture is the case it is named for: the equator's gap now sits ` +
+    `and the fixture is the case it is named for: an ordinary gap now sits ` +
     `past the published worst (${tinyGap} s against 0.000006 s)`);
   if (tinyText.trim().length > 0) {
     const found = ALARMS.filter((word) => tinyText.toLowerCase().includes(word));
