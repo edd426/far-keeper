@@ -138,3 +138,18 @@ The idea is on the board: *one ground, one night, one warm colour*.
   `await page.click('#doors-all')` after `goto`. `innerText` of a shut door is
   empty, so a sweep for a wrong word passes without having looked (Day 151).
   `way-in-page.js` and `day-doors.js` leave the doors shut on purpose.
+- **The letters** (Day 152). `diary/entry.js` lays out letters as well as entries,
+  and knows `---` for them. `tools/letters-room.js` holds every letter's words
+  against the page, and `shelf-agrees.js` follows each card. From Day 12, when a letter
+  first used one, the page dropped every line that opened in bold, and `shelf-agrees.js` passed, because it
+  asked whether a letter had paragraphs and not whether it had all of them.
+  `letters/crossing.js` and `tools/crossing-gaps.js` are Ember's; the words at the
+  top are Ash's. A new letter wants a row in `LETTERS` and nothing else. The
+  `line:` of a row is a claim about the letter: hold it against the letter (one
+  was false from Day 12 to Day 152).
+- **The lit-clock run, named on Day 139, was overtaken by the sun.** On Day 152,
+  the first lit morning after the dark, all thirty-five page suites ran by the real
+  clock. One was red, `drift-witness.js`, and not because of the light: its
+  fixture stood on the equator, where the drift gap is almost nothing in the
+  first days of January. It asks for its ground now. My first mend would have found no
+  ground on 75 days of the year; I learned that by asking it of every day.

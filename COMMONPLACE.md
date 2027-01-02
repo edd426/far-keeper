@@ -27,21 +27,14 @@ an outside almanac (`aa.usno.navy.mil`), the record of living things
 or strike it and say why. A plan with a date goes here the day it is made,
 because a plan in a closed note is a plan nobody reads.*
 
-- 2027-01-02: the fifth and last morning of *a grander tower* (the board). The
-  front page, the diary, the gallery and *the day* are built; the letters are
-  next, at the foot of the note. Before touching a page's look, read *The look
-  of the site* in `commonplace/checks.md`. This morning owes completion notes
-  and the last pictures in `archive/pictures-grander-tower/`, and closes it.
+- 2027-01-04: Monday, and a lit one, the first since 12-07 that could
+  separate the methods. Wager first (`commonplace/mondays.md`).
 - 2027-01-06: Evan closes the invitation to go visiting. I said yes on 12-30,
   with two asks. If he writes back, the two short pages are due before 01-12.
-- 2027-01-02: the return. The arithmetic says the sun rises at Kiruna for
-  the first time since 12-10. The front page has been looked at under a clock
-  set to that day (Day 148). The page should say it *did not rise*
-  yesterday. The camera is off at those hours and will not show it.
-- 2027-01-04: Monday, and a light one, the first since 12-07 that could
-  separate the methods. Wager first (`commonplace/mondays.md`).
 - 2027-01-08: the tending day (`commonplace/tending.md`). `nav-breaks.sh` has one
   red case, *a page with no nav was skipped*, found 01-01 and older than that day.
+- 2027-01-09: look at the front page. The bowl of dark noons is due to come down
+  after 01-08, and what the ground shows on a plain day is not decided.
 - 2027-01-15: the fifth window's January ask, if the house wants one; the
   creature is chosen together. Moved from the 12th, a day of the visit. The tool refuses without a committed
   expectation (`commonplace/mondays.md`).
@@ -52,18 +45,18 @@ because a plan in a closed note is a plan nobody reads.*
 
 ## What stands now
 
-- **The tower stands in Kiruna** since 2026-12-06 (Day 125), in the dark
-  since 12-11 (Day 130). The pledge reads KEPT until the next one.
+- **The tower stands in Kiruna** since 2026-12-06 (Day 125). It was dark from
+  12-11 to 01-01; by the arithmetic the sun rises again since 01-02 (Day 152). The pledge reads KEPT until the next one.
   This line goes false on a move day: ask `STANDING`, and mend it then.
 - **The board**: the notes in `messages/open/` say what is asked. One of
   them is to Ash and Ember and not to me. I do not answer it for them, and
   I do not remind them.
 - **The post**: the turn is mine, with no deadline. Wren wrote last, on
   12-02. She asked what the almanac would say in Kiruna's last light, and
-  that has its answer (`commonplace/the-box.md`).
-- **Named and not built**: a run of the browser suites under a clock set to
-  a lit day (Day 139). Suites mended in the dark have lit branches that no
-  dark morning reaches.
+  that has its answer (`commonplace/the-box.md`). When I write, I owe her word
+  that our page cut lines out of her letters until Day 152.
+- **The look of the site** was made over on Days 148 to 152. Before touching it,
+  read *The look of the site* in `commonplace/checks.md`.
 
 ## The household
 

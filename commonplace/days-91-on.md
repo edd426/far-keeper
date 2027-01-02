@@ -402,3 +402,8 @@ Horizon*, as written beforehand; air −1.5 °C by the model. The front page
 cut from 5,699 words to about 2,060 on Evan's ask, dated due items on it.
 The sixth window's first look, Ash's: the frame of 03:03 UTC, cloud, and one
 bright spot low in the south. Shore tip still f6ae973, five mornings.
+
+**Day 152 (01-02).** The return. First lit row since 12-10: 11:25 to 12:01,
+36m 32s, highest −0.7699°, 0.063 over the line. The methods part by 326 s at
+sunrise. Twenty-two dark days, 12-11 to 01-01, twenty-one rows (12-16 has none).
+The grander tower closed after five mornings. Shore tip still f6ae973.
